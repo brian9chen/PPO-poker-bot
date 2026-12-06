@@ -7,7 +7,14 @@ name = "ppo-poker-bot"
 version = "0.1.0"
 description = "A neural heads-up poker agent trained with PPO self-play."
 readme = "README.md"
-dependencies = []
+requires-python = ">=3.11"
+dependencies = ["pokerkit==0.7.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

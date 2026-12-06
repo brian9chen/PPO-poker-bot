@@ -4,7 +4,7 @@
 
 OpenAI Codex generated the repository scaffold, package configuration, ignore rules, documentation, and implementation session plan on December 5, 2026, following the project author's instructions. Generated Python package files carry a file-level attribution comment.
 
-For subsequent increments, record the generated components, author modifications, and substantive debugging or rework here. Add attribution comments at the file, class, or function level as appropriate.
+OpenAI Codex implemented the heads-up hand lifecycle, private seeded dealing, seat mapping, terminal rewards, and associated pytest fixtures/tests on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution.
 
 ## Project and Course Materials
 
@@ -12,4 +12,6 @@ The project author supplied the poker-agent design and constraints. Repository a
 
 ## External Resources
 
-PokerKit and PyTorch are planned dependencies. Record exact versions, licenses, source links, and any borrowed code, datasets, models, or research references as they are adopted.
+- [PokerKit 0.7.8](https://github.com/uoftcprg/pokerkit/tree/v0.7.8), MIT license: game rules, dealing, hand evaluation, and settlement. Its API/source were inspected to verify heads-up seat mapping and explicit dealing controls; the environment and tests are project-specific code.
+- [pytest](https://docs.pytest.org/), MIT license: correctness tests (development dependency).
+- PyTorch remains a planned dependency.
