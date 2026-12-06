@@ -7,10 +7,13 @@ OpenAI Codex generated the repository scaffold, package configuration, ignore ru
 OpenAI Codex implemented the heads-up environment, private seeded dealing, seat mapping, terminal rewards, nine-action betting abstraction, protected observations, derived features, pytest suite, benchmark/profiling script, and related documentation on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution. Hand-calculated fixtures verify settlement and bet translation; replay, information-isolation, and seeded random-hand checks verify the wrapper. Pot odds exclude uncallable excess wagers, and own cards are retained privately across engine mucking for terminal player views. The benchmark reports local measurements without optimizing the simulator or claiming trained-agent performance.
 
 OpenAI Codex implemented the Part 2 random/rule-based baselines, actor-relative
-observation encoder, masked policy/value network, seeded batch inference, and
-their tests on December 5, 2026, following the author's approved plan. The
+observation encoder, masked policy/value network, seeded batch inference,
+portable checkpoint validation/loading, and their tests on December 5, 2026,
+following the author's approved plan. The
 heuristic is project-specific and is not borrowed poker strategy. Gradient tests
 verify differentiable masked decisions without performing a training update.
+Checkpoint tests cover prediction/sampling round-trips, incompatible metadata,
+malformed/nonfinite weights, and preservation of an existing file after save failure.
 
 ## Project and Course Materials
 

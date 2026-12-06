@@ -34,6 +34,7 @@ class PolicyAgent:
         self.seed, self.model_seed = seed, model_seed
         self.deterministic = deterministic
         self._rng = torch.Generator(device="cpu").manual_seed(seed)
+        self.checkpoint: dict | None = None
 
     @classmethod
     def untrained(
@@ -53,6 +54,7 @@ class PolicyAgent:
             "deterministic": self.deterministic, "device": str(self.device),
             "model_config": asdict(self.model.config), "encoder_schema_version": ENCODER_SCHEMA_VERSION,
             "encoder_config": asdict(self.encoder.config),
+            "checkpoint": self.checkpoint,
         }
 
     def infer_batch(self, observations: Sequence[Observation]) -> PolicyBatch:

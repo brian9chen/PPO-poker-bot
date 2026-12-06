@@ -87,3 +87,26 @@ biases are zero. There is no dropout, batch normalization, or recurrent state.
 CPU is the default; explicit device selection moves model and batch tensors.
 The library does not change global Torch thread counts. CLI entry points can set
 them for small-model workloads. No PPO updates occur in Part 2.
+
+## Checkpoint format 1
+
+```python
+from poker_bot.agents import PolicyAgent, load_policy, save_policy
+
+agent = PolicyAgent.untrained(model_seed=0, seed=42)
+save_policy(agent, "runs/initial_policy.pt")
+restored = load_policy("runs/initial_policy.pt", device="cpu", seed=42)
+```
+
+Checkpoints contain CPU float32 weights, model configuration, encoder layout and
+settings, observation/action/encoder schema versions, initialization seed, and
+library versions. Saving replaces the destination atomically; invalid/nonfinite
+weights are rejected. Loading uses `weights_only=True`, validates exact layout
+and schema compatibility, loads weights strictly on CPU, then selects the device.
+Library versions are recorded rather than required to match exactly.
+
+Loaded agent metadata includes the source path and SHA-256 of the loaded file.
+Sampling seeds and deterministic mode are supplied by the caller. This is an
+inference checkpoint, not a training-resume checkpoint: it has no optimizer,
+rollouts, environment, or advanced sampling-RNG state. Part 3 can add training
+state around this policy payload. Saving/loading alone does not train a model.
