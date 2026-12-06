@@ -36,6 +36,13 @@ worker failure cleanup, signals, and artifact hashes. Actual Duke CPU/CUDA smoke
 runs and retrieved exports are recorded in `docs/duke_smoke.json`; longer training
 and strategic conclusions require their own evidence.
 
+OpenAI Codex supervised the three authorized Duke runs, retrieved and verified
+their artifacts, generated training/validation evidence, and prepared the model
+handoff on December 6, 2026. A random-opponent cross-check exposed specialization
+in heuristic-only checkpoint selection; a retained earlier checkpoint was chosen
+using both validation baselines. No extra training run or external benchmark data
+was used. Selection/uncertainty limitations are documented in the handoff.
+
 ## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.

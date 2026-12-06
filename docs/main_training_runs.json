@@ -1,0 +1,1706 @@
+{
+  "purpose": "Completed training and local validation evidence; final held-out evaluation remains pending",
+  "job_array_id": "14097167",
+  "training_source_revision": "67209ceb20bd2b9d2151a5804f03ac331473e058",
+  "total_learner_decisions": 91125822,
+  "stack_bb": 200,
+  "metrics_file": "main_training_metrics.csv",
+  "ci_method": "Approximate normal 95% CI using independent paired-deal means; 100*(mean +/- 1.96*sample_sd/sqrt(pairs)). Validation data were used for selection.",
+  "runs": [
+    {
+      "seed": 0,
+      "config": {
+        "seed": 0,
+        "device": "cuda",
+        "threads": 1,
+        "updates": 916,
+        "num_envs": 128,
+        "rollout_steps": 32768,
+        "epochs": 4,
+        "minibatch_size": 1024,
+        "gamma": 1.0,
+        "gae_lambda": 0.95,
+        "learning_rate": 0.0003,
+        "adam_epsilon": 1e-05,
+        "clip_range": 0.2,
+        "value_coefficient": 0.5,
+        "entropy_coefficient": 0.01,
+        "max_grad_norm": 0.5,
+        "opponent": "self_play",
+        "stack_bb": 200,
+        "num_workers": 16,
+        "pool_interval": 25,
+        "pool_size": 8,
+        "target_kl": 0.02,
+        "validation_interval": 50,
+        "validation_hands": 2000,
+        "checkpoint_interval": 50
+      },
+      "runtime": {
+        "python": "3.12.12",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2",
+        "optimization_device": "cuda",
+        "rollout_device": "cpu",
+        "hostname": "compsci-cluster-fitz-05",
+        "slurm_job_id": "14097168",
+        "slurm_cpus": "17",
+        "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/d0ceaedd04a5fbc5",
+        "gpu": "NVIDIA RTX A6000",
+        "source_sha256": "d0ceaedd04a5fbc54d223df1db705dfb834d5be2cdd021530c841a3a28c2b639",
+        "source_revision": "67209ceb20bd2b9d2151a5804f03ac331473e058",
+        "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+        "cpu_affinity_count": 18
+      },
+      "status": {
+        "state": "complete",
+        "completed_updates": 916,
+        "learner_decisions": 30166695,
+        "elapsed_seconds": 5475.758354130201,
+        "parameter_change_l2_this_invocation": 45.534094635551455
+      },
+      "checkpoint_manifest": {
+        "update": 916,
+        "files": {
+          "training_000916.pt": "8b55ee3739650bbb269ffa35bfba7d14a0aa739698f93c7d6a9ede871d5602e6",
+          "policy_000916.pt": "da2378485fe7f7f5512002f5425b8d60fddf2a2113026ddee4d55d8331c03c45"
+        }
+      },
+      "peak_job_memory_mib": 7466.51171875,
+      "peak_gpu_tensor_mib": 63.52734375,
+      "opponent_hand_counts": {
+        "policy_000000": 2183917,
+        "heuristic": 5259227,
+        "policy_000025": 660842,
+        "policy_000050": 638705,
+        "policy_000075": 643352,
+        "policy_000100": 637985,
+        "policy_000125": 595136,
+        "policy_000150": 591498,
+        "policy_000175": 506091,
+        "policy_000200": 398921,
+        "policy_000225": 355511,
+        "policy_000250": 337491,
+        "policy_000275": 495441,
+        "policy_000300": 614018,
+        "policy_000325": 490438,
+        "policy_000350": 413825,
+        "policy_000375": 473356,
+        "policy_000400": 472375,
+        "policy_000425": 482278,
+        "policy_000450": 514572,
+        "policy_000475": 539672,
+        "policy_000500": 556668,
+        "policy_000525": 582596,
+        "policy_000550": 628737,
+        "policy_000575": 663705,
+        "policy_000600": 669684,
+        "policy_000625": 660058,
+        "policy_000650": 608995,
+        "policy_000675": 599941,
+        "policy_000700": 598667,
+        "policy_000725": 580685,
+        "policy_000750": 537766,
+        "policy_000775": 479665,
+        "policy_000800": 420550,
+        "policy_000825": 393554,
+        "policy_000850": 397161,
+        "policy_000875": 370539,
+        "policy_000900": 226797
+      },
+      "validation": [
+        {
+          "update": 0,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -423.9,
+              "ci95_normal": [
+                -577.9234438418935,
+                -269.8765561581065
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 38.775,
+              "ci95_normal": [
+                -387.9291006112755,
+                465.47910061127544
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 50,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -329.4,
+              "ci95_normal": [
+                -474.6100030011555,
+                -184.18999699884446
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 2002.5,
+              "ci95_normal": [
+                1593.7817992728908,
+                2411.2182007271094
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 100,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -33.85,
+              "ci95_normal": [
+                -85.48672917685708,
+                17.78672917685708
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 364.4,
+              "ci95_normal": [
+                162.78380728972436,
+                566.0161927102756
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 150,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 6.55,
+              "ci95_normal": [
+                -12.856487717294996,
+                25.956487717294998
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -82.375,
+              "ci95_normal": [
+                -182.1269691400742,
+                17.376969140074223
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 200,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 36.35,
+              "ci95_normal": [
+                25.88192969167765,
+                46.81807030832235
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -220.775,
+              "ci95_normal": [
+                -281.3615784933638,
+                -160.18842150663622
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 250,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 14.625,
+              "ci95_normal": [
+                -0.7332772293787695,
+                29.98327722937877
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -339.125,
+              "ci95_normal": [
+                -410.56221501755556,
+                -267.68778498244444
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 300,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -17.525,
+              "ci95_normal": [
+                -20.145679904559533,
+                -14.904320095440465
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -9.6,
+              "ci95_normal": [
+                -65.14957219560844,
+                45.94957219560844
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 350,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -112.825,
+              "ci95_normal": [
+                -205.89065715005603,
+                -19.759342849943977
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -351.675,
+              "ci95_normal": [
+                -565.7157469858981,
+                -137.63425301410186
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 400,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -481.2,
+              "ci95_normal": [
+                -669.194936919065,
+                -293.205063080935
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 362.3,
+              "ci95_normal": [
+                -46.14984529126025,
+                770.7498452912603
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 450,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -501.125,
+              "ci95_normal": [
+                -697.3803973881456,
+                -304.8696026118543
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 192.8,
+              "ci95_normal": [
+                -210.5587790070498,
+                596.1587790070498
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 500,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -438.55,
+              "ci95_normal": [
+                -629.2944172061959,
+                -247.8055827938041
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 357.375,
+              "ci95_normal": [
+                -56.29391515478943,
+                771.0439151547894
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 550,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -421.725,
+              "ci95_normal": [
+                -612.6709606205807,
+                -230.7790393794194
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -190.575,
+              "ci95_normal": [
+                -620.7637964974249,
+                239.61379649742491
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 600,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -190.45,
+              "ci95_normal": [
+                -327.0928458712852,
+                -53.807154128714785
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -324.75,
+              "ci95_normal": [
+                -697.844995747399,
+                48.34499574739908
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 650,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -60.325,
+              "ci95_normal": [
+                -152.11647474393612,
+                31.466474743936132
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 382.15,
+              "ci95_normal": [
+                63.16283180780562,
+                701.1371681921944
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 700,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 23.65,
+              "ci95_normal": [
+                -54.798774591569746,
+                102.09877459156974
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -179.875,
+              "ci95_normal": [
+                -493.1771498906465,
+                133.4271498906465
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 750,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -115.9,
+              "ci95_normal": [
+                -219.30143179473487,
+                -12.498568205265158
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 280.875,
+              "ci95_normal": [
+                -47.28415426863427,
+                609.0341542686342
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 800,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -418.575,
+              "ci95_normal": [
+                -607.497868593584,
+                -229.65213140641595
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 353.575,
+              "ci95_normal": [
+                -44.30523845260541,
+                751.4552384526054
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 850,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -351.75,
+              "ci95_normal": [
+                -527.669161959818,
+                -175.83083804018207
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 308.075,
+              "ci95_normal": [
+                -83.52967584186507,
+                699.679675841865
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 900,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -276.6,
+              "ci95_normal": [
+                -419.36091191735744,
+                -133.8390880826426
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 148.45,
+              "ci95_normal": [
+                -221.03104286091542,
+                517.9310428609153
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 916,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -255.4,
+              "ci95_normal": [
+                -378.0431527638778,
+                -132.7568472361222
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 328.475,
+              "ci95_normal": [
+                -39.197486866882514,
+                696.1474868668826
+              ],
+              "pairs": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "config": {
+        "seed": 1,
+        "device": "cuda",
+        "threads": 1,
+        "updates": 916,
+        "num_envs": 128,
+        "rollout_steps": 32768,
+        "epochs": 4,
+        "minibatch_size": 1024,
+        "gamma": 1.0,
+        "gae_lambda": 0.95,
+        "learning_rate": 0.0003,
+        "adam_epsilon": 1e-05,
+        "clip_range": 0.2,
+        "value_coefficient": 0.5,
+        "entropy_coefficient": 0.01,
+        "max_grad_norm": 0.5,
+        "opponent": "self_play",
+        "stack_bb": 200,
+        "num_workers": 16,
+        "pool_interval": 25,
+        "pool_size": 8,
+        "target_kl": 0.02,
+        "validation_interval": 50,
+        "validation_hands": 2000,
+        "checkpoint_interval": 50
+      },
+      "runtime": {
+        "python": "3.12.12",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2",
+        "optimization_device": "cuda",
+        "rollout_device": "cpu",
+        "hostname": "compsci-cluster-fitz-07",
+        "slurm_job_id": "14097169",
+        "slurm_cpus": "17",
+        "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/d0ceaedd04a5fbc5",
+        "gpu": "NVIDIA RTX A6000",
+        "source_sha256": "d0ceaedd04a5fbc54d223df1db705dfb834d5be2cdd021530c841a3a28c2b639",
+        "source_revision": "67209ceb20bd2b9d2151a5804f03ac331473e058",
+        "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+        "cpu_affinity_count": 18
+      },
+      "status": {
+        "state": "complete",
+        "completed_updates": 916,
+        "learner_decisions": 30729336,
+        "elapsed_seconds": 5314.606774948072,
+        "parameter_change_l2_this_invocation": 55.1957619683174
+      },
+      "checkpoint_manifest": {
+        "update": 916,
+        "files": {
+          "training_000916.pt": "8219e99567de2e66963b4cac2499e297da8467ba93704bb283d9cdfb54fb61f6",
+          "policy_000916.pt": "746741317cc0886e00d47397d67751c13ad2948727b928e88874faf14362dc13"
+        }
+      },
+      "peak_job_memory_mib": 6979.66015625,
+      "peak_gpu_tensor_mib": 73.74072265625,
+      "opponent_hand_counts": {
+        "policy_000000": 1621849,
+        "heuristic": 3270094,
+        "policy_000025": 655681,
+        "policy_000050": 641327,
+        "policy_000075": 671068,
+        "policy_000100": 704043,
+        "policy_000125": 691260,
+        "policy_000150": 635597,
+        "policy_000175": 563913,
+        "policy_000200": 472473,
+        "policy_000225": 419876,
+        "policy_000250": 640165,
+        "policy_000275": 712513,
+        "policy_000300": 544418,
+        "policy_000325": 401040,
+        "policy_000350": 423813,
+        "policy_000375": 582109,
+        "policy_000400": 444627,
+        "policy_000425": 347779,
+        "policy_000450": 246570,
+        "policy_000475": 259716,
+        "policy_000500": 282328,
+        "policy_000525": 225916,
+        "policy_000550": 128792,
+        "policy_000575": 111818,
+        "policy_000600": 102424,
+        "policy_000625": 96159,
+        "policy_000650": 85286,
+        "policy_000675": 75735,
+        "policy_000700": 65551,
+        "policy_000725": 57475,
+        "policy_000750": 48908,
+        "policy_000775": 40558,
+        "policy_000800": 31912,
+        "policy_000825": 25215,
+        "policy_000850": 12711,
+        "policy_000875": 9154,
+        "policy_000900": 4774
+      },
+      "validation": [
+        {
+          "update": 0,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -419.275,
+              "ci95_normal": [
+                -575.0465215020706,
+                -263.5034784979293
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 121.25,
+              "ci95_normal": [
+                -300.64615700643304,
+                543.146157006433
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 50,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -353.975,
+              "ci95_normal": [
+                -520.8481935754004,
+                -187.10180642459963
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 1724.675,
+              "ci95_normal": [
+                1279.6694661643235,
+                2169.680533835676
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 100,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -31.05,
+              "ci95_normal": [
+                -70.06647753648906,
+                7.966477536489055
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 301.175,
+              "ci95_normal": [
+                123.3476109524,
+                479.0023890476
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 150,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -14.825,
+              "ci95_normal": [
+                -39.56579288510341,
+                9.915792885103414
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -20.0,
+              "ci95_normal": [
+                -135.71551918987092,
+                95.7155191898709
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 200,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 23.375,
+              "ci95_normal": [
+                -6.418873122684985,
+                53.168873122684985
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -180.275,
+              "ci95_normal": [
+                -282.21436874917356,
+                -78.33563125082645
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 250,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 24.125,
+              "ci95_normal": [
+                -24.35377382201706,
+                72.60377382201706
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 408.35,
+              "ci95_normal": [
+                149.66803046712863,
+                667.0319695328715
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 300,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -2.7,
+              "ci95_normal": [
+                -8.58954373966791,
+                3.1895437396679096
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -110.9,
+              "ci95_normal": [
+                -117.14055430406803,
+                -104.65944569593198
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 350,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 19.05,
+              "ci95_normal": [
+                7.192008107283607,
+                30.907991892716396
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -335.325,
+              "ci95_normal": [
+                -389.9353303690246,
+                -280.7146696309754
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 400,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 30.4,
+              "ci95_normal": [
+                2.0684367105797996,
+                58.731563289420194
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -166.725,
+              "ci95_normal": [
+                -232.54094888905854,
+                -100.90905111094145
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 450,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -12.15,
+              "ci95_normal": [
+                -49.96255109648679,
+                25.662551096486794
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -872.55,
+              "ci95_normal": [
+                -982.643879653381,
+                -762.456120346619
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 500,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -126.475,
+              "ci95_normal": [
+                -253.64780898235858,
+                0.6978089823585947
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -539.85,
+              "ci95_normal": [
+                -831.9580795680135,
+                -247.74192043198656
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 550,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -295.475,
+              "ci95_normal": [
+                -442.5494395624597,
+                -148.40056043754032
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -1143.225,
+              "ci95_normal": [
+                -1533.2272660199035,
+                -753.2227339800963
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 600,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -302.75,
+              "ci95_normal": [
+                -452.02840993785264,
+                -153.47159006214738
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -50.25,
+              "ci95_normal": [
+                -434.3865054752526,
+                333.8865054752526
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 650,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -338.025,
+              "ci95_normal": [
+                -500.1906637629022,
+                -175.85933623709775
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 591.275,
+              "ci95_normal": [
+                207.4447999775835,
+                975.1052000224165
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 700,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -141.325,
+              "ci95_normal": [
+                -216.38643019750083,
+                -66.26356980249913
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 647.375,
+              "ci95_normal": [
+                298.869005287821,
+                995.880994712179
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 750,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -80.0,
+              "ci95_normal": [
+                -123.70084177188778,
+                -36.299158228112226
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 126.35,
+              "ci95_normal": [
+                -196.86684314462386,
+                449.5668431446238
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 800,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -108.6,
+              "ci95_normal": [
+                -158.56355297504263,
+                -58.63644702495738
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 270.425,
+              "ci95_normal": [
+                -32.44635393256311,
+                573.2963539325631
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 850,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -140.3,
+              "ci95_normal": [
+                -227.38415311398268,
+                -53.21584688601733
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 571.6,
+              "ci95_normal": [
+                219.62125521576752,
+                923.5787447842325
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 900,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -96.025,
+              "ci95_normal": [
+                -154.0219732850709,
+                -38.02802671492909
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -117.125,
+              "ci95_normal": [
+                -386.9781704452893,
+                152.72817044528932
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 916,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -84.875,
+              "ci95_normal": [
+                -143.59710296260985,
+                -26.152897037390154
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 145.425,
+              "ci95_normal": [
+                -162.57209574425843,
+                453.42209574425846
+              ],
+              "pairs": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "config": {
+        "seed": 2,
+        "device": "cuda",
+        "threads": 1,
+        "updates": 916,
+        "num_envs": 128,
+        "rollout_steps": 32768,
+        "epochs": 4,
+        "minibatch_size": 1024,
+        "gamma": 1.0,
+        "gae_lambda": 0.95,
+        "learning_rate": 0.0003,
+        "adam_epsilon": 1e-05,
+        "clip_range": 0.2,
+        "value_coefficient": 0.5,
+        "entropy_coefficient": 0.01,
+        "max_grad_norm": 0.5,
+        "opponent": "self_play",
+        "stack_bb": 200,
+        "num_workers": 16,
+        "pool_interval": 25,
+        "pool_size": 8,
+        "target_kl": 0.02,
+        "validation_interval": 50,
+        "validation_hands": 2000,
+        "checkpoint_interval": 50
+      },
+      "runtime": {
+        "python": "3.12.12",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2",
+        "optimization_device": "cuda",
+        "rollout_device": "cpu",
+        "hostname": "compsci-cluster-fitz-07",
+        "slurm_job_id": "14097167",
+        "slurm_cpus": "17",
+        "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/d0ceaedd04a5fbc5",
+        "gpu": "NVIDIA RTX A6000",
+        "source_sha256": "d0ceaedd04a5fbc54d223df1db705dfb834d5be2cdd021530c841a3a28c2b639",
+        "source_revision": "67209ceb20bd2b9d2151a5804f03ac331473e058",
+        "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+        "cpu_affinity_count": 18
+      },
+      "status": {
+        "state": "complete",
+        "completed_updates": 916,
+        "learner_decisions": 30229791,
+        "elapsed_seconds": 5527.580500452314,
+        "parameter_change_l2_this_invocation": 49.39131794829277
+      },
+      "checkpoint_manifest": {
+        "update": 916,
+        "files": {
+          "training_000916.pt": "1264f50b3649b9f44a1f1493dc2b9b13b61ce7d7b6931f0e0ae4c9a2363b63eb",
+          "policy_000916.pt": "9943a1fea222f0deafb021fb4e5cb1024ddb3f2939ecd267bbfc080d0952df30"
+        }
+      },
+      "peak_job_memory_mib": 6922.93359375,
+      "peak_gpu_tensor_mib": 64.53369140625,
+      "opponent_hand_counts": {
+        "policy_000000": 2283244,
+        "heuristic": 5294294,
+        "policy_000025": 727430,
+        "policy_000050": 667506,
+        "policy_000075": 673951,
+        "policy_000100": 618880,
+        "policy_000125": 559035,
+        "policy_000150": 484544,
+        "policy_000175": 366912,
+        "policy_000200": 259139,
+        "policy_000225": 289194,
+        "policy_000250": 429712,
+        "policy_000275": 667284,
+        "policy_000300": 569110,
+        "policy_000325": 452603,
+        "policy_000350": 436082,
+        "policy_000375": 514473,
+        "policy_000400": 426009,
+        "policy_000425": 404704,
+        "policy_000450": 473384,
+        "policy_000475": 520412,
+        "policy_000500": 459873,
+        "policy_000525": 460250,
+        "policy_000550": 498722,
+        "policy_000575": 654977,
+        "policy_000600": 860401,
+        "policy_000625": 859854,
+        "policy_000650": 843356,
+        "policy_000675": 811299,
+        "policy_000700": 754535,
+        "policy_000725": 682441,
+        "policy_000750": 620946,
+        "policy_000775": 525433,
+        "policy_000800": 418353,
+        "policy_000825": 330925,
+        "policy_000850": 254178,
+        "policy_000875": 208026,
+        "policy_000900": 119371
+      },
+      "validation": [
+        {
+          "update": 0,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -427.95,
+              "ci95_normal": [
+                -582.4024907548479,
+                -273.49750924515206
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 135.95,
+              "ci95_normal": [
+                -289.0360826721518,
+                560.9360826721518
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 50,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -251.875,
+              "ci95_normal": [
+                -382.0763255560463,
+                -121.6736744439537
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 1223.225,
+              "ci95_normal": [
+                826.226829390832,
+                1620.223170609168
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 100,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -5.75,
+              "ci95_normal": [
+                -25.668746887733114,
+                14.168746887733114
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -44.925,
+              "ci95_normal": [
+                -134.34848707264345,
+                44.49848707264346
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 150,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 27.15,
+              "ci95_normal": [
+                6.167815168951439,
+                48.13218483104856
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -131.325,
+              "ci95_normal": [
+                -215.19228245542152,
+                -47.45771754457846
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 200,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": 34.45,
+              "ci95_normal": [
+                23.977656446836008,
+                44.922343553164
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -173.0,
+              "ci95_normal": [
+                -252.77895911778944,
+                -93.22104088221057
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 250,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -64.025,
+              "ci95_normal": [
+                -123.90628248351794,
+                -4.143717516482077
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 163.95,
+              "ci95_normal": [
+                -63.34724363044532,
+                391.24724363044527
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 300,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -22.875,
+              "ci95_normal": [
+                -62.369834038019334,
+                16.619834038019334
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -123.725,
+              "ci95_normal": [
+                -216.23750585590437,
+                -31.21249414409563
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 350,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -281.2,
+              "ci95_normal": [
+                -367.76348067795726,
+                -194.63651932204272
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -1571.075,
+              "ci95_normal": [
+                -1821.9069558366116,
+                -1320.2430441633885
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 400,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -290.875,
+              "ci95_normal": [
+                -435.3365539246943,
+                -146.41344607530576
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 208.8,
+              "ci95_normal": [
+                -136.92778629539265,
+                554.5277862953926
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 450,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -216.95,
+              "ci95_normal": [
+                -354.60473965710753,
+                -79.29526034289242
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 796.7,
+              "ci95_normal": [
+                456.6385222557227,
+                1136.7614777442773
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 500,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -26.425,
+              "ci95_normal": [
+                -109.38184065562383,
+                56.53184065562384
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -271.95,
+              "ci95_normal": [
+                -537.0745551873295,
+                -6.825444812670526
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 550,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -54.45,
+              "ci95_normal": [
+                -131.55869988732994,
+                22.65869988732993
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -1914.375,
+              "ci95_normal": [
+                -2200.4130988021375,
+                -1628.3369011978625
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 600,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -33.05,
+              "ci95_normal": [
+                -52.7795710721417,
+                -13.320428927858295
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -80.0,
+              "ci95_normal": [
+                -114.14050002184709,
+                -45.859499978152904
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 650,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -23.55,
+              "ci95_normal": [
+                -25.71854458603498,
+                -21.38145541396502
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -68.05,
+              "ci95_normal": [
+                -177.2396181503893,
+                41.13961815038931
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 700,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -1.325,
+              "ci95_normal": [
+                -29.369089601064832,
+                26.719089601064834
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -119.85,
+              "ci95_normal": [
+                -219.73836228552398,
+                -19.961637714476026
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 750,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -72.2,
+              "ci95_normal": [
+                -160.01438709252852,
+                15.614387092528517
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 554.825,
+              "ci95_normal": [
+                287.3403819692915,
+                822.3096180307086
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 800,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -56.375,
+              "ci95_normal": [
+                -137.1664242491566,
+                24.416424249156577
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 9.175,
+              "ci95_normal": [
+                -220.838512652439,
+                239.18851265243902
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 850,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -280.675,
+              "ci95_normal": [
+                -438.91228994709434,
+                -122.43771005290566
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 237.825,
+              "ci95_normal": [
+                -109.73611959781562,
+                585.3861195978157
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 900,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -131.525,
+              "ci95_normal": [
+                -247.32743860673344,
+                -15.722561393266574
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": -15.8,
+              "ci95_normal": [
+                -300.55674732325855,
+                268.9567473232585
+              ],
+              "pairs": 1000
+            }
+          }
+        },
+        {
+          "update": 916,
+          "opponents": {
+            "heuristic": {
+              "hands": 2000,
+              "bb_per_100": -119.575,
+              "ci95_normal": [
+                -236.88047905245827,
+                -2.2695209475417215
+              ],
+              "pairs": 1000
+            },
+            "random": {
+              "hands": 2000,
+              "bb_per_100": 215.8,
+              "ci95_normal": [
+                -63.26761983687288,
+                494.8676198368729
+              ],
+              "pairs": 1000
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

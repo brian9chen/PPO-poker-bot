@@ -55,6 +55,10 @@ code, dependencies, hardware behavior, and thread count. See [TRAINING.md](docs/
 
 ## Parallel self-play on Duke
 
+The completed campaign and included `models/trained_policy.pt` are described in
+[the overnight handoff](docs/OVERNIGHT_TRAINING.md). Duke access is needed to run
+new training, not to load or evaluate that CPU-portable export.
+
 The `duke` SSH alias must already authenticate without a password prompt. Sync
 the current source before submitting; output prints a content-addressed release.
 Setup installs Python 3.12.12 and the pinned CUDA-capable dependencies in scratch,
@@ -107,6 +111,9 @@ python scripts/select_policy.py runs/duke/main-ARRAYJOBID/seed-{0,1,2}
 ```
 
 This is model selection, not Part 5's independent final test.
+The helper ranks by heuristic score alone. The completed campaign's cross-opponent
+check led to the balanced selection documented in the handoff; use
+`models/trained_policy.pt` as the frozen starting model for Part 5.
 
 Use `--device cpu` for CPU-only production if its measured runtime plus queue
 delay is preferable. The self-play configuration fixes 200 BB and uses a bounded

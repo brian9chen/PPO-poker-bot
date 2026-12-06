@@ -17,6 +17,12 @@ python scripts/train.py --updates 4 --rollout-steps 256 --output-dir runs/quicks
 python scripts/evaluate.py --agent-a neural --checkpoint-a runs/quickstart/policy_latest.pt --agent-b heuristic --hands 100 --output runs/match.json
 ```
 
+A trained 200 BB policy is included at `models/trained_policy.pt`:
+
+```sh
+python scripts/evaluate.py --agent-a neural --checkpoint-a models/trained_policy.pt --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/trained_match.json
+```
+
 See [SETUP.md](SETUP.md) for setup, evaluation, and timing commands; the
 [environment contract](docs/ENVIRONMENT.md), [policy contract](docs/POLICY.md),
 and [training contract](docs/TRAINING.md) describe shared interfaces.
@@ -40,8 +46,13 @@ Formal trained-agent evaluation and the independent GTO Wizard benchmark remain 
 The [Duke self-play smoke record](docs/duke_smoke.json) verifies CPU/CUDA updates,
 pool promotion/eviction, resume, and CPU loading of GPU exports. See the
 [self-play contract](docs/SELF_PLAY.md) and [Duke measurements](docs/DUKE_RESULTS.md).
-A 50-update GPU pilot completed 1.65 million decisions; the proposed three main
-runs remain unlaunched. Pilot results do not establish playing strength.
+The three main GPU/self-play runs completed 91.13 million learner decisions.
+The selected earlier checkpoint scores +5.19 bb/100 against the heuristic
+(95% interval -17.94 to +28.31) and +133.83 against random (+24.21 to +243.45),
+using 10,000 validation hands per opponent at 200 BB. These data were used for
+selection, so they are not independent final tests. See the
+[trained-model handoff](docs/OVERNIGHT_TRAINING.md) for the checkpoint, curves,
+selection tradeoff, reproducible settings and remaining evaluation work.
 
 ## Repository Structure
 

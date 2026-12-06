@@ -1,6 +1,7 @@
 # Duke training readiness
 
-Verified December 6, 2026. The three main training runs have not been submitted.
+Initial readiness checks recorded December 6, 2026. The main campaign has since
+completed; see the [trained-model results](OVERNIGHT_TRAINING.md).
 
 ## Correctness and pilot
 
@@ -68,6 +69,5 @@ waves, excluding queue delay. Later policy behavior can change simulation cost.
 Request four hours of walltime per job and save/resume at update boundaries.
 
 Use [SETUP.md](../SETUP.md) for sync, test-only submission, three-seed launch,
-retrieval, plotting, and validation-based checkpoint selection. The remaining
-gate is the author's request to launch the main campaign; formal held-out
-evaluation remains Part 5.
+retrieval, plotting, and validation-based checkpoint selection. The main
+campaign is now complete; formal held-out evaluation remains Part 5.
