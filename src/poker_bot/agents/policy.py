@@ -7,7 +7,7 @@ import torch
 
 from poker_bot.env import Observation
 
-from .encoding import ENCODER_SCHEMA_VERSION, EncoderConfig, ObservationEncoder
+from .encoding import ENCODER_SCHEMA_VERSION, EncodedBatch, EncoderConfig, ObservationEncoder
 from .network import ActorCritic, ModelConfig, masked_distribution
 
 
@@ -58,7 +58,18 @@ class PolicyAgent:
         }
 
     def infer_batch(self, observations: Sequence[Observation]) -> PolicyBatch:
-        encoded = self.encoder.encode_batch(observations)
+        return self.infer_encoded(self.encoder.encode_batch(observations))
+
+    def infer_encoded(self, encoded: EncodedBatch) -> PolicyBatch:
+        if (
+            encoded.features.ndim != 2 or encoded.features.shape[0] == 0
+            or encoded.features.shape[1] != self.encoder.input_dim
+            or encoded.features.dtype != np.float32
+            or not np.isfinite(encoded.features).all()
+        ):
+            raise ValueError("features must be finite float32 [nonempty batch, input_dim]")
+        if encoded.masks.shape != (len(encoded.features), 9) or encoded.masks.dtype != np.bool_:
+            raise ValueError("masks must be boolean [batch, 9]")
         features = torch.from_numpy(encoded.features).to(self.device)
         masks = torch.from_numpy(encoded.masks).to(self.device)
         with torch.inference_mode():
