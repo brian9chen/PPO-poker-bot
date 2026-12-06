@@ -8,10 +8,15 @@ OpenAI Codex implemented the heads-up environment, private seeded dealing, seat 
 
 ## Project and Course Materials
 
+OpenAI Codex implemented the Part 2 random/rule-based baselines, actor-relative
+observation encoder, and their tests on December 5, 2026, following the author's
+approved plan. The heuristic is project-specific and is not borrowed poker strategy.
+
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
 
 ## External Resources
 
 - [PokerKit 0.7.8](https://github.com/uoftcprg/pokerkit/tree/v0.7.8), MIT license: game rules, dealing, hand evaluation, and settlement. Its API/source were inspected to verify heads-up seat mapping and explicit dealing controls; the environment and tests are project-specific code.
 - [pytest](https://docs.pytest.org/), MIT license: correctness tests (development dependency).
+- [NumPy 2.3.5](https://numpy.org/), BSD license: batched feature arrays.
 - PyTorch remains a planned dependency.
