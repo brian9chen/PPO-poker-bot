@@ -43,6 +43,13 @@ in heuristic-only checkpoint selection; a retained earlier checkpoint was chosen
 using both validation baselines. No extra training run or external benchmark data
 was used. Selection/uncertainty limitations are documented in the handoff.
 
+OpenAI Codex implemented Part 5's terminal outcome records, paired uncertainty,
+showdown metrics, frozen CPU/Slurm evaluation suite, and analysis/reporting on
+December 6, 2026, following the author's approved scope. Hand-calculated tests
+cover metrics and settlement; replay and artifact checks protect reproducibility.
+The GTO Wizard key failed authentication, so the author requested skipping that
+integration. No external hands were played and no benchmark data was used.
+
 ## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.

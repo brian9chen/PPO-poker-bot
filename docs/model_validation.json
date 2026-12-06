@@ -14,7 +14,7 @@
     "action_schema": 1,
     "encoder_schema": 1,
     "initialization_only": false,
-    "final_held_out_testing": "pending Part 5"
+    "final_held_out_testing": "completed; see evaluation_results.json and EVALUATION.md"
   },
   "candidates": [
     {

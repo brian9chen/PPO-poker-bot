@@ -1,0 +1,205 @@
+{
+  "recorded_at_utc": "2026-12-06T23:21:50.814332+00:00",
+  "hardware": {
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_model": "Apple M3 Pro",
+    "logical_cpus": 11
+  },
+  "python": "3.12.12",
+  "library_versions": {
+    "torch": "2.15.0",
+    "numpy": "2.3.5",
+    "pokerkit": "0.7.8"
+  },
+  "device": "cpu",
+  "threads": 1,
+  "seed": 0,
+  "observation_workload": "random legal play",
+  "stack_bb": 200,
+  "model": {
+    "type": "neural",
+    "seed": 1,
+    "initialization_seed": 1,
+    "deterministic": false,
+    "device": "cpu",
+    "model_config": {
+      "input_dim": 388,
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "action_dim": 9
+    },
+    "encoder_schema_version": 1,
+    "encoder_config": {
+      "history_length": 16,
+      "chip_scale_bb": 200.0
+    },
+    "checkpoint": {
+      "path": "models/trained_policy.pt",
+      "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+      "format_version": 1
+    }
+  },
+  "parameters": 67594,
+  "warmup_iterations_per_case": 100,
+  "results": [
+    {
+      "batch_size": 1,
+      "mode": "forward_only",
+      "trials": [
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.020979124936275184,
+          "milliseconds_per_batch": 0.020979124936275184,
+          "states_per_second": 47666.43046540475
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.02095879102125764,
+          "milliseconds_per_batch": 0.02095879102125764,
+          "states_per_second": 47712.675744786095
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.020913833985105157,
+          "milliseconds_per_batch": 0.020913833985105157,
+          "states_per_second": 47815.240415133856
+        }
+      ],
+      "median_milliseconds_per_batch": 0.02095879102125764,
+      "median_states_per_second": 47712.675744786095
+    },
+    {
+      "batch_size": 1,
+      "mode": "encode_and_infer",
+      "trials": [
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.09447637503035367,
+          "milliseconds_per_batch": 0.09447637503035367,
+          "states_per_second": 10584.65674279646
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.0947221249807626,
+          "milliseconds_per_batch": 0.0947221249807626,
+          "states_per_second": 10557.195588708477
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.09351629205048084,
+          "milliseconds_per_batch": 0.09351629205048084,
+          "states_per_second": 10693.323891201675
+        }
+      ],
+      "median_milliseconds_per_batch": 0.09447637503035367,
+      "median_states_per_second": 10584.65674279646
+    },
+    {
+      "batch_size": 32,
+      "mode": "forward_only",
+      "trials": [
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.05139874992892146,
+          "milliseconds_per_batch": 0.05139874992892146,
+          "states_per_second": 622583.2348890257
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.051278291968628764,
+          "milliseconds_per_batch": 0.051278291968628764,
+          "states_per_second": 624045.7466792592
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.05129995790775865,
+          "milliseconds_per_batch": 0.05129995790775865,
+          "states_per_second": 623782.1882337313
+        }
+      ],
+      "median_milliseconds_per_batch": 0.05129995790775865,
+      "median_states_per_second": 623782.1882337313
+    },
+    {
+      "batch_size": 32,
+      "mode": "encode_and_infer",
+      "trials": [
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.37076274992432445,
+          "milliseconds_per_batch": 0.37076274992432445,
+          "states_per_second": 86308.56256873552
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.3694838749943301,
+          "milliseconds_per_batch": 0.3694838749943301,
+          "states_per_second": 86607.29781642312
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.36984612501692027,
+          "milliseconds_per_batch": 0.36984612501692027,
+          "states_per_second": 86522.46930675836
+        }
+      ],
+      "median_milliseconds_per_batch": 0.36984612501692027,
+      "median_states_per_second": 86522.46930675836
+    },
+    {
+      "batch_size": 128,
+      "mode": "forward_only",
+      "trials": [
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.13394158298615366,
+          "milliseconds_per_batch": 0.13394158298615366,
+          "states_per_second": 955640.4900278961
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.13465070794336498,
+          "milliseconds_per_batch": 0.13465070794336498,
+          "states_per_second": 950607.7016233564
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 0.1356300840852782,
+          "milliseconds_per_batch": 0.1356300840852782,
+          "states_per_second": 943743.4243535472
+        }
+      ],
+      "median_milliseconds_per_batch": 0.13465070794336498,
+      "median_states_per_second": 950607.7016233564
+    },
+    {
+      "batch_size": 128,
+      "mode": "encode_and_infer",
+      "trials": [
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 1.143787750042975,
+          "milliseconds_per_batch": 1.143787750042975,
+          "states_per_second": 111908.87469741718
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 1.142035415978171,
+          "milliseconds_per_batch": 1.142035415978171,
+          "states_per_second": 112080.58717720766
+        },
+        {
+          "iterations": 1000,
+          "elapsed_seconds": 1.1343517090426758,
+          "milliseconds_per_batch": 1.1343517090426758,
+          "states_per_second": 112839.78238814861
+        }
+      ],
+      "median_milliseconds_per_batch": 1.142035415978171,
+      "median_states_per_second": 112080.58717720766
+    }
+  ]
+}

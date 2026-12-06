@@ -1,0 +1,480 @@
+[
+  {
+    "selection": "largest_showdown_loss",
+    "opponent": "heuristic",
+    "hand_index": 66,
+    "pair_index": 33,
+    "deal_seed": 20000033,
+    "a_seat": 0,
+    "button": 0,
+    "decisions": 8,
+    "a_return_bb": -200.0,
+    "b_return_bb": 200.0,
+    "end_reason": "showdown",
+    "last_action_street": 0,
+    "hole_cards": [
+      [
+        49,
+        21
+      ],
+      [
+        50,
+        41
+      ]
+    ],
+    "board_cards": [
+      44,
+      22,
+      2,
+      37,
+      42
+    ],
+    "actions": [
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 1.5,
+        "call_bb": 0.5,
+        "stack_bb": 199.5,
+        "action": 2,
+        "raise_to_bb": 2.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 3.0,
+        "call_bb": 1.0,
+        "stack_bb": 199.0,
+        "action": 6,
+        "raise_to_bb": 6.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 8.0,
+        "call_bb": 4.0,
+        "stack_bb": 198.0,
+        "action": 6,
+        "raise_to_bb": 18.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 24.0,
+        "call_bb": 12.0,
+        "stack_bb": 194.0,
+        "action": 6,
+        "raise_to_bb": 54.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 72.0,
+        "call_bb": 36.0,
+        "stack_bb": 182.0,
+        "action": 4,
+        "raise_to_bb": 108.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 162.0,
+        "call_bb": 54.0,
+        "stack_bb": 146.0,
+        "action": 2,
+        "raise_to_bb": 162.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 270.0,
+        "call_bb": 54.0,
+        "stack_bb": 92.0,
+        "action": 8,
+        "raise_to_bb": 200.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 362.0,
+        "call_bb": 38.0,
+        "stack_bb": 38.0,
+        "action": 1,
+        "raise_to_bb": null
+      }
+    ]
+  },
+  {
+    "selection": "largest_postflop_fold",
+    "opponent": "heuristic",
+    "hand_index": 9412,
+    "pair_index": 4706,
+    "deal_seed": 20004706,
+    "a_seat": 0,
+    "button": 0,
+    "decisions": 9,
+    "a_return_bb": -180.0,
+    "b_return_bb": 180.0,
+    "end_reason": "fold",
+    "last_action_street": 1,
+    "hole_cards": [
+      [
+        42,
+        18
+      ],
+      [
+        49,
+        51
+      ]
+    ],
+    "board_cards": [
+      48,
+      50,
+      19
+    ],
+    "actions": [
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 1.5,
+        "call_bb": 0.5,
+        "stack_bb": 199.5,
+        "action": 2,
+        "raise_to_bb": 2.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 3.0,
+        "call_bb": 1.0,
+        "stack_bb": 199.0,
+        "action": 6,
+        "raise_to_bb": 6.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 8.0,
+        "call_bb": 4.0,
+        "stack_bb": 198.0,
+        "action": 2,
+        "raise_to_bb": 10.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 16.0,
+        "call_bb": 4.0,
+        "stack_bb": 194.0,
+        "action": 6,
+        "raise_to_bb": 30.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 40.0,
+        "call_bb": 20.0,
+        "stack_bb": 190.0,
+        "action": 4,
+        "raise_to_bb": 60.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 90.0,
+        "call_bb": 30.0,
+        "stack_bb": 170.0,
+        "action": 6,
+        "raise_to_bb": 180.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 240.0,
+        "call_bb": 120.0,
+        "stack_bb": 140.0,
+        "action": 1,
+        "raise_to_bb": null
+      },
+      {
+        "player": 1,
+        "street": 1,
+        "board_cards": [
+          48,
+          50,
+          19
+        ],
+        "pot_bb": 360.0,
+        "call_bb": 0.0,
+        "stack_bb": 20.0,
+        "action": 2,
+        "raise_to_bb": 1.0
+      },
+      {
+        "player": 0,
+        "street": 1,
+        "board_cards": [
+          48,
+          50,
+          19
+        ],
+        "pot_bb": 361.0,
+        "call_bb": 1.0,
+        "stack_bb": 20.0,
+        "action": 0,
+        "raise_to_bb": null
+      }
+    ]
+  },
+  {
+    "selection": "largest_showdown_loss",
+    "opponent": "random",
+    "hand_index": 8,
+    "pair_index": 4,
+    "deal_seed": 21000004,
+    "a_seat": 0,
+    "button": 0,
+    "decisions": 5,
+    "a_return_bb": -200.0,
+    "b_return_bb": 200.0,
+    "end_reason": "showdown",
+    "last_action_street": 0,
+    "hole_cards": [
+      [
+        9,
+        51
+      ],
+      [
+        42,
+        21
+      ]
+    ],
+    "board_cards": [
+      37,
+      15,
+      22,
+      23,
+      28
+    ],
+    "actions": [
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 1.5,
+        "call_bb": 0.5,
+        "stack_bb": 199.5,
+        "action": 2,
+        "raise_to_bb": 2.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 3.0,
+        "call_bb": 1.0,
+        "stack_bb": 199.0,
+        "action": 6,
+        "raise_to_bb": 6.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 8.0,
+        "call_bb": 4.0,
+        "stack_bb": 198.0,
+        "action": 2,
+        "raise_to_bb": 10.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 16.0,
+        "call_bb": 4.0,
+        "stack_bb": 194.0,
+        "action": 8,
+        "raise_to_bb": 200.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 210.0,
+        "call_bb": 190.0,
+        "stack_bb": 190.0,
+        "action": 1,
+        "raise_to_bb": null
+      }
+    ]
+  },
+  {
+    "selection": "largest_postflop_fold",
+    "opponent": "random",
+    "hand_index": 6441,
+    "pair_index": 3220,
+    "deal_seed": 21003220,
+    "a_seat": 1,
+    "button": 0,
+    "decisions": 11,
+    "a_return_bb": -187.5,
+    "b_return_bb": 187.5,
+    "end_reason": "fold",
+    "last_action_street": 1,
+    "hole_cards": [
+      [
+        46,
+        42
+      ],
+      [
+        17,
+        49
+      ]
+    ],
+    "board_cards": [
+      37,
+      25,
+      15
+    ],
+    "actions": [
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 1.5,
+        "call_bb": 0.5,
+        "stack_bb": 199.5,
+        "action": 1,
+        "raise_to_bb": null
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 2.0,
+        "call_bb": 0.0,
+        "stack_bb": 199.0,
+        "action": 2,
+        "raise_to_bb": 2.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 3.0,
+        "call_bb": 1.0,
+        "stack_bb": 199.0,
+        "action": 7,
+        "raise_to_bb": 10.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 12.0,
+        "call_bb": 8.0,
+        "stack_bb": 198.0,
+        "action": 6,
+        "raise_to_bb": 30.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 40.0,
+        "call_bb": 20.0,
+        "stack_bb": 190.0,
+        "action": 2,
+        "raise_to_bb": 50.0
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 80.0,
+        "call_bb": 20.0,
+        "stack_bb": 170.0,
+        "action": 3,
+        "raise_to_bb": 75.0
+      },
+      {
+        "player": 0,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 125.0,
+        "call_bb": 25.0,
+        "stack_bb": 150.0,
+        "action": 5,
+        "raise_to_bb": 187.5
+      },
+      {
+        "player": 1,
+        "street": 0,
+        "board_cards": [],
+        "pot_bb": 262.5,
+        "call_bb": 112.5,
+        "stack_bb": 125.0,
+        "action": 1,
+        "raise_to_bb": null
+      },
+      {
+        "player": 1,
+        "street": 1,
+        "board_cards": [
+          37,
+          25,
+          15
+        ],
+        "pot_bb": 375.0,
+        "call_bb": 0.0,
+        "stack_bb": 12.5,
+        "action": 1,
+        "raise_to_bb": null
+      },
+      {
+        "player": 0,
+        "street": 1,
+        "board_cards": [
+          37,
+          25,
+          15
+        ],
+        "pot_bb": 375.0,
+        "call_bb": 0.0,
+        "stack_bb": 12.5,
+        "action": 8,
+        "raise_to_bb": 12.5
+      },
+      {
+        "player": 1,
+        "street": 1,
+        "board_cards": [
+          37,
+          25,
+          15
+        ],
+        "pot_bb": 387.5,
+        "call_bb": 12.5,
+        "stack_bb": 12.5,
+        "action": 0,
+        "raise_to_bb": null
+      }
+    ]
+  }
+]

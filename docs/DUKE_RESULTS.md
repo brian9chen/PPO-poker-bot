@@ -70,4 +70,4 @@ Request four hours of walltime per job and save/resume at update boundaries.
 
 Use [SETUP.md](../SETUP.md) for sync, test-only submission, three-seed launch,
 retrieval, plotting, and validation-based checkpoint selection. The main
-campaign is now complete; formal held-out evaluation remains Part 5.
+campaign is now complete; [Part 5 held-out evaluation](EVALUATION.md) is also complete.

@@ -1,0 +1,112 @@
+{
+  "timezone": "UTC",
+  "pilot_job_id": "14117908",
+  "final_array_job_id": "14117976",
+  "requested_resources_per_task": {
+    "cpus": 1,
+    "memory_gib": 4,
+    "wall_minutes": 10
+  },
+  "max_concurrent_tasks": 4,
+  "jobs": [
+    {
+      "JobID": "14117908",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:17:16",
+      "Start": "2026-12-06T23:17:16",
+      "End": "2026-12-06T23:17:40",
+      "ElapsedRaw": "24",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 0.0
+    },
+    {
+      "JobID": "14117976_0",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:20:35",
+      "End": "2026-12-06T23:21:00",
+      "ElapsedRaw": "25",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 30.0
+    },
+    {
+      "JobID": "14117976_1",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:20:35",
+      "End": "2026-12-06T23:21:07",
+      "ElapsedRaw": "32",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 30.0
+    },
+    {
+      "JobID": "14117976_2",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:20:35",
+      "End": "2026-12-06T23:20:52",
+      "ElapsedRaw": "17",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 30.0
+    },
+    {
+      "JobID": "14117976_3",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:20:35",
+      "End": "2026-12-06T23:21:05",
+      "ElapsedRaw": "30",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 30.0
+    },
+    {
+      "JobID": "14117976_4",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:21:05",
+      "End": "2026-12-06T23:21:23",
+      "ElapsedRaw": "18",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 60.0
+    },
+    {
+      "JobID": "14117976_5",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:21:05",
+      "End": "2026-12-06T23:21:23",
+      "ElapsedRaw": "18",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 60.0
+    },
+    {
+      "JobID": "14117976_6",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:21:05",
+      "End": "2026-12-06T23:21:25",
+      "ElapsedRaw": "20",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 60.0
+    },
+    {
+      "JobID": "14117976_7",
+      "State": "COMPLETED",
+      "Submit": "2026-12-06T23:20:05",
+      "Start": "2026-12-06T23:21:08",
+      "End": "2026-12-06T23:21:36",
+      "ElapsedRaw": "28",
+      "AllocCPUS": "1",
+      "ReqMem": "4G",
+      "queue_seconds": 63.0
+    }
+  ]
+}

@@ -1,0 +1,1735 @@
+{
+  "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+  "reports": [
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 20000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": false
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 20000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/evaluation/initial.pt",
+            "sha256": "a6185e7f986a8706c37a7a4d346d05f2dea3013ce710aa3e2188af09e4f262ec",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": -35871.0,
+          "bb_per_100": -358.71
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": 35871.0,
+          "bb_per_100": 358.71
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -21256.5,
+            "bb_per_100": -425.13
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -14614.5,
+            "bb_per_100": -292.29
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 14614.5,
+            "bb_per_100": 292.29
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 21256.5,
+            "bb_per_100": 425.13
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 1291.5237659665966,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -428.4205976842875,
+            -288.9994023157125
+          ],
+          "showdowns": 320,
+          "showdown_wins": 78,
+          "showdown_losses": 238,
+          "showdown_ties": 4,
+          "showdown_win_rate": 0.25,
+          "fold_wins": 8576,
+          "fold_losses": 1104
+        },
+        "b": {
+          "variance_bb2": 1291.5237659665966,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            288.9994023157125,
+            428.4205976842875
+          ],
+          "showdowns": 320,
+          "showdown_wins": 238,
+          "showdown_losses": 78,
+          "showdown_ties": 4,
+          "showdown_win_rate": 0.75,
+          "fold_wins": 1104,
+          "fold_losses": 8576
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "call": 1003,
+            "raise": 5030,
+            "fold": 993
+          },
+          "1": {
+            "bet": 1203,
+            "check": 203,
+            "fold": 51,
+            "raise": 152,
+            "call": 48
+          },
+          "2": {
+            "bet": 302,
+            "check": 55,
+            "fold": 36,
+            "raise": 92,
+            "call": 35
+          },
+          "3": {
+            "bet": 99,
+            "fold": 24,
+            "call": 20,
+            "check": 20,
+            "raise": 51
+          }
+        },
+        "b": {
+          "0": {
+            "check": 673,
+            "fold": 7383,
+            "raise": 2026,
+            "call": 649
+          },
+          "1": {
+            "check": 881,
+            "fold": 960,
+            "call": 234,
+            "bet": 90,
+            "raise": 161
+          },
+          "2": {
+            "fold": 186,
+            "call": 116,
+            "check": 208,
+            "raise": 92,
+            "bet": 71
+          },
+          "3": {
+            "raise": 54,
+            "call": 49,
+            "check": 55,
+            "bet": 41,
+            "fold": 47
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 0,
+        "policy": "initial",
+        "opponent": "heuristic",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 20000000,
+        "checkpoint_sha256": "a6185e7f986a8706c37a7a4d346d05f2dea3013ce710aa3e2188af09e4f262ec"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-36",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117979",
+        "load_seconds": 0.1342231770977378,
+        "match_seconds": 12.530105570098385,
+        "hands_per_second": 798.0778728523898,
+        "decisions_per_second": 1866.9435679635953,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 21000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": false
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 21000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/evaluation/initial.pt",
+            "sha256": "a6185e7f986a8706c37a7a4d346d05f2dea3013ce710aa3e2188af09e4f262ec",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "random",
+          "seed": 21000002
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": 1852.0,
+          "bb_per_100": 18.52
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": -1852.0,
+          "bb_per_100": -18.52
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -2588.0,
+            "bb_per_100": -51.76
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 4440.0,
+            "bb_per_100": 88.8
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -4440.0,
+            "bb_per_100": -88.8
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 2588.0,
+            "bb_per_100": 51.76
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 12547.151966156616,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -172.52764987772193,
+            209.56764987772195
+          ],
+          "showdowns": 2867,
+          "showdown_wins": 1365,
+          "showdown_losses": 1359,
+          "showdown_ties": 143,
+          "showdown_win_rate": 0.5010463899546564,
+          "fold_wins": 3582,
+          "fold_losses": 3551
+        },
+        "b": {
+          "variance_bb2": 12547.151966156616,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -209.56764987772195,
+            172.52764987772193
+          ],
+          "showdowns": 2867,
+          "showdown_wins": 1359,
+          "showdown_losses": 1365,
+          "showdown_ties": 143,
+          "showdown_win_rate": 0.49895361004534355,
+          "fold_wins": 3551,
+          "fold_losses": 3582
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "raise": 10189,
+            "fold": 2810,
+            "call": 2741,
+            "check": 98
+          },
+          "1": {
+            "bet": 1204,
+            "fold": 553,
+            "check": 221,
+            "raise": 1321,
+            "call": 618
+          },
+          "2": {
+            "bet": 312,
+            "call": 151,
+            "check": 101,
+            "raise": 248,
+            "fold": 147
+          },
+          "3": {
+            "call": 47,
+            "check": 36,
+            "bet": 97,
+            "raise": 47,
+            "fold": 41
+          }
+        },
+        "b": {
+          "0": {
+            "raise": 10133,
+            "call": 2849,
+            "fold": 2785,
+            "check": 119
+          },
+          "1": {
+            "raise": 1328,
+            "check": 217,
+            "bet": 1164,
+            "call": 597,
+            "fold": 600
+          },
+          "2": {
+            "call": 168,
+            "bet": 309,
+            "raise": 237,
+            "check": 107,
+            "fold": 155
+          },
+          "3": {
+            "bet": 85,
+            "check": 34,
+            "raise": 50,
+            "call": 52,
+            "fold": 42
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 1,
+        "policy": "initial",
+        "opponent": "random",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 21000000,
+        "checkpoint_sha256": "a6185e7f986a8706c37a7a4d346d05f2dea3013ce710aa3e2188af09e4f262ec"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-38",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117980",
+        "load_seconds": 0.15085836127400398,
+        "match_seconds": 20.453445692081004,
+        "hands_per_second": 488.9151759828769,
+        "decisions_per_second": 2054.0793288568607,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 20000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": true
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 20000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/trained_policy.pt",
+            "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": -441.0,
+          "bb_per_100": -4.41
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": 441.0,
+          "bb_per_100": 4.41
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -113.0,
+            "bb_per_100": -2.26
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -328.0,
+            "bb_per_100": -6.56
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 328.0,
+            "bb_per_100": 6.56
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 113.0,
+            "bb_per_100": 2.26
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 133.72632782278228,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -27.035079015904078,
+            18.215079015904077
+          ],
+          "showdowns": 280,
+          "showdown_wins": 108,
+          "showdown_losses": 170,
+          "showdown_ties": 2,
+          "showdown_win_rate": 0.3892857142857143,
+          "fold_wins": 7692,
+          "fold_losses": 2028
+        },
+        "b": {
+          "variance_bb2": 133.72632782278228,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -18.215079015904077,
+            27.035079015904078
+          ],
+          "showdowns": 280,
+          "showdown_wins": 170,
+          "showdown_losses": 108,
+          "showdown_ties": 2,
+          "showdown_win_rate": 0.6107142857142858,
+          "fold_wins": 2028,
+          "fold_losses": 7692
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "raise": 5135,
+            "fold": 1631,
+            "call": 30
+          },
+          "1": {
+            "bet": 1086,
+            "fold": 122,
+            "check": 24,
+            "raise": 6,
+            "call": 1
+          },
+          "2": {
+            "bet": 393,
+            "fold": 143,
+            "raise": 2
+          },
+          "3": {
+            "bet": 251,
+            "fold": 132,
+            "raise": 4,
+            "check": 1
+          }
+        },
+        "b": {
+          "0": {
+            "fold": 7109,
+            "raise": 1796,
+            "call": 1230,
+            "check": 4
+          },
+          "1": {
+            "check": 1068,
+            "fold": 578,
+            "call": 509,
+            "bet": 124,
+            "raise": 5
+          },
+          "2": {
+            "raise": 7,
+            "check": 373,
+            "call": 383,
+            "bet": 138,
+            "fold": 5
+          },
+          "3": {
+            "check": 239,
+            "call": 249,
+            "bet": 130,
+            "raise": 6
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 2,
+        "policy": "selected",
+        "opponent": "heuristic",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 20000000,
+        "checkpoint_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-39",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117981",
+        "load_seconds": 0.017485610907897353,
+        "match_seconds": 10.633140590041876,
+        "hands_per_second": 940.4559184861316,
+        "decisions_per_second": 2154.960691619122,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 21000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": true
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 21000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/trained_policy.pt",
+            "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "random",
+          "seed": 21000002
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": 21311.5,
+          "bb_per_100": 213.115
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": -21311.5,
+          "bb_per_100": -213.115
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 15532.5,
+            "bb_per_100": 310.65
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 5779.0,
+            "bb_per_100": 115.58
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -5779.0,
+            "bb_per_100": -115.58
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -15532.5,
+            "bb_per_100": -310.65
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 3424.405115189019,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            100.3391920014043,
+            325.8908079985957
+          ],
+          "showdowns": 757,
+          "showdown_wins": 431,
+          "showdown_losses": 295,
+          "showdown_ties": 31,
+          "showdown_win_rate": 0.5898282694848085,
+          "fold_wins": 2043,
+          "fold_losses": 7200
+        },
+        "b": {
+          "variance_bb2": 3424.405115189019,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -325.8908079985957,
+            -100.3391920014043
+          ],
+          "showdowns": 757,
+          "showdown_wins": 295,
+          "showdown_losses": 431,
+          "showdown_ties": 31,
+          "showdown_win_rate": 0.41017173051519157,
+          "fold_wins": 7200,
+          "fold_losses": 2043
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "raise": 8580,
+            "call": 872,
+            "fold": 6001,
+            "check": 9
+          },
+          "1": {
+            "bet": 392,
+            "fold": 1131,
+            "raise": 233,
+            "call": 52,
+            "check": 24
+          },
+          "2": {
+            "fold": 61,
+            "bet": 43,
+            "raise": 5,
+            "call": 2,
+            "check": 6
+          },
+          "3": {
+            "bet": 4,
+            "fold": 7,
+            "check": 2
+          }
+        },
+        "b": {
+          "0": {
+            "raise": 9722,
+            "call": 1955,
+            "fold": 1910
+          },
+          "1": {
+            "check": 192,
+            "fold": 117,
+            "bet": 1011,
+            "raise": 405,
+            "call": 103
+          },
+          "2": {
+            "bet": 47,
+            "raise": 21,
+            "call": 12,
+            "fold": 15,
+            "check": 23
+          },
+          "3": {
+            "raise": 3,
+            "fold": 1,
+            "check": 2,
+            "bet": 4
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 3,
+        "policy": "selected",
+        "opponent": "random",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 21000000,
+        "checkpoint_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-40",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117982",
+        "load_seconds": 0.13034177385270596,
+        "match_seconds": 17.19458073703572,
+        "hands_per_second": 581.5785887969236,
+        "decisions_per_second": 1917.2901336868179,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 20000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": false
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 20000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/evaluation/specialist.pt",
+            "sha256": "ef3a32e69c2c062bfa0e3cbb2619106b9526aae31542ddca5476f56e57010996",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": 4649.0,
+          "bb_per_100": 46.49
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": -4649.0,
+          "bb_per_100": -46.49
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 3886.5,
+            "bb_per_100": 77.73
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 762.5,
+            "bb_per_100": 15.25
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -762.5,
+            "bb_per_100": -15.25
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -3886.5,
+            "bb_per_100": -77.73
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 17.819899979998,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            38.25719161600699,
+            54.722808383993
+          ],
+          "showdowns": 41,
+          "showdown_wins": 20,
+          "showdown_losses": 21,
+          "showdown_ties": 0,
+          "showdown_win_rate": 0.4878048780487805,
+          "fold_wins": 8083,
+          "fold_losses": 1876
+        },
+        "b": {
+          "variance_bb2": 17.819899979998,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -54.722808383993,
+            -38.25719161600699
+          ],
+          "showdowns": 41,
+          "showdown_wins": 21,
+          "showdown_losses": 20,
+          "showdown_ties": 0,
+          "showdown_win_rate": 0.5121951219512195,
+          "fold_wins": 1876,
+          "fold_losses": 8083
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "raise": 5097,
+            "fold": 1650
+          },
+          "1": {
+            "bet": 903,
+            "fold": 97,
+            "raise": 4
+          },
+          "2": {
+            "bet": 252,
+            "fold": 98,
+            "raise": 2
+          },
+          "3": {
+            "bet": 50,
+            "fold": 31
+          }
+        },
+        "b": {
+          "0": {
+            "fold": 7348,
+            "raise": 1747,
+            "call": 1002
+          },
+          "1": {
+            "check": 847,
+            "fold": 555,
+            "call": 346,
+            "bet": 95,
+            "raise": 6
+          },
+          "2": {
+            "check": 236,
+            "call": 81,
+            "fold": 167,
+            "bet": 94,
+            "raise": 6
+          },
+          "3": {
+            "check": 48,
+            "call": 37,
+            "fold": 13,
+            "bet": 31
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 4,
+        "policy": "specialist",
+        "opponent": "heuristic",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 20000000,
+        "checkpoint_sha256": "ef3a32e69c2c062bfa0e3cbb2619106b9526aae31542ddca5476f56e57010996"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-36",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117989",
+        "load_seconds": 0.01710327691398561,
+        "match_seconds": 11.468063096981496,
+        "hands_per_second": 871.9868312053582,
+        "decisions_per_second": 1817.482152281328,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 21000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": false
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 21000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/evaluation/specialist.pt",
+            "sha256": "ef3a32e69c2c062bfa0e3cbb2619106b9526aae31542ddca5476f56e57010996",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "random",
+          "seed": 21000002
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": -19485.5,
+          "bb_per_100": -194.855
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": 19485.5,
+          "bb_per_100": 194.855
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -11188.0,
+            "bb_per_100": -223.76
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -8297.5,
+            "bb_per_100": -165.95
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 8297.5,
+            "bb_per_100": 165.95
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 11188.0,
+            "bb_per_100": 223.76
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 178.84011190869086,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -221.04776917573798,
+            -168.662230824262
+          ],
+          "showdowns": 43,
+          "showdown_wins": 13,
+          "showdown_losses": 30,
+          "showdown_ties": 0,
+          "showdown_win_rate": 0.3023255813953488,
+          "fold_wins": 1581,
+          "fold_losses": 8376
+        },
+        "b": {
+          "variance_bb2": 178.84011190869086,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            168.662230824262,
+            221.04776917573798
+          ],
+          "showdowns": 43,
+          "showdown_wins": 30,
+          "showdown_losses": 13,
+          "showdown_ties": 0,
+          "showdown_win_rate": 0.6976744186046512,
+          "fold_wins": 8376,
+          "fold_losses": 1581
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "raise": 6158,
+            "fold": 7649,
+            "call": 4,
+            "check": 1
+          },
+          "1": {
+            "fold": 702,
+            "bet": 228,
+            "raise": 26
+          },
+          "2": {
+            "bet": 14,
+            "fold": 22,
+            "raise": 1
+          },
+          "3": {
+            "fold": 3,
+            "bet": 2
+          }
+        },
+        "b": {
+          "0": {
+            "raise": 8056,
+            "call": 1566,
+            "fold": 1537
+          },
+          "1": {
+            "bet": 544,
+            "check": 97,
+            "raise": 184,
+            "fold": 41,
+            "call": 29
+          },
+          "2": {
+            "raise": 9,
+            "bet": 14,
+            "fold": 3,
+            "check": 3,
+            "call": 3
+          },
+          "3": {
+            "bet": 1,
+            "raise": 2
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 5,
+        "policy": "specialist",
+        "opponent": "random",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 21000000,
+        "checkpoint_sha256": "ef3a32e69c2c062bfa0e3cbb2619106b9526aae31542ddca5476f56e57010996"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-39",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117990",
+        "load_seconds": 0.014224391896277666,
+        "match_seconds": 11.633428931003436,
+        "hands_per_second": 859.5917901169878,
+        "decisions_per_second": 2312.2159562356856,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 20000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": false
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 20000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/evaluation/final.pt",
+            "sha256": "746741317cc0886e00d47397d67751c13ad2948727b928e88874faf14362dc13",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": -8110.5,
+          "bb_per_100": -81.105
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": 8110.5,
+          "bb_per_100": 81.105
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": -4474.0,
+            "bb_per_100": -89.48
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -3636.5,
+            "bb_per_100": -72.73
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 3636.5,
+            "bb_per_100": 72.73
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": 4474.0,
+            "bb_per_100": 89.48
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 99.40826372387238,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -100.50691304000702,
+            -61.70308695999299
+          ],
+          "showdowns": 536,
+          "showdown_wins": 227,
+          "showdown_losses": 306,
+          "showdown_ties": 3,
+          "showdown_win_rate": 0.42630597014925375,
+          "fold_wins": 8248,
+          "fold_losses": 1216
+        },
+        "b": {
+          "variance_bb2": 99.40826372387238,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            61.70308695999299,
+            100.50691304000702
+          ],
+          "showdowns": 536,
+          "showdown_wins": 306,
+          "showdown_losses": 227,
+          "showdown_ties": 3,
+          "showdown_win_rate": 0.5736940298507462,
+          "fold_wins": 1216,
+          "fold_losses": 8248
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "raise": 6841,
+            "fold": 409,
+            "call": 1
+          },
+          "1": {
+            "bet": 2355,
+            "fold": 229,
+            "raise": 191
+          },
+          "2": {
+            "bet": 971,
+            "fold": 313,
+            "raise": 103
+          },
+          "3": {
+            "bet": 662,
+            "raise": 35,
+            "fold": 265
+          }
+        },
+        "b": {
+          "0": {
+            "fold": 7106,
+            "raise": 2251,
+            "call": 2484
+          },
+          "1": {
+            "fold": 1142,
+            "check": 1055,
+            "call": 1104,
+            "raise": 300,
+            "bet": 120
+          },
+          "2": {
+            "call": 791,
+            "raise": 283,
+            "check": 361,
+            "bet": 133
+          },
+          "3": {
+            "call": 525,
+            "raise": 172,
+            "check": 233,
+            "bet": 128
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 6,
+        "policy": "final",
+        "opponent": "heuristic",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 20000000,
+        "checkpoint_sha256": "746741317cc0886e00d47397d67751c13ad2948727b928e88874faf14362dc13"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-39",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117991",
+        "load_seconds": 0.01423241407610476,
+        "match_seconds": 13.404620435088873,
+        "hands_per_second": 746.0114255695969,
+        "decisions_per_second": 2280.034719968359,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 10000,
+        "seed": 21000000,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands",
+        "ci_method": "95% normal interval over paired-deal mean returns; unavailable with one pair",
+        "showdown_win_rate": "(showdown wins + 0.5 * ties) / showdowns; null with no showdowns",
+        "record_actions": false
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 21000001,
+          "initialization_seed": 1,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": {
+            "path": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/94b231d45364d1cf/models/evaluation/final.pt",
+            "sha256": "746741317cc0886e00d47397d67751c13ad2948727b928e88874faf14362dc13",
+            "format_version": 1
+          }
+        },
+        "b": {
+          "type": "random",
+          "seed": 21000002
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 10000,
+          "total_bb": 13764.0,
+          "bb_per_100": 137.64
+        },
+        "b": {
+          "hands": 10000,
+          "total_bb": -13764.0,
+          "bb_per_100": -137.64
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 18135.5,
+            "bb_per_100": 362.71
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -4371.5,
+            "bb_per_100": -87.43
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 5000,
+            "total_bb": 4371.5,
+            "bb_per_100": 87.43
+          },
+          "big_blind": {
+            "hands": 5000,
+            "total_bb": -18135.5,
+            "bb_per_100": -362.71
+          }
+        }
+      },
+      "metrics": {
+        "a": {
+          "variance_bb2": 5315.0555785978595,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            0.18410506598362986,
+            275.0958949340164
+          ],
+          "showdowns": 1062,
+          "showdown_wins": 493,
+          "showdown_losses": 516,
+          "showdown_ties": 53,
+          "showdown_win_rate": 0.4891713747645951,
+          "fold_wins": 3396,
+          "fold_losses": 5542
+        },
+        "b": {
+          "variance_bb2": 5315.0555785978595,
+          "paired_deals": 5000,
+          "ci95_bb_per_100": [
+            -275.0958949340164,
+            -0.18410506598362986
+          ],
+          "showdowns": 1062,
+          "showdown_wins": 516,
+          "showdown_losses": 493,
+          "showdown_ties": 53,
+          "showdown_win_rate": 0.5108286252354048,
+          "fold_wins": 5542,
+          "fold_losses": 3396
+        }
+      },
+      "action_counts_by_street": {
+        "a": {
+          "0": {
+            "raise": 16664,
+            "fold": 4232,
+            "call": 799
+          },
+          "1": {
+            "raise": 1754,
+            "call": 296,
+            "fold": 1030,
+            "bet": 1058,
+            "check": 28
+          },
+          "2": {
+            "bet": 242,
+            "fold": 234,
+            "call": 42,
+            "raise": 159,
+            "check": 13
+          },
+          "3": {
+            "bet": 52,
+            "raise": 9,
+            "fold": 46,
+            "check": 6,
+            "call": 3
+          }
+        },
+        "b": {
+          "0": {
+            "raise": 16007,
+            "call": 2786,
+            "fold": 2871
+          },
+          "1": {
+            "bet": 1127,
+            "raise": 1953,
+            "fold": 427,
+            "call": 432,
+            "check": 251
+          },
+          "2": {
+            "raise": 233,
+            "call": 89,
+            "bet": 202,
+            "check": 55,
+            "fold": 79
+          },
+          "3": {
+            "fold": 19,
+            "bet": 28,
+            "call": 12,
+            "raise": 30,
+            "check": 14
+          }
+        }
+      },
+      "experiment": {
+        "protocol_sha256": "f8e5e970cb37076967e976a2a41c947517c725eef21c22e4fbe9b9188ae5bd8f",
+        "case_index": 7,
+        "policy": "final",
+        "opponent": "random",
+        "pilot": false,
+        "hands": 10000,
+        "deal_seed": 21000000,
+        "checkpoint_sha256": "746741317cc0886e00d47397d67751c13ad2948727b928e88874faf14362dc13"
+      },
+      "runtime": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "cpu_model": "x86_64",
+        "logical_cpus": 128,
+        "hostname": "compsci-cluster-fitz-38",
+        "python": "3.12.12",
+        "torch_threads": 1,
+        "slurm_job_id": "14117976",
+        "load_seconds": 0.016815301030874252,
+        "match_seconds": 22.363886712118983,
+        "hands_per_second": 447.149465954905,
+        "decisions_per_second": 2382.5017845009247,
+        "source_sha256": "94b231d45364d1cfd680a0b43220602b03135a780c3fb8c655b2f5eca394d00e",
+        "source_revision": "ad0698962fab10eef3080e9a09afdd818885f05a",
+        "warmup_hands": 0
+      }
+    }
+  ],
+  "selected_minus_initial": {
+    "heuristic": {
+      "bb_per_100": 354.3,
+      "ci95_bb_per_100": [
+        283.3457637261013,
+        425.2542362738987
+      ]
+    },
+    "random": {
+      "bb_per_100": 194.595,
+      "ci95_bb_per_100": [
+        -28.732715112271194,
+        417.9227151122712
+      ]
+    }
+  },
+  "gto_wizard": {
+    "status": "skipped",
+    "reason": "Read-only authentication returned HTTP 401 Invalid API Key on 2026-12-06; author requested skipping integration if the key fails."
+  },
+  "selected_decision_diagnostics": {
+    "heuristic": {
+      "pot_odds_threshold": 0.05,
+      "facing_bet_at_or_below_threshold": 9,
+      "folds_at_or_below_threshold": 3,
+      "flush_draw_folds_at_or_below_threshold": 0
+    },
+    "random": {
+      "pot_odds_threshold": 0.05,
+      "facing_bet_at_or_below_threshold": 110,
+      "folds_at_or_below_threshold": 59,
+      "flush_draw_folds_at_or_below_threshold": 3
+    }
+  }
+}

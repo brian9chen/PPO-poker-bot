@@ -39,7 +39,7 @@ Later checkpoints regressed and seed 1 became nearly deterministic (final mean e
 | Training curves | Policy/value losses, entropy, KL, clipping and validation are plotted across three seeds. Losses can rise when the opponent distribution changes; validation assesses playing results. |
 | Baseline comparison | Trained and initial policies evaluated against fixed heuristic/random agents with stated stacks, seeds, sample counts and uncertainty. |
 
-These support the corresponding rubric discussions; final claims should follow the course rubric and its overlap rules. Three random seeds are replication, not three hyperparameter configurations. Formal error analysis, independent testing, showdown win rate and external benchmarking are still pending.
+These support the corresponding rubric discussions; final claims should follow the course rubric and its overlap rules. Three random seeds are replication, not three hyperparameter configurations. Formal error analysis, independent testing, and showdown metrics are now recorded in [the Part 5 evaluation](EVALUATION.md). External benchmarking was skipped after authentication failed.
 
 ## Reproduce the selected-model validation
 
@@ -55,10 +55,11 @@ Use stochastic policy sampling (the default), one Torch thread, and the recorded
 70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d
 ```
 
-## Start Part 5
+## Part 5 follow-through
 
-1. Freeze this checkpoint and define fresh held-out deal seeds/sample counts before testing. Keep validation and final testing separate.
-2. Report bb/100, per-hand return variance and a correctly defined showdown win rate with denominators. The current two metrics and paired uncertainty are already recorded; showdown instrumentation remains to be added.
-3. Compare across positions, prior checkpoints and concrete failure situations; distinguish folding from showdown outcomes.
-4. Inspect the GTO Wizard API specification and terms before integration. Keep all external benchmark data independent of training and calibration.
-5. Use the selected checkpoint for the later backend/app and keep the same encoder/action mapping.
+[Held-out evaluation and error analysis](EVALUATION.md) completes the local
+handoff: fresh seeds, 80,000 comparison hands, paired uncertainty, showdown
+metrics, position/action analysis, and concrete failure cases. The checkpoint
+remains frozen. GTO Wizard authentication failed and the author requested
+skipping integration. Use this same checkpoint/encoder/action mapping for the
+later backend and app.
