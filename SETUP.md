@@ -29,7 +29,7 @@ Run these commands from the repository root with Python 3.11 or newer available.
 
 For a runtime-only install, use `python -m pip install -r requirements.txt`.
 Runtime versions are PokerKit 0.7.8, NumPy 2.3.5, PyTorch 2.15.0, and Gymnasium 1.4.0.
-Verified in a fresh Python 3.12.12 virtual environment: 204 tests pass with
+Verified in Python 3.12.12: 219 tests pass with
 pytest 9.2.0, and `python -m pip check` reports no conflicts.
 
 ## Fixed-opponent PPO
@@ -45,13 +45,74 @@ are 100 updates, 2,048 learner decisions per batch, eight synchronous environmen
 100 BB, heuristic opponent, seed 0, CPU, and one Torch thread. Collection finishes
 active hands after reaching the decision target, so batch sizes can exceed it.
 Use `--opponent random`, `--stack-bb 200`, or an available `--device cuda` as needed.
-GPU execution remains unverified; the recorded smoke run uses CPU.
+CPU/CUDA self-play smoke execution is verified on Duke; see [SELF_PLAY.md](docs/SELF_PLAY.md).
 
 Each run saves `run_config.json`, `metrics.jsonl`, `training_latest.pt` for resume,
 and `policy_latest.pt` for evaluation/serving. A fresh run requires an empty output
 directory. Resume can continue in the checkpoint directory or an empty new one;
 only device and target updates may change. Exact CPU replay requires the same
 code, dependencies, hardware behavior, and thread count. See [TRAINING.md](docs/TRAINING.md).
+
+## Parallel self-play on Duke
+
+The `duke` SSH alias must already authenticate without a password prompt. Sync
+the current source before submitting; output prints a content-addressed release.
+Setup installs Python 3.12.12 and the pinned CUDA-capable dependencies in scratch,
+then executes the initial CPU/GPU smoke checks on a compute node. Run setup once,
+and avoid replacing its shared environment during active jobs.
+
+```sh
+python scripts/duke.py sync
+python scripts/duke.py setup --workers 4 --gpu-type a6000 --hours 1
+python scripts/duke.py smoke --workers 4 --gpu-type a6000 --hours 1
+python scripts/duke.py benchmark --workers 16 --gpu-type a6000 --hours 3
+python scripts/duke.py pilot --workers 16 --gpu-type a6000 --hours 2
+python scripts/duke.py status
+```
+
+Wait for each correctness gate before proceeding to the next. GPU types are
+selected explicitly (`a5000` is also supported); availability and queue estimates
+change. Use `--test-only` for scheduler estimates without submitting. Every job
+uses one node, one task, `workers + 1` CPUs, 32 GB RAM, and at most one GPU.
+Slurm CPU units can include SMT threads; scaling is measured by worker count.
+The benchmark keeps a 17-CPU allocation; the pilot verifies production resources.
+
+Fetch completed runs using the printed job ID:
+
+```sh
+python scripts/duke.py fetch integrated-JOBID
+python scripts/duke.py fetch benchmark-JOBID
+python scripts/duke.py fetch pilot-JOBID
+python scripts/estimate_training.py --benchmark runs/duke/benchmark-JOBID/benchmark.json --pilot runs/duke/pilot-JOBID --workers 16 --output runs/duke/estimate.json
+python -m pip install -e '.[analysis]'
+python scripts/plot_training.py runs/duke/pilot-JOBID --output runs/duke/pilot_curves.png
+```
+
+The estimate includes checkpoint/validation overhead and a conservative margin;
+queue time is reported separately. After reviewing it, submit the three-seed
+array explicitly, choosing updates/resources from that report:
+
+```sh
+python scripts/duke.py train --workers 16 --gpu-type a6000 --updates 916 --hours 4 --test-only
+# Remove --test-only only when ready to launch the main campaign.
+python scripts/duke.py fetch main-ARRAYJOBID
+python scripts/duke.py resume --checkpoint /usr/xtmp/NETID/ppo-poker-bot/runs/RUN/training_latest.pt --workers 16 --gpu-type a6000 --updates 916 --hours 4
+```
+
+After the campaign, confirm each seed's top two retained checkpoints on 10,000
+common validation hands and write `models/selected/`:
+
+```sh
+python scripts/select_policy.py runs/duke/main-ARRAYJOBID/seed-{0,1,2}
+```
+
+This is model selection, not Part 5's independent final test.
+
+Use `--device cpu` for CPU-only production if its measured runtime plus queue
+delay is preferable. The self-play configuration fixes 200 BB and uses a bounded
+pool; two resume generations and periodic exports bound disk use. Rollouts stay
+in memory. Retrieve important results because Duke scratch is not backed up.
+See [SELF_PLAY.md](docs/SELF_PLAY.md) for checkpoint and sampling behavior.
 
 ## Diagnostic matches and checkpoints
 

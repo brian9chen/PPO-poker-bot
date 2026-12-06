@@ -1,0 +1,66 @@
+{
+  "device": "cuda",
+  "workers": 16,
+  "cpus_per_job": 17,
+  "memory_gib_per_job": 32,
+  "gpu_per_job": 1,
+  "hardware": {
+    "host": "compsci-cluster-fitz-07",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA RTX A6000",
+    "cuda": "13.2"
+  },
+  "pilot_runtime": {
+    "python": "3.12.12",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "optimization_device": "cuda",
+    "rollout_device": "cpu",
+    "hostname": "compsci-cluster-fitz-07",
+    "slurm_job_id": "14094787",
+    "slurm_cpus": "17",
+    "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/e4741db68d37ef11",
+    "gpu": "NVIDIA RTX A6000",
+    "source_sha256": "e4741db68d37ef110e47219f08af63164e95f6aa32496e23369a768a7b16276f",
+    "source_revision": "35cf81a6789ede13db9986dba3f689b9a6d4310a",
+    "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+    "cpu_affinity_count": 18
+  },
+  "typical_seconds_per_update": 6.496804894367234,
+  "conservative_seconds_per_update": 8.11760536428541,
+  "measured_validation_seconds": 7.786239245906472,
+  "pilot_updates": 50,
+  "scenarios": [
+    {
+      "concurrent_jobs": 1,
+      "waves": 3,
+      "updates_per_seed": 872,
+      "minimum_decisions_per_seed": 28573696,
+      "typical_hours_per_seed": 1.6070038521911743,
+      "conservative_hours_per_seed": 1.9995977437935772,
+      "conservative_campaign_compute_hours": 5.9987932313807315
+    },
+    {
+      "concurrent_jobs": 2,
+      "waves": 2,
+      "updates_per_seed": 916,
+      "minimum_decisions_per_seed": 30015488,
+      "typical_hours_per_seed": 1.6864092453445518,
+      "conservative_hours_per_seed": 2.0988129204681765,
+      "conservative_campaign_compute_hours": 4.197625840936353
+    },
+    {
+      "concurrent_jobs": 3,
+      "waves": 1,
+      "updates_per_seed": 916,
+      "minimum_decisions_per_seed": 30015488,
+      "typical_hours_per_seed": 1.6864092453445518,
+      "conservative_hours_per_seed": 2.0988129204681765,
+      "conservative_campaign_compute_hours": 2.0988129204681765
+    }
+  ],
+  "queue_wait": "Not included; refresh Slurm --test-only estimates immediately before launch.",
+  "limitation": "Later policy/opponent behavior can change simulation cost; this is a work-budget estimate, not convergence."
+}

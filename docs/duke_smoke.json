@@ -1,0 +1,195 @@
+{
+  "cpu": {
+    "runtime": {
+      "python": "3.12.12",
+      "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "optimization_device": "cpu",
+      "rollout_device": "cpu",
+      "hostname": "compsci-cluster-fitz-06",
+      "slurm_job_id": "14093983",
+      "slurm_cpus": "5",
+      "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/1eb77c81f2864c89",
+      "gpu": null,
+      "source_sha256": "1eb77c81f2864c8915e2071dbc471090d909d42f59a9dca9cb58e007c93ebd41",
+      "source_revision": "35cf81a6789ede13db9986dba3f689b9a6d4310a",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+      "cpu_affinity_count": 6
+    },
+    "status": {
+      "state": "complete",
+      "completed_updates": 8,
+      "learner_decisions": 8399,
+      "elapsed_seconds": 6.740079191979021,
+      "parameter_change_l2_this_invocation": 0.6538841667030669
+    },
+    "last_metrics": {
+      "update": 8,
+      "learner_decisions": 1046,
+      "total_learner_decisions": 8399,
+      "completed_hands": 586,
+      "total_completed_hands": 4398,
+      "truncated_episodes": 0,
+      "returns": {
+        "hands": 586,
+        "total_bb": 973.0,
+        "mean_bb": 1.6604095563139931,
+        "bb_per_100": 166.04095563139933
+      },
+      "by_position": {
+        "button": {
+          "hands": 295,
+          "total_bb": -258.0,
+          "mean_bb": -0.8745762711864407,
+          "bb_per_100": -87.45762711864407
+        },
+        "big_blind": {
+          "hands": 291,
+          "total_bb": 1231.0,
+          "mean_bb": 4.230240549828179,
+          "bb_per_100": 423.02405498281786
+        }
+      },
+      "collection_seconds": 0.7146276351995766,
+      "policy_loss": -0.0010542392331829035,
+      "value_loss": 8584.77809437739,
+      "entropy": 1.7522682329892656,
+      "approximate_kl": 5.7061375364284436e-05,
+      "clip_fraction": 0.0,
+      "gradient_norm": 49.478883447884144,
+      "total_loss": 4292.370522376912,
+      "minibatches": 10,
+      "kl_early_stopped": false,
+      "update_seconds": 0.04995933175086975,
+      "collection_profile": {
+        "learner_inference_seconds": 0.12675360683351755,
+        "opponent_inference_seconds": 0.4822143274359405,
+        "simulation_encoding_seconds": 1.596009770873934,
+        "worker_seconds": 2.2455915291793644,
+        "worker_peak_rss_mib_sum": 2738.8125,
+        "dispatch_merge_wait_seconds": 0.029153456911444664,
+        "opponent_counts": {
+          "policy_000006": 234,
+          "policy_000000": 104,
+          "policy_000004": 124,
+          "heuristic": 124
+        }
+      },
+      "pool_ids": [
+        "policy_000000",
+        "policy_000006",
+        "policy_000008"
+      ],
+      "coordinator_peak_rss_mib": 818.296875,
+      "rollout_bytes": 1664186,
+      "step_seconds": 0.7758511980064213,
+      "validation_bb_per_100": {
+        "heuristic": -322.5,
+        "random": -1105.0
+      },
+      "validation_seconds": 0.43698639096692204,
+      "checkpoint_seconds": 0.07405658904463053,
+      "iteration_seconds": 1.2869420070201159,
+      "decisions_per_second": 812.7794370641367
+    },
+    "files_bytes": 8538393
+  },
+  "cuda": {
+    "runtime": {
+      "python": "3.12.12",
+      "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "optimization_device": "cuda",
+      "rollout_device": "cpu",
+      "hostname": "compsci-cluster-fitz-06",
+      "slurm_job_id": "14093983",
+      "slurm_cpus": "5",
+      "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/1eb77c81f2864c89",
+      "gpu": "NVIDIA RTX A6000",
+      "source_sha256": "1eb77c81f2864c8915e2071dbc471090d909d42f59a9dca9cb58e007c93ebd41",
+      "source_revision": "35cf81a6789ede13db9986dba3f689b9a6d4310a",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+      "cpu_affinity_count": 6
+    },
+    "status": {
+      "state": "complete",
+      "completed_updates": 8,
+      "learner_decisions": 8399,
+      "elapsed_seconds": 7.191911674104631,
+      "parameter_change_l2_this_invocation": 0.6538841318642219
+    },
+    "last_metrics": {
+      "update": 8,
+      "learner_decisions": 1046,
+      "total_learner_decisions": 8399,
+      "completed_hands": 586,
+      "total_completed_hands": 4398,
+      "truncated_episodes": 0,
+      "returns": {
+        "hands": 586,
+        "total_bb": 973.0,
+        "mean_bb": 1.6604095563139931,
+        "bb_per_100": 166.04095563139933
+      },
+      "by_position": {
+        "button": {
+          "hands": 295,
+          "total_bb": -258.0,
+          "mean_bb": -0.8745762711864407,
+          "bb_per_100": -87.45762711864407
+        },
+        "big_blind": {
+          "hands": 291,
+          "total_bb": 1231.0,
+          "mean_bb": 4.230240549828179,
+          "bb_per_100": 423.02405498281786
+        }
+      },
+      "collection_seconds": 0.7136531099677086,
+      "policy_loss": -0.0010542410798014693,
+      "value_loss": 8584.778148993935,
+      "entropy": 1.7522682621647705,
+      "approximate_kl": 5.706132696809956e-05,
+      "clip_fraction": 0.0,
+      "gradient_norm": 49.47890477517823,
+      "total_loss": 4292.370549685184,
+      "minibatches": 10,
+      "kl_early_stopped": false,
+      "update_seconds": 0.07370743621140718,
+      "collection_profile": {
+        "learner_inference_seconds": 0.12924351263791323,
+        "opponent_inference_seconds": 0.4800432897172868,
+        "simulation_encoding_seconds": 1.5720137897878885,
+        "worker_seconds": 2.2225991003215313,
+        "worker_peak_rss_mib_sum": 3472.75,
+        "dispatch_merge_wait_seconds": 0.030772642232477665,
+        "opponent_counts": {
+          "policy_000006": 234,
+          "policy_000000": 104,
+          "policy_000004": 124,
+          "heuristic": 124
+        }
+      },
+      "pool_ids": [
+        "policy_000000",
+        "policy_000006",
+        "policy_000008"
+      ],
+      "coordinator_peak_rss_mib": 1677.96484375,
+      "rollout_bytes": 1664186,
+      "step_seconds": 0.8046648749150336,
+      "validation_bb_per_100": {
+        "heuristic": -322.5,
+        "random": -1105.0
+      },
+      "validation_seconds": 0.4340075235813856,
+      "checkpoint_seconds": 0.08085941057652235,
+      "iteration_seconds": 1.3196128560230136,
+      "decisions_per_second": 792.6567214208453
+    },
+    "files_bytes": 8538403
+  },
+  "exact_cpu_resume": true
+}

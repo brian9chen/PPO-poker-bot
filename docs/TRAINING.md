@@ -3,7 +3,7 @@
 Run commands are in [SETUP.md](../SETUP.md); defaults are in
 [ppo_fixed.json](../configs/ppo_fixed.json). The initial opponent is the fixed
 heuristic baseline. Random is available for debugging. Checkpoint-pool self-play
-remains Part 4.
+is implemented separately in [SELF_PLAY.md](SELF_PLAY.md).
 
 ## Learner transitions
 

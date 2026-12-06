@@ -1,10 +1,10 @@
 # Neural Heads-Up Poker Agent
 
-A heads-up No-Limit Texas Hold'em project with custom PyTorch PPO against fixed opponents, resumable training, and checkpoint-backed matches. Self-play and the application remain to be implemented.
+A heads-up No-Limit Texas Hold'em project with custom PyTorch PPO, parallel checkpoint-pool self-play, Duke/Slurm CPU/GPU launch tools, and resumable checkpoints. Formal evaluation and the application remain pending.
 
 ## What it Does
 
-This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. The PokerKit environment simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. A Gymnasium adapter feeds learner decisions to custom PPO; training updates the shared policy/value network against a fixed heuristic or random opponent and saves resumable state plus portable policies. Random, rule-based, and checkpoint-backed neural agents can play reproducible matches. Next steps are checkpoint-pool self-play and a human-playable web application. GTO Wizard is reserved for independent evaluation.
+This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. PokerKit simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Custom PPO trains a shared policy/value network against fixed baselines or a frozen checkpoint pool. CPU workers collect experience; optimization runs on CPU or CUDA, with resumable state and portable policy exports. Duke/Slurm tools submit jobs and retrieve verified checkpoints. Formal evaluation and a human-playable web application remain pending. GTO Wizard is reserved for independent evaluation.
 
 ## Quick Start
 
@@ -28,7 +28,7 @@ and [training contract](docs/TRAINING.md) describe shared interfaces.
 
 ## Evaluation
 
-The suite passes 204 tests, covering environment rules/privacy, masked policies,
+The suite passes 219 tests, covering environment rules/privacy, masked policies,
 PPO objectives and gradients, exact CPU training resume, CLI exports, and paired-seat
 matches. The [training smoke record](docs/training_smoke.json) contains four updates,
 1,064 learner decisions, and 1,162 completed hands. Weights changed and the exported
@@ -37,11 +37,17 @@ than strategic improvement. See [initial agent results and inference timing](doc
 and the [simulation timing baseline](docs/ENVIRONMENT_PERFORMANCE.md).
 The Part 2 comparisons used untrained neural agents and remain diagnostic references.
 Formal trained-agent evaluation and the independent GTO Wizard benchmark remain pending.
+The [Duke self-play smoke record](docs/duke_smoke.json) verifies CPU/CUDA updates,
+pool promotion/eviction, resume, and CPU loading of GPU exports. See the
+[self-play contract](docs/SELF_PLAY.md) and [Duke measurements](docs/DUKE_RESULTS.md).
+A 50-update GPU pilot completed 1.65 million decisions; the proposed three main
+runs remain unlaunched. Pilot results do not establish playing strength.
 
 ## Repository Structure
 
-The environment, agents, fixed-opponent PPO, checkpoints, diagnostic match runner,
-tests, and timing scripts are implemented. Self-play, formal evaluation, API, and frontend remain pending.
+The environment, agents, parallel self-play PPO, checkpoints, Duke launch tools,
+diagnostic matches, tests, and timing scripts are implemented. Formal evaluation,
+API, and frontend remain pending.
 
 ```text
 PPO-poker-bot/

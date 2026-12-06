@@ -27,6 +27,15 @@ weights, Adam state, subsequent samples, and nontiming metrics with uninterrupte
 training. The recorded four-update run changed weights and produced a playable
 policy export; no strategic convergence, self-play, or GPU training is claimed.
 
+OpenAI Codex implemented Part 4's parallel CPU collector, frozen opponent pool,
+portable pool/worker checkpoints, minimal KL guard, bounded artifact retention,
+Duke/Slurm launch and retrieval tools, timing/resource measurements, and plotting
+on December 6, 2026, following the author's approved plan. Tests verify independent
+opponent streams, frozen snapshots, learner-only updates, exact CPU resume,
+worker failure cleanup, signals, and artifact hashes. Actual Duke CPU/CUDA smoke
+runs and retrieved exports are recorded in `docs/duke_smoke.json`; longer training
+and strategic conclusions require their own evidence.
+
 ## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
@@ -49,3 +58,8 @@ The project author supplied the poker-agent design and constraints. Repository a
   own PyTorch implementation rather than a PPO library.
 - Schulman et al., [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)
   (2015): GAE advantage estimator.
+- [OpenAI Spinning Up PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html):
+  reference for KL-based stopping within a PPO update; implementation is project-specific.
+- [Duke CS cluster documentation](https://computing.cs.duke.edu/): Slurm submission,
+  CPU/GPU resources, modules, and scratch/local storage policies.
+- [Matplotlib](https://matplotlib.org/), PSF-based license: optional exported training plots.
