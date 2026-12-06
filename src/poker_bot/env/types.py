@@ -41,6 +41,16 @@ class ActionRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class LegalActions:
+    mask: tuple[bool, ...]
+    raise_to: tuple[int | None, ...]
+    call_amount: int
+    min_raise_to: int | None
+    max_raise_to: int | None
+    pot: int
+
+
+@dataclass(frozen=True, slots=True)
 class HandTransition:
     player_to_act: int | None
     terminated: bool

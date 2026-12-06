@@ -4,7 +4,7 @@
 
 OpenAI Codex generated the repository scaffold, package configuration, ignore rules, documentation, and implementation session plan on December 5, 2026, following the project author's instructions. Generated Python package files carry a file-level attribution comment.
 
-OpenAI Codex implemented the heads-up hand lifecycle, private seeded dealing, seat mapping, terminal rewards, and associated pytest fixtures/tests on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution.
+OpenAI Codex implemented the heads-up hand lifecycle, private seeded dealing, seat mapping, terminal rewards, nine-action betting abstraction, legal masks, and associated pytest fixtures/tests on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution. Hand-calculated tests verify raise targets, duplicate-size handling, short all-ins, and excess-bet refunds against the engine.
 
 ## Project and Course Materials
 

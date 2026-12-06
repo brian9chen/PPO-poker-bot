@@ -4,7 +4,8 @@ from random import Random
 
 from pokerkit import Automation, BlindOrStraddlePosting, Card, Deck, Mode, NoLimitTexasHoldem, State
 
-from .types import Action, ActionRecord, GameConfig, HandTransition
+from .actions import translate_actions
+from .types import Action, ActionRecord, GameConfig, HandTransition, LegalActions
 
 
 class PokerEnv:
@@ -102,6 +103,9 @@ class PokerEnv:
         if state.street_index is not None:
             self._street = state.street_index
 
+    def legal_actions(self) -> LegalActions:
+        return translate_actions(self._require_state())
+
     def step(self, action_id: int) -> HandTransition:
         state = self._require_state()
         if self.terminated:
@@ -112,15 +116,22 @@ class PokerEnv:
             action = Action(action_id)
         except ValueError:
             raise ValueError("unknown action_id") from None
+        legal = self.legal_actions()
+        if not legal.mask[action]:
+            raise ValueError("action is unavailable")
         player = self.player_to_act
-        if action == Action.FOLD and state.checking_or_calling_amount and state.can_fold():
+        if action == Action.FOLD:
             state.fold()
             record = ActionRecord(player, self._street, "fold", 0)
-        elif action == Action.CHECK_CALL and state.can_check_or_call():
+        elif action == Action.CHECK_CALL:
             operation = state.check_or_call()
             record = ActionRecord(player, self._street, "call" if operation.amount else "check", operation.amount)
         else:
-            raise ValueError("action is unavailable")
+            actor = state.actor_index
+            previous_bet = state.bets[actor]
+            kind = "raise" if max(state.bets) else "bet"
+            operation = state.complete_bet_or_raise_to(legal.raise_to[action])
+            record = ActionRecord(player, self._street, kind, operation.amount - previous_bet, operation.amount)
         self._history.append(record)
         self._advance_chance()
         return self._transition()
