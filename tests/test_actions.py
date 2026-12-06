@@ -117,6 +117,19 @@ def test_minimum_reraises_and_all_in_duplicate_priority():
     assert env.step(Action.CHECK_CALL).terminated
 
 
+@pytest.mark.parametrize("button", [0, 1])
+def test_unequal_all_in_tie_refunds_excess(button, fixed_deck):
+    env = PokerEnv(GameConfig(starting_stacks=(200, 20)))
+    env._reset(button=button, deck=fixed_deck("2c3d4h5s6cThJhQh7cKh8cAh"))
+    if env.player_to_act == 1:
+        env.step(Action.CHECK_CALL)
+    env.step(Action.ALL_IN)
+    result = env.step(Action.CHECK_CALL)
+    assert result.terminated
+    assert result.rewards_bb == (0, 0)
+    assert env.stacks == (200, 20)
+
+
 @pytest.mark.parametrize("action", [-1, 9, 100, True, "1", 1.0, None, Action.QUARTER_POT])
 def test_illegal_action_preserves_state(action):
     env = PokerEnv()

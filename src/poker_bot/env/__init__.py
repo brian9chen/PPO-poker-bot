@@ -1,5 +1,11 @@
 # Generated with OpenAI Codex; see ATTRIBUTION.md.
 from .environment import PokerEnv
-from .types import Action, ActionRecord, GameConfig, HandTransition, LegalActions
+from .types import Action, ActionRecord, GameConfig, HandTransition, LegalActions, Observation
 
-__all__ = ["Action", "ActionRecord", "GameConfig", "HandTransition", "LegalActions", "PokerEnv"]
+OBSERVATION_SCHEMA_VERSION = 1
+ACTION_SCHEMA_VERSION = 1
+
+__all__ = [
+    "ACTION_SCHEMA_VERSION", "OBSERVATION_SCHEMA_VERSION", "Action", "ActionRecord",
+    "GameConfig", "HandTransition", "LegalActions", "Observation", "PokerEnv",
+]

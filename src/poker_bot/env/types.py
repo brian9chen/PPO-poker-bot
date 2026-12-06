@@ -51,7 +51,34 @@ class LegalActions:
 
 
 @dataclass(frozen=True, slots=True)
+class Observation:
+    player: int
+    player_to_act: int | None
+    button: int
+    street: int
+    hole_cards: tuple[int, int]
+    board_cards: tuple[int, ...]
+    starting_stacks: tuple[int, int]
+    stacks: tuple[int, int]
+    bets: tuple[int, int]
+    big_blind: int
+    pot: int
+    contestable_pot: int
+    call_amount: int
+    min_raise_to: int | None
+    max_raise_to: int | None
+    legal_action_mask: tuple[bool, ...]
+    raise_to: tuple[int | None, ...]
+    history: tuple[ActionRecord, ...]
+    effective_stack: int
+    pot_odds: float
+    stack_to_pot_ratio: float
+    terminated: bool
+
+
+@dataclass(frozen=True, slots=True)
 class HandTransition:
     player_to_act: int | None
     terminated: bool
     rewards_bb: tuple[float, float]
+    observation: Observation | None

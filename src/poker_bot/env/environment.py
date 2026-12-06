@@ -5,7 +5,9 @@ from random import Random
 from pokerkit import Automation, BlindOrStraddlePosting, Card, Deck, Mode, NoLimitTexasHoldem, State
 
 from .actions import translate_actions
-from .types import Action, ActionRecord, GameConfig, HandTransition, LegalActions
+from .types import Action, ActionRecord, GameConfig, HandTransition, LegalActions, Observation
+
+_CARD_IDS = {card: index for index, card in enumerate(Deck.STANDARD)}
 
 
 class PokerEnv:
@@ -106,6 +108,38 @@ class PokerEnv:
     def legal_actions(self) -> LegalActions:
         return translate_actions(self._require_state())
 
+    def observe(self, player_id: int) -> Observation:
+        state = self._require_state()
+        if type(player_id) is not int or player_id not in (0, 1):
+            raise ValueError("player_id must be seat 0 or 1")
+        stacks = self.stacks
+        bets = tuple(state.bets[index] for index in self._seat_to_engine)
+        pot = state.total_pot_amount
+        own_bet, other_bet = bets[player_id], bets[1 - player_id]
+        call = min(stacks[player_id], max(0, other_bet - own_bet))
+        # An opponent's wager beyond our total remaining chips is refunded, not winnable.
+        excess = max(0, other_bet - own_bet - stacks[player_id])
+        contestable_pot = pot - excess
+        effective = min(stacks[player_id], max(0, stacks[1 - player_id] + other_bet - own_bet))
+        legal = self.legal_actions() if self.player_to_act == player_id else None
+        return Observation(
+            player=player_id, player_to_act=self.player_to_act, button=self._button,
+            street=self._street,
+            hole_cards=tuple(_CARD_IDS[card] for card in self._hole_cards[player_id]),
+            board_cards=tuple(_CARD_IDS[card] for card in self._board),
+            starting_stacks=self.config.starting_stacks, stacks=stacks, bets=bets,
+            big_blind=self.config.big_blind, pot=pot, contestable_pot=contestable_pot,
+            call_amount=call,
+            min_raise_to=legal.min_raise_to if legal else None,
+            max_raise_to=legal.max_raise_to if legal else None,
+            legal_action_mask=legal.mask if legal else (False,) * len(Action),
+            raise_to=legal.raise_to if legal else (None,) * len(Action),
+            history=tuple(self._history), effective_stack=effective,
+            pot_odds=call / (contestable_pot + call) if contestable_pot + call else 0.0,
+            stack_to_pot_ratio=effective / contestable_pot if contestable_pot else 0.0,
+            terminated=self.terminated,
+        )
+
     def step(self, action_id: int) -> HandTransition:
         state = self._require_state()
         if self.terminated:
@@ -143,4 +177,5 @@ class PokerEnv:
                 (stack - initial) / self.config.big_blind
                 for stack, initial in zip(self.stacks, self.config.starting_stacks)
             )
-        return HandTransition(self.player_to_act, self.terminated, rewards)
+        observation = None if self.terminated else self.observe(self.player_to_act)
+        return HandTransition(self.player_to_act, self.terminated, rewards, observation)
