@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-06",
+  "purpose": "correctness smoke; no strategic convergence claim",
+  "training_command": "python scripts/train.py --config configs/ppo_fixed.json --updates 4 --rollout-steps 256 --output-dir runs/part3_smoke",
+  "evaluation_command": "python scripts/evaluate.py --agent-a neural --checkpoint-a runs/part3_smoke/policy_latest.pt --agent-b heuristic --hands 100 --seed 10000 --output runs/part3_smoke/match.json",
+  "config": {
+    "seed": 0,
+    "device": "cpu",
+    "threads": 1,
+    "updates": 4,
+    "num_envs": 8,
+    "rollout_steps": 256,
+    "epochs": 4,
+    "minibatch_size": 256,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "learning_rate": 0.0003,
+    "adam_epsilon": 1e-05,
+    "clip_range": 0.2,
+    "value_coefficient": 0.5,
+    "entropy_coefficient": 0.01,
+    "max_grad_norm": 0.5,
+    "opponent": "heuristic",
+    "stack_bb": 100
+  },
+  "runtime": {
+    "python": "3.12.12",
+    "threads": 1,
+    "library_versions": {
+      "torch": "2.15.0",
+      "numpy": "2.3.5",
+      "pokerkit": "0.7.8",
+      "gymnasium": "1.4.0"
+    }
+  },
+  "platform": "macOS-15.5-arm64-arm-64bit",
+  "training_counters": {
+    "updates": 4,
+    "learner_decisions": 1064,
+    "hands": 1162
+  },
+  "parameter_change_l2": 1.0517817735671997,
+  "changed_parameters": 55178,
+  "metrics": [
+    {
+      "update": 1,
+      "learner_decisions": 266,
+      "total_learner_decisions": 266,
+      "completed_hands": 271,
+      "total_completed_hands": 271,
+      "truncated_episodes": 0,
+      "returns": {
+        "hands": 271,
+        "total_bb": -604.0,
+        "mean_bb": -2.2287822878228782,
+        "bb_per_100": -222.87822878228783
+      },
+      "by_position": {
+        "button": {
+          "hands": 135,
+          "total_bb": -183.0,
+          "mean_bb": -1.3555555555555556,
+          "bb_per_100": -135.55555555555554
+        },
+        "big_blind": {
+          "hands": 136,
+          "total_bb": -421.0,
+          "mean_bb": -3.0955882352941178,
+          "bb_per_100": -309.55882352941177
+        }
+      },
+      "collection_seconds": 0.23924362496472895,
+      "policy_loss": -0.003929597358884556,
+      "value_loss": 644.9440231036423,
+      "entropy": 1.940373259603529,
+      "approximate_kl": 0.00016782263874907702,
+      "clip_fraction": 0.0,
+      "gradient_norm": 34.69128112147625,
+      "minibatches": 8,
+      "update_seconds": 0.036049332935363054
+    },
+    {
+      "update": 2,
+      "learner_decisions": 266,
+      "total_learner_decisions": 532,
+      "completed_hands": 301,
+      "total_completed_hands": 572,
+      "truncated_episodes": 0,
+      "returns": {
+        "hands": 301,
+        "total_bb": -518.0,
+        "mean_bb": -1.7209302325581395,
+        "bb_per_100": -172.09302325581396
+      },
+      "by_position": {
+        "button": {
+          "hands": 151,
+          "total_bb": -164.5,
+          "mean_bb": -1.0894039735099337,
+          "bb_per_100": -108.94039735099338
+        },
+        "big_blind": {
+          "hands": 150,
+          "total_bb": -353.5,
+          "mean_bb": -2.3566666666666665,
+          "bb_per_100": -235.66666666666666
+        }
+      },
+      "collection_seconds": 0.1938429999863729,
+      "policy_loss": -0.0014783006749655072,
+      "value_loss": 384.0175442166794,
+      "entropy": 1.9335694510237615,
+      "approximate_kl": 4.9895874658384866e-05,
+      "clip_fraction": 0.0,
+      "gradient_norm": 16.76520480428423,
+      "minibatches": 8,
+      "update_seconds": 0.009513708995655179
+    },
+    {
+      "update": 3,
+      "learner_decisions": 268,
+      "total_learner_decisions": 800,
+      "completed_hands": 287,
+      "total_completed_hands": 859,
+      "truncated_episodes": 0,
+      "returns": {
+        "hands": 287,
+        "total_bb": -41.0,
+        "mean_bb": -0.14285714285714285,
+        "bb_per_100": -14.285714285714286
+      },
+      "by_position": {
+        "button": {
+          "hands": 144,
+          "total_bb": 244.0,
+          "mean_bb": 1.6944444444444444,
+          "bb_per_100": 169.44444444444446
+        },
+        "big_blind": {
+          "hands": 143,
+          "total_bb": -285.0,
+          "mean_bb": -1.993006993006993,
+          "bb_per_100": -199.3006993006993
+        }
+      },
+      "collection_seconds": 0.20482770807575434,
+      "policy_loss": -0.0015507867531989938,
+      "value_loss": 531.9837583979564,
+      "entropy": 1.9285701700110933,
+      "approximate_kl": 0.00010966628968787814,
+      "clip_fraction": 0.0,
+      "gradient_norm": 11.845591046916905,
+      "minibatches": 8,
+      "update_seconds": 0.009566792054101825
+    },
+    {
+      "update": 4,
+      "learner_decisions": 264,
+      "total_learner_decisions": 1064,
+      "completed_hands": 303,
+      "total_completed_hands": 1162,
+      "truncated_episodes": 0,
+      "returns": {
+        "hands": 303,
+        "total_bb": -423.0,
+        "mean_bb": -1.396039603960396,
+        "bb_per_100": -139.6039603960396
+      },
+      "by_position": {
+        "button": {
+          "hands": 152,
+          "total_bb": -150.0,
+          "mean_bb": -0.9868421052631579,
+          "bb_per_100": -98.6842105263158
+        },
+        "big_blind": {
+          "hands": 151,
+          "total_bb": -273.0,
+          "mean_bb": -1.8079470198675496,
+          "bb_per_100": -180.79470198675497
+        }
+      },
+      "collection_seconds": 0.19052079203538597,
+      "policy_loss": -0.0005399785710103584,
+      "value_loss": 446.1175305915601,
+      "entropy": 1.9262446995937463,
+      "approximate_kl": 5.974673816460713e-05,
+      "clip_fraction": 0.0,
+      "gradient_norm": 19.746606277697015,
+      "minibatches": 8,
+      "update_seconds": 0.011116541922092438
+    }
+  ],
+  "diagnostic_match": {
+    "protocol": {
+      "name": "paired_deals_v1",
+      "hands": 100,
+      "seed": 10000,
+      "button": 0,
+      "fresh_stacks_each_hand": true,
+      "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands"
+    },
+    "summary": {
+      "a": {
+        "hands": 100,
+        "total_bb": -202.0,
+        "bb_per_100": -202.0
+      },
+      "b": {
+        "hands": 100,
+        "total_bb": 202.0,
+        "bb_per_100": 202.0
+      },
+      "a_by_position": {
+        "button": {
+          "hands": 50,
+          "total_bb": -72.5,
+          "bb_per_100": -145.0
+        },
+        "big_blind": {
+          "hands": 50,
+          "total_bb": -129.5,
+          "bb_per_100": -259.0
+        }
+      },
+      "b_by_position": {
+        "button": {
+          "hands": 50,
+          "total_bb": 129.5,
+          "bb_per_100": 259.0
+        },
+        "big_blind": {
+          "hands": 50,
+          "total_bb": 72.5,
+          "bb_per_100": 145.0
+        }
+      }
+    },
+    "policy_sha256": "d39e4426980a91d5ec27623c739caad04f15fbe8f9230b100e9e5efd2d39eab2"
+  }
+}

@@ -18,6 +18,15 @@ malformed/nonfinite weights, and preservation of an existing file after save fai
 Recorded baseline matches use project-generated hands and untrained neural
 weights; no external poker dataset, model, or benchmark data was used.
 
+OpenAI Codex implemented Part 3 on December 6, 2026, following the author's approved
+plan: Gymnasium learner adapter, shared encoded inference, complete-hand batched
+rollouts, custom GAE/clipped PPO, training-resume checkpoints, CLI/configuration,
+tests, and smoke evidence. Generated Python files carry attribution comments.
+Hand-calculated fixtures verify the objectives; CPU save/load tests compare exact
+weights, Adam state, subsequent samples, and nontiming metrics with uninterrupted
+training. The recorded four-update run changed weights and produced a playable
+policy export; no strategic convergence, self-play, or GPU training is claimed.
+
 ## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
@@ -31,3 +40,12 @@ The project author supplied the poker-agent design and constraints. Repository a
   notices: policy/value network, masked categorical probabilities, and automatic
   differentiation. Orthogonal actor/value initialization is a conventional PPO
   setup; the project-specific network/inference implementation uses PyTorch APIs.
+- [Gymnasium 1.4.0](https://gymnasium.farama.org/api/env/), MIT license: standard
+  environment interface, spaces, seeding, and environment checker. Its
+  [time-limit guidance](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/)
+  informed termination versus truncation bootstrapping.
+- Schulman et al., [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)
+  (2017): clipped policy objective and minibatch optimization. The project uses its
+  own PyTorch implementation rather than a PPO library.
+- Schulman et al., [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)
+  (2015): GAE advantage estimator.

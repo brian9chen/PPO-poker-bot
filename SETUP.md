@@ -28,10 +28,30 @@ Run these commands from the repository root with Python 3.11 or newer available.
    ```
 
 For a runtime-only install, use `python -m pip install -r requirements.txt`.
-Runtime versions are PokerKit 0.7.8, NumPy 2.3.5, and PyTorch 2.15.0.
-Training and application commands will be added with their implementations.
-Verified in a fresh Python 3.12.12 virtual environment: 157 tests pass with
+Runtime versions are PokerKit 0.7.8, NumPy 2.3.5, PyTorch 2.15.0, and Gymnasium 1.4.0.
+Verified in a fresh Python 3.12.12 virtual environment: 204 tests pass with
 pytest 9.2.0, and `python -m pip check` reports no conflicts.
+
+## Fixed-opponent PPO
+
+```sh
+python scripts/train.py --config configs/ppo_fixed.json --updates 4 --rollout-steps 256 --output-dir runs/part3_smoke
+python scripts/evaluate.py --agent-a neural --checkpoint-a runs/part3_smoke/policy_latest.pt --agent-b heuristic --hands 100 --seed 10000 --output runs/part3_smoke/match.json
+python scripts/train.py --resume runs/part3_smoke/training_latest.pt --updates 8
+```
+
+`--updates` is the total target, including completed updates on resume. Defaults
+are 100 updates, 2,048 learner decisions per batch, eight synchronous environments,
+100 BB, heuristic opponent, seed 0, CPU, and one Torch thread. Collection finishes
+active hands after reaching the decision target, so batch sizes can exceed it.
+Use `--opponent random`, `--stack-bb 200`, or an available `--device cuda` as needed.
+GPU execution remains unverified; the recorded smoke run uses CPU.
+
+Each run saves `run_config.json`, `metrics.jsonl`, `training_latest.pt` for resume,
+and `policy_latest.pt` for evaluation/serving. A fresh run requires an empty output
+directory. Resume can continue in the checkpoint directory or an empty new one;
+only device and target updates may change. Exact CPU replay requires the same
+code, dependencies, hardware behavior, and thread count. See [TRAINING.md](docs/TRAINING.md).
 
 ## Diagnostic matches and checkpoints
 
@@ -53,7 +73,7 @@ python -c "from poker_bot.agents import PolicyAgent, save_policy; save_policy(Po
 python scripts/evaluate.py --agent-a neural --checkpoint-a runs/initial_policy.pt --hands 100 --output runs/checkpoint_match.json
 ```
 
-Load actual trained weights through the same checkpoint arguments when available.
+Load PPO exports through the same checkpoint arguments.
 See [the policy contract](docs/POLICY.md) for batch inference and checkpoint APIs.
 
 ## Simulation timing and profiling

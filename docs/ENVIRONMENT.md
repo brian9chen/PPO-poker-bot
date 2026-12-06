@@ -80,4 +80,5 @@ Opponent hole cards remain excluded even at showdown. Burns, future cards,
 seeds, RNG state, and engine objects never enter observations. Backend code must
 select the requesting human's seat; `step` returns the next actor's view and must
 not be forwarded blindly to a human client. Custom human bet sizes, showdown
-reveal presentation, Gymnasium, and learner/opponent adapters remain later work.
+reveal presentation remain later work. The Gymnasium learner adapter is described
+in [TRAINING.md](TRAINING.md); it preserves this engine contract.

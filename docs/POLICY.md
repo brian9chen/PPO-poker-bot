@@ -71,7 +71,7 @@ biases are zero. There is no dropout, batch normalization, or recurrent state.
   every row must contain a legal action and raw logits must be finite.
 - `evaluate_actions(features, masks, actions)` returns differentiable selected
   log probabilities, entropy, and values. Actions must be legal int64 `[batch]`.
-  Part 3 must retain the original encoded features and mask for PPO reevaluation.
+  PPO retains the original encoded features and mask for reevaluation.
 - `PolicyAgent.untrained(model_seed=0, seed=0, deterministic=False, device="cpu")`
   creates an initialized, untrained model. `PolicyAgent(model, encoder, ...)`
   wraps an existing model without copying it.
@@ -79,6 +79,9 @@ biases are zero. There is no dropout, batch normalization, or recurrent state.
   selected actions/log probabilities, entropy, and values. `act` uses that same
   path with batch size one. Inference disables gradients only within its context;
   the underlying model remains differentiable for the trainer.
+- `infer_encoded(EncodedBatch)` accepts existing float32 features and boolean
+  masks; `infer_batch` delegates to it. Gymnasium rollouts reuse this path without
+  encoding each observation twice.
 - Stochastic actions use a private CPU Torch generator; deterministic inference
   chooses the lowest legal ID on probability ties. Scalar/batch probabilities and
   values agree within float32 tolerance. Sampling replay requires the same seed
@@ -86,7 +89,7 @@ biases are zero. There is no dropout, batch normalization, or recurrent state.
 
 CPU is the default; explicit device selection moves model and batch tensors.
 The library does not change global Torch thread counts. CLI entry points can set
-them for small-model workloads. No PPO updates occur in Part 2.
+them for small-model workloads. PPO updates are described in [TRAINING.md](TRAINING.md).
 
 ## Checkpoint format 1
 
@@ -108,8 +111,8 @@ Library versions are recorded rather than required to match exactly.
 Loaded agent metadata includes the source path and SHA-256 of the loaded file.
 Sampling seeds and deterministic mode are supplied by the caller. This is an
 inference checkpoint, not a training-resume checkpoint: it has no optimizer,
-rollouts, environment, or advanced sampling-RNG state. Part 3 can add training
-state around this policy payload. Saving/loading alone does not train a model.
+rollouts, environment, or advanced sampling-RNG state. The separate training
+checkpoint embeds this payload and adds resume state. Saving/loading alone does not train a model.
 
 ## Diagnostic matches
 
@@ -134,5 +137,5 @@ weights, while omission uses untrained initialization (`--model-seed`, default 0
 `--device` to CPU. JSON goes to stdout and optionally `--output`.
 
 These matches are training diagnostics, not PPO rollout collection or the final
-evaluation protocol. Formal uncertainty must account for paired deals. Gymnasium
-and learner-facing transitions belong to Part 3; the match runner never trains.
+evaluation protocol. Formal uncertainty must account for paired deals. The match
+runner never trains; the Gymnasium adapter supplies learner-facing PPO transitions.
