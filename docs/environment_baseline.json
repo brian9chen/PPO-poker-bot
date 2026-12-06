@@ -1,0 +1,152 @@
+{
+  "recorded_at_utc": "2026-12-06T01:23:40.295238+00:00",
+  "python": "3.12.12",
+  "pokerkit": "0.7.8",
+  "hardware": {
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_model": "Apple M3 Pro",
+    "logical_cpus": 11
+  },
+  "seed": 0,
+  "small_blind": 1,
+  "big_blind": 2,
+  "warmup_hands_per_case": 100,
+  "timing_includes_profiling": false,
+  "results": [
+    {
+      "stack_bb": 100,
+      "workload": "random",
+      "trials": [
+        {
+          "hands": 2000,
+          "decisions": 8183,
+          "elapsed_seconds": 1.7801837499719113,
+          "hands_per_second": 1123.4795284652819,
+          "decisions_per_second": 4596.7164907157,
+          "seat_0_return_checksum_bb": -4472.5
+        },
+        {
+          "hands": 2000,
+          "decisions": 8183,
+          "elapsed_seconds": 1.948724374989979,
+          "hands_per_second": 1026.3124050112447,
+          "decisions_per_second": 4199.157205103507,
+          "seat_0_return_checksum_bb": -4472.5
+        },
+        {
+          "hands": 2000,
+          "decisions": 8183,
+          "elapsed_seconds": 1.9564795000478625,
+          "hands_per_second": 1022.2442913156375,
+          "decisions_per_second": 4182.512517917931,
+          "seat_0_return_checksum_bb": -4472.5
+        }
+      ],
+      "median_hands_per_second": 1026.3124050112447,
+      "median_decisions_per_second": 4199.157205103507
+    },
+    {
+      "stack_bb": 100,
+      "workload": "check_call",
+      "trials": [
+        {
+          "hands": 2000,
+          "decisions": 16000,
+          "elapsed_seconds": 5.324228249955922,
+          "hands_per_second": 375.6412959975105,
+          "decisions_per_second": 3005.130367980084,
+          "seat_0_return_checksum_bb": -105.0
+        },
+        {
+          "hands": 2000,
+          "decisions": 16000,
+          "elapsed_seconds": 4.974929417017847,
+          "hands_per_second": 402.0157538634734,
+          "decisions_per_second": 3216.126030907787,
+          "seat_0_return_checksum_bb": -105.0
+        },
+        {
+          "hands": 2000,
+          "decisions": 16000,
+          "elapsed_seconds": 5.193160124938004,
+          "hands_per_second": 385.1219588619706,
+          "decisions_per_second": 3080.975670895765,
+          "seat_0_return_checksum_bb": -105.0
+        }
+      ],
+      "median_hands_per_second": 385.1219588619706,
+      "median_decisions_per_second": 3080.975670895765
+    },
+    {
+      "stack_bb": 200,
+      "workload": "random",
+      "trials": [
+        {
+          "hands": 2000,
+          "decisions": 8498,
+          "elapsed_seconds": 1.8326563329901546,
+          "hands_per_second": 1091.3120829025308,
+          "decisions_per_second": 4636.985040252854,
+          "seat_0_return_checksum_bb": -4654.5
+        },
+        {
+          "hands": 2000,
+          "decisions": 8498,
+          "elapsed_seconds": 1.855821541044861,
+          "hands_per_second": 1077.6898294186,
+          "decisions_per_second": 4579.104085199632,
+          "seat_0_return_checksum_bb": -4654.5
+        },
+        {
+          "hands": 2000,
+          "decisions": 8498,
+          "elapsed_seconds": 1.866848999983631,
+          "hands_per_second": 1071.3239260473324,
+          "decisions_per_second": 4552.055361775116,
+          "seat_0_return_checksum_bb": -4654.5
+        }
+      ],
+      "median_hands_per_second": 1077.6898294186,
+      "median_decisions_per_second": 4579.104085199632
+    },
+    {
+      "stack_bb": 200,
+      "workload": "check_call",
+      "trials": [
+        {
+          "hands": 2000,
+          "decisions": 16000,
+          "elapsed_seconds": 5.0325402920134366,
+          "hands_per_second": 397.41360902245907,
+          "decisions_per_second": 3179.3088721796726,
+          "seat_0_return_checksum_bb": -105.0
+        },
+        {
+          "hands": 2000,
+          "decisions": 16000,
+          "elapsed_seconds": 5.013839999912307,
+          "hands_per_second": 398.89585627682186,
+          "decisions_per_second": 3191.166850214575,
+          "seat_0_return_checksum_bb": -105.0
+        },
+        {
+          "hands": 2000,
+          "decisions": 16000,
+          "elapsed_seconds": 5.037504874984734,
+          "hands_per_second": 397.021948292618,
+          "decisions_per_second": 3176.175586340944,
+          "seat_0_return_checksum_bb": -105.0
+        }
+      ],
+      "median_hands_per_second": 397.41360902245907,
+      "median_decisions_per_second": 3179.3088721796726
+    }
+  ],
+  "profile": {
+    "path": "runs/environment.prof",
+    "hands_per_case": 2000,
+    "cases": 4,
+    "separate_from_timing": true
+  }
+}

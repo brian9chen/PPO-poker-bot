@@ -4,7 +4,7 @@
 
 OpenAI Codex generated the repository scaffold, package configuration, ignore rules, documentation, and implementation session plan on December 5, 2026, following the project author's instructions. Generated Python package files carry a file-level attribution comment.
 
-OpenAI Codex implemented the heads-up environment, private seeded dealing, seat mapping, terminal rewards, nine-action betting abstraction, protected observations, derived features, and pytest suite on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution. Hand-calculated fixtures verify settlement and bet translation; replay, information-isolation, and seeded random-hand checks verify the wrapper. Pot odds exclude uncallable excess wagers, and own cards are retained privately across engine mucking for terminal player views.
+OpenAI Codex implemented the heads-up environment, private seeded dealing, seat mapping, terminal rewards, nine-action betting abstraction, protected observations, derived features, pytest suite, benchmark/profiling script, and related documentation on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution. Hand-calculated fixtures verify settlement and bet translation; replay, information-isolation, and seeded random-hand checks verify the wrapper. Pot odds exclude uncallable excess wagers, and own cards are retained privately across engine mucking for terminal player views. The benchmark reports local measurements without optimizing the simulator or claiming trained-agent performance.
 
 ## Project and Course Materials
 

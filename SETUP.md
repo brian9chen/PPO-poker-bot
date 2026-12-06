@@ -29,3 +29,19 @@ Run these commands from the repository root with Python 3.11 or newer available.
 
 For a runtime-only install, use `python -m pip install -r requirements.txt`.
 The environment uses PokerKit 0.7.8. Training and application commands will be added with their implementations.
+The development install was verified in a fresh Python 3.12.12 virtual environment:
+66 tests passed with pytest 9.2.0, and `python -m pip check` found no conflicts.
+
+## Simulation timing and profiling
+
+```sh
+python scripts/benchmark_env.py --output runs/environment_timing.json
+python scripts/benchmark_env.py --hands 200 --trials 1 --profile runs/environment.prof
+python -c "import pstats; pstats.Stats('runs/environment.prof').strip_dirs().sort_stats('cumulative').print_stats(20)"
+```
+
+The default timing uses 100 warm-up hands and three trials of 2,000 hands per
+workload (random-legal/check-call) at 100/200 BB. Output includes hardware,
+versions, seeds, elapsed time, hands/second, and decisions/second. Profile collection
+is a separate pass, excluded from reported throughput. Adjust `--stack-bb`,
+`--workload`, `--hands`, `--warmup`, `--trials`, and `--seed` as needed.
