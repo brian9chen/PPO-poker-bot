@@ -34,18 +34,21 @@ def _validate_weights(weights: dict) -> None:
             raise ValueError(f"checkpoint contains nonfinite weights: {name}")
 
 
-def save_policy(agent: PolicyAgent, path: str | Path) -> None:
-    path = Path(path)
+def _policy_payload(agent: PolicyAgent) -> dict:
     if agent.model.config.input_dim != agent.encoder.input_dim:
         raise ValueError("model input_dim does not match encoder")
     weights = {name: tensor.detach().cpu().clone() for name, tensor in agent.model.state_dict().items()}
     _validate_weights(weights)
-    payload = {
+    return {
         "format_version": CHECKPOINT_FORMAT_VERSION, "schemas": dict(_SCHEMAS),
         "model_config": asdict(agent.model.config), "encoder": agent.encoder.metadata,
         "state_dict": weights, "initialization_seed": agent.model_seed,
         "library_versions": {name: version(name) for name in ("torch", "numpy", "pokerkit")},
     }
+
+
+def _atomic_save(payload: dict, path: str | Path) -> None:
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
@@ -58,6 +61,10 @@ def save_policy(agent: PolicyAgent, path: str | Path) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def save_policy(agent: PolicyAgent, path: str | Path) -> None:
+    _atomic_save(_policy_payload(agent), path)
+
+
 def load_policy(
     path: str | Path, *, device: str = "cpu", seed: int = 0, deterministic: bool = False
 ) -> PolicyAgent:
@@ -67,6 +74,17 @@ def load_policy(
         payload = torch.load(BytesIO(contents), map_location="cpu", weights_only=True)
     except (OSError, RuntimeError, EOFError, pickle.UnpicklingError, ValueError) as error:
         raise ValueError(f"cannot read policy checkpoint {path}: {error}") from error
+    agent = _policy_from_payload(payload, device=device, seed=seed, deterministic=deterministic)
+    agent.checkpoint = {
+        "path": str(path), "sha256": hashlib.sha256(contents).hexdigest(),
+        "format_version": CHECKPOINT_FORMAT_VERSION,
+    }
+    return agent
+
+
+def _policy_from_payload(
+    payload: dict, *, device: str = "cpu", seed: int = 0, deterministic: bool = False,
+) -> PolicyAgent:
     required = {"format_version", "schemas", "model_config", "encoder", "state_dict", "library_versions"}
     if not isinstance(payload, dict) or not required.issubset(payload):
         raise ValueError("malformed policy checkpoint: missing required metadata or state_dict")
@@ -89,12 +107,7 @@ def load_policy(
         model.load_state_dict(payload["state_dict"], strict=True)
     except RuntimeError as error:
         raise ValueError(f"checkpoint weights do not match model configuration: {error}") from error
-    agent = PolicyAgent(
+    return PolicyAgent(
         model, encoder, seed=seed, deterministic=deterministic, device=device,
         model_seed=payload.get("initialization_seed"),
     )
-    agent.checkpoint = {
-        "path": str(path), "sha256": hashlib.sha256(contents).hexdigest(),
-        "format_version": CHECKPOINT_FORMAT_VERSION,
-    }
-    return agent

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import torch
 
-from poker_bot.agents import ActionEvaluation, EncodedBatch, PolicyAgent
+from poker_bot.agents import ActionEvaluation, PolicyAgent
 from poker_bot.env.gymnasium import PokerGymEnv
 from poker_bot.training import PPOConfig, collect_rollout, generalized_advantages, ppo_loss, update_ppo
 
