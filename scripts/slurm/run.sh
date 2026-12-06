@@ -12,6 +12,13 @@ PY="$ROOT/envs/train/bin/python"
 MODE=$1
 shift
 case "$MODE" in
+  evaluate)
+    EVAL_ARGS=()
+    if [[ -n ${SLURM_ARRAY_TASK_ID:-} ]]; then
+      EVAL_ARGS+=(--case-index "$SLURM_ARRAY_TASK_ID")
+    fi
+    srun --cpu-bind=cores "$PY" scripts/evaluate_suite.py \
+      --output-dir "$ROOT/runs/evaluation-${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}" "${EVAL_ARGS[@]}" "$@" ;;
   smoke) srun --cpu-bind=cores "$PY" scripts/smoke_training.py --output-dir "$ROOT/runs/integrated-${SLURM_JOB_ID}" "$@" ;;
   benchmark) srun --cpu-bind=cores "$PY" scripts/benchmark_training.py --output-dir "$ROOT/runs/benchmark-${SLURM_JOB_ID}" "$@" ;;
   pilot) srun --cpu-bind=cores "$PY" scripts/train.py --config configs/ppo_self_play.json --seed 99 --updates 50 --validate \

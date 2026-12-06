@@ -50,6 +50,10 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sync")
     sub.add_parser("status")
+    evaluation = sub.add_parser("evaluate")
+    evaluation.add_argument("--pilot", action="store_true")
+    evaluation.add_argument("--minutes", type=int, default=10)
+    evaluation.add_argument("--test-only", action="store_true")
     for name in ("setup", "smoke", "benchmark", "pilot", "train", "resume"):
         item = sub.add_parser(name)
         item.add_argument("--workers", type=int, default=16)
@@ -90,6 +94,25 @@ def main():
     release = state["release"]
     if state["host"] != args.host or state["root"] != root:
         parser.error("sync to this host/root before submitting")
+    if args.command == "evaluate":
+        if args.minutes < 1:
+            parser.error("minutes must be positive")
+        protocol_path = REPO / "configs/evaluation.json"
+        if hashlib.sha256(protocol_path.read_bytes()).hexdigest() != state['files'].get('configs/evaluation.json'):
+            parser.error("sync the evaluation protocol before submitting")
+        protocol = json.loads(protocol_path.read_text())
+        cases = len(protocol['policies']) * len(protocol['opponents'])
+        command = ["sbatch", "--test-only" if args.test_only else "--parsable", "--chdir", release,
+                   "--job-name", "poker-eval-pilot" if args.pilot else "poker-eval", "--partition", "compsci",
+                   "--nodes=1", "--ntasks=1", "--cpus-per-task=1", "--mem=4G", f"--time={args.minutes}",
+                   f"--output={root}/logs/evaluation-%A_%a.log", f"--export=ALL,POKER_ROOT={root}"]
+        if not args.pilot:
+            command.append(f"--array=0-{cases - 1}%4")
+        command += ["scripts/slurm/run.sh", "evaluate"]
+        if args.pilot:
+            command.append("--pilot")
+        print(remote(args.host, command))
+        return
     if args.workers < 1 or args.hours < 1:
         parser.error("workers and hours must be positive")
     gpu = args.device == "cuda" or args.command in ("setup", "smoke", "benchmark", "pilot")

@@ -1,0 +1,54 @@
+{
+  "name": "part5_held_out_v1",
+  "purpose": "Independent final testing; no checkpoint reselection or tuning from these results.",
+  "hands": 10000,
+  "stack_bb": 200,
+  "policies": [
+    {
+      "name": "initial",
+      "checkpoint": "models/evaluation/initial.pt",
+      "sha256": "a6185e7f986a8706c37a7a4d346d05f2dea3013ce710aa3e2188af09e4f262ec",
+      "training_seed": 1,
+      "update": 0
+    },
+    {
+      "name": "selected",
+      "checkpoint": "models/trained_policy.pt",
+      "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+      "training_seed": 1,
+      "update": 250
+    },
+    {
+      "name": "specialist",
+      "checkpoint": "models/evaluation/specialist.pt",
+      "sha256": "ef3a32e69c2c062bfa0e3cbb2619106b9526aae31542ddca5476f56e57010996",
+      "training_seed": 1,
+      "update": 400
+    },
+    {
+      "name": "final",
+      "checkpoint": "models/evaluation/final.pt",
+      "sha256": "746741317cc0886e00d47397d67751c13ad2948727b928e88874faf14362dc13",
+      "training_seed": 1,
+      "update": 916
+    }
+  ],
+  "opponents": [
+    {
+      "name": "heuristic",
+      "deal_seed": 20000000,
+      "agent_a_seed": 20000001,
+      "agent_b_seed": 20000002
+    },
+    {
+      "name": "random",
+      "deal_seed": 21000000,
+      "agent_a_seed": 21000001,
+      "agent_b_seed": 21000002
+    }
+  ],
+  "gto_wizard": {
+    "status": "skipped",
+    "reason": "Read-only authentication returned HTTP 401 Invalid API Key on 2026-12-06; author requested skipping integration if the key fails."
+  }
+}
