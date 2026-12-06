@@ -6,11 +6,13 @@ OpenAI Codex generated the repository scaffold, package configuration, ignore ru
 
 OpenAI Codex implemented the heads-up environment, private seeded dealing, seat mapping, terminal rewards, nine-action betting abstraction, protected observations, derived features, pytest suite, benchmark/profiling script, and related documentation on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution. Hand-calculated fixtures verify settlement and bet translation; replay, information-isolation, and seeded random-hand checks verify the wrapper. Pot odds exclude uncallable excess wagers, and own cards are retained privately across engine mucking for terminal player views. The benchmark reports local measurements without optimizing the simulator or claiming trained-agent performance.
 
-## Project and Course Materials
-
 OpenAI Codex implemented the Part 2 random/rule-based baselines, actor-relative
-observation encoder, and their tests on December 5, 2026, following the author's
-approved plan. The heuristic is project-specific and is not borrowed poker strategy.
+observation encoder, masked policy/value network, seeded batch inference, and
+their tests on December 5, 2026, following the author's approved plan. The
+heuristic is project-specific and is not borrowed poker strategy. Gradient tests
+verify differentiable masked decisions without performing a training update.
+
+## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
 
@@ -19,4 +21,7 @@ The project author supplied the poker-agent design and constraints. Repository a
 - [PokerKit 0.7.8](https://github.com/uoftcprg/pokerkit/tree/v0.7.8), MIT license: game rules, dealing, hand evaluation, and settlement. Its API/source were inspected to verify heads-up seat mapping and explicit dealing controls; the environment and tests are project-specific code.
 - [pytest](https://docs.pytest.org/), MIT license: correctness tests (development dependency).
 - [NumPy 2.3.5](https://numpy.org/), BSD license: batched feature arrays.
-- PyTorch remains a planned dependency.
+- [PyTorch 2.15.0](https://pytorch.org/), BSD-style license with bundled third-party
+  notices: policy/value network, masked categorical probabilities, and automatic
+  differentiation. Orthogonal actor/value initialization is a conventional PPO
+  setup; the project-specific network/inference implementation uses PyTorch APIs.

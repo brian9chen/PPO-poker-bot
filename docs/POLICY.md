@@ -55,3 +55,35 @@ sequences are discarded, but all events contribute to per-street summaries.
 The encoder rejects empty batches, invalid decision views, and nonfinite output.
 It never reads an engine or deck. Changes to layout or feature meaning require
 a new `ENCODER_SCHEMA_VERSION`.
+
+## Neural policy
+
+`ActorCritic(ModelConfig())` has a shared two-layer 128-unit Tanh trunk, nine
+policy logits, and one scalar value in net BB from the acting player's perspective.
+Weights use orthogonal initialization (trunk gain √2, policy 0.01, value 1);
+biases are zero. There is no dropout, batch normalization, or recurrent state.
+`ActorCritic.seeded(seed, config)` isolates initialization from global CPU RNG state.
+
+- `forward(features)` takes float32 `[batch, input_dim]` and returns raw logits
+  `[batch, 9]` and values `[batch]`.
+- `masked_distribution(logits, masks)` is shared by inference and differentiable
+  action evaluation. Illegal logits become `-inf`, with exactly zero probability;
+  every row must contain a legal action and raw logits must be finite.
+- `evaluate_actions(features, masks, actions)` returns differentiable selected
+  log probabilities, entropy, and values. Actions must be legal int64 `[batch]`.
+  Part 3 must retain the original encoded features and mask for PPO reevaluation.
+- `PolicyAgent.untrained(model_seed=0, seed=0, deterministic=False, device="cpu")`
+  creates an initialized, untrained model. `PolicyAgent(model, encoder, ...)`
+  wraps an existing model without copying it.
+- `infer_batch(observations)` returns fresh NumPy arrays for probabilities,
+  selected actions/log probabilities, entropy, and values. `act` uses that same
+  path with batch size one. Inference disables gradients only within its context;
+  the underlying model remains differentiable for the trainer.
+- Stochastic actions use a private CPU Torch generator; deterministic inference
+  chooses the lowest legal ID on probability ties. Scalar/batch probabilities and
+  values agree within float32 tolerance. Sampling replay requires the same seed
+  and batching pattern, not equality of scalar and batch samples.
+
+CPU is the default; explicit device selection moves model and batch tensors.
+The library does not change global Torch thread counts. CLI entry points can set
+them for small-model workloads. No PPO updates occur in Part 2.

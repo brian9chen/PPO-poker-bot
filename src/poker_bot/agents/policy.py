@@ -1,0 +1,78 @@
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
+from collections.abc import Sequence
+from dataclasses import asdict, dataclass
+
+import numpy as np
+import torch
+
+from poker_bot.env import Observation
+
+from .encoding import ENCODER_SCHEMA_VERSION, EncoderConfig, ObservationEncoder
+from .network import ActorCritic, ModelConfig, masked_distribution
+
+
+@dataclass(frozen=True, slots=True)
+class PolicyBatch:
+    probabilities: np.ndarray
+    actions: np.ndarray
+    log_probabilities: np.ndarray
+    entropy: np.ndarray
+    values: np.ndarray
+
+
+class PolicyAgent:
+    def __init__(
+        self, model: ActorCritic, encoder: ObservationEncoder | None = None, *,
+        seed: int = 0, deterministic: bool = False, device: str = "cpu",
+        model_seed: int | None = None,
+    ) -> None:
+        self.encoder = encoder or ObservationEncoder()
+        if model.config.input_dim != self.encoder.input_dim:
+            raise ValueError("model input_dim does not match encoder")
+        self.device = torch.device(device)
+        self.model = model.to(self.device).eval()
+        self.seed, self.model_seed = seed, model_seed
+        self.deterministic = deterministic
+        self._rng = torch.Generator(device="cpu").manual_seed(seed)
+
+    @classmethod
+    def untrained(
+        cls, *, seed: int = 0, model_seed: int = 0, deterministic: bool = False,
+        device: str = "cpu", encoder_config: EncoderConfig | None = None,
+        model_config: ModelConfig | None = None,
+    ) -> "PolicyAgent":
+        encoder = ObservationEncoder(encoder_config)
+        config = model_config or ModelConfig(input_dim=encoder.input_dim)
+        model = ActorCritic.seeded(model_seed, config)
+        return cls(model, encoder, seed=seed, deterministic=deterministic, device=device, model_seed=model_seed)
+
+    @property
+    def metadata(self) -> dict:
+        return {
+            "type": "neural", "seed": self.seed, "initialization_seed": self.model_seed,
+            "deterministic": self.deterministic, "device": str(self.device),
+            "model_config": asdict(self.model.config), "encoder_schema_version": ENCODER_SCHEMA_VERSION,
+            "encoder_config": asdict(self.encoder.config),
+        }
+
+    def infer_batch(self, observations: Sequence[Observation]) -> PolicyBatch:
+        encoded = self.encoder.encode_batch(observations)
+        features = torch.from_numpy(encoded.features).to(self.device)
+        masks = torch.from_numpy(encoded.masks).to(self.device)
+        with torch.inference_mode():
+            logits, values = self.model(features)
+            distribution = masked_distribution(logits, masks)
+            probabilities = distribution.probs
+            if self.deterministic:
+                actions = probabilities.argmax(dim=-1).cpu()
+            else:
+                actions = torch.multinomial(probabilities.cpu(), 1, generator=self._rng).squeeze(-1)
+            log_probabilities = distribution.log_prob(actions.to(self.device))
+            entropy = distribution.entropy()
+            arrays = [tensor.cpu().numpy().copy() for tensor in (
+                probabilities, actions, log_probabilities, entropy, values
+            )]
+        return PolicyBatch(*arrays)
+
+    def act(self, observation: Observation) -> int:
+        return int(self.infer_batch([observation]).actions[0])
