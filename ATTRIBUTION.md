@@ -2,7 +2,7 @@
 
 ## AI Assistance
 
-OpenAI Codex generated the initial repository scaffold, package configuration, ignore rules, and documentation on December 5, 2026, following the project author's instructions. Generated Python package files carry a file-level attribution comment.
+OpenAI Codex generated the repository scaffold, package configuration, ignore rules, documentation, and implementation session plan on December 5, 2026, following the project author's instructions. Generated Python package files carry a file-level attribution comment.
 
 For subsequent increments, record the generated components, author modifications, and substantive debugging or rework here. Add attribution comments at the file, class, or function level as appropriate.
 

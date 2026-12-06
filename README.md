@@ -24,3 +24,35 @@ See [SETUP.md](SETUP.md) for virtual environment setup. Training and application
 ## Evaluation
 
 No experiments have been run. Planned evaluation covers returns in bb/100 against local baselines and previous checkpoints, independent GTO Wizard results, and inference latency and simulation throughput.
+
+## Repository Structure
+
+The directories below are scaffolded; component descriptions indicate their intended roles. Update this tree as implementation progresses.
+
+```text
+PPO-poker-bot/
+├── README.md                # Project overview, usage, videos, and results
+├── SETUP.md                 # Installation and run instructions
+├── ATTRIBUTION.md           # AI assistance and external resources
+├── requirements.txt         # Editable installation of the Python package
+├── pyproject.toml           # Package metadata and dependencies
+├── .gitignore               # Local files and generated outputs
+├── src/
+│   ├── poker_bot/
+│   │   ├── env/             # PokerKit environment, observations, legal actions
+│   │   ├── agents/          # Baselines, policy/value network, shared inference
+│   │   ├── training/        # Rollouts, PPO, self-play, checkpoint management
+│   │   ├── evaluation/      # Match runner, metrics, external benchmark adapter
+│   │   └── api/             # Game sessions and model-serving backend
+│   └── web/                 # Human-versus-agent frontend
+├── configs/                 # Reproducible training and evaluation settings
+├── scripts/                 # Train, evaluate, profile, and launch entry points
+├── tests/                   # Correctness and integration tests
+├── data/                    # Data files or data-access utilities
+├── models/                  # Selected checkpoints and model metadata
+├── notebooks/               # Exploration and analysis
+├── videos/                  # Demo and technical walkthrough
+├── docs/                    # Submitted explanations, figures, and results
+├── runs/                    # Generated logs and intermediate checkpoints; ignored
+└── context/                 # Local project context, grading and session plans; ignored
+```
