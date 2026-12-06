@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import hashlib
+import signal
 
 from poker_bot.agents import load_policy
 from poker_bot.env import PokerEnv
@@ -62,3 +64,39 @@ def test_resume_recovers_missing_metric_and_export_and_new_output(tmp_path, torc
 
 def test_default_config_matches_committed_file():
     assert PPOConfig.from_json(ROOT / "configs/ppo_fixed.json") == PPOConfig()
+
+
+def test_self_play_cli_retains_bounded_generations_and_verified_artifacts(tmp_path):
+    output = tmp_path / "self_play"
+    result = train("--opponent", "self_play", "--num-workers", 2, "--num-envs", 4,
+                   "--rollout-steps", 32, "--epochs", 1, "--updates", 4, "--pool-interval", 1,
+                   "--checkpoint-interval", 2, "--output-dir", output)
+    assert result.returncode == 0, result.stderr
+    assert len(list(output.glob("training_[0-9]*.pt"))) == 2
+    assert [path.name for path in sorted(output.glob("policy_[0-9]*.pt"))] == ["policy_000002.pt", "policy_000004.pt"]
+    manifest = json.loads((output / "artifacts.json").read_text())
+    for name, expected in manifest["files"].items():
+        assert hashlib.sha256((output / name).read_bytes()).hexdigest() == expected
+    assert json.loads((output / "status.json").read_text())["parameter_change_l2_this_invocation"] > 0
+    with load_training(output / "training_latest.pt") as trainer:
+        assert trainer.completed_updates == 4
+
+
+def test_advance_signal_saves_resumable_boundary(tmp_path):
+    output = tmp_path / "signal"
+    process = subprocess.Popen([sys.executable, "scripts/train.py", "--opponent", "self_play", "--updates", "10000",
+                                "--num-envs", "2", "--rollout-steps", "32", "--epochs", "1", "--output-dir", str(output)],
+                               cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        first = process.stdout.readline()
+        assert json.loads(first)["update"] == 1
+        process.send_signal(signal.SIGUSR1)
+        _, error = process.communicate(timeout=30)
+        assert process.returncode == 0, error
+        assert json.loads((output / "status.json").read_text())["state"] == "interrupted"
+        with load_training(output / "training_latest.pt") as trainer:
+            assert 1 <= trainer.completed_updates < 10000
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
