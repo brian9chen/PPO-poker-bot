@@ -1,0 +1,16 @@
+{
+  "policy_file": "trained_policy.pt",
+  "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+  "training_seed": 1,
+  "selected_update": 250,
+  "learner_decisions_at_selection": 8239474,
+  "stack_bb": 200,
+  "selection": "Chosen for highest worst-opponent bb/100 in the 2000-hand two-baseline screen; confirmed on 10000 paired-seat validation hands against each baseline. Original heuristic-only selection specialized to that opponent; selection uses validation, not held-out testing.",
+  "training_source_revision": "67209ceb20bd2b9d2151a5804f03ac331473e058",
+  "policy_format": 1,
+  "observation_schema": 1,
+  "action_schema": 1,
+  "encoder_schema": 1,
+  "initialization_only": false,
+  "final_held_out_testing": "pending Part 5"
+}
