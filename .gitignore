@@ -1,0 +1,28 @@
+# Local planning and generated training outputs
+/context/
+/runs/
+
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend
+node_modules/
+
