@@ -25,11 +25,20 @@ class PPOConfig:
     max_grad_norm: float = 0.5
     opponent: str = "heuristic"
     stack_bb: int = 100
+    num_workers: int = 1
+    pool_interval: int = 25
+    pool_size: int = 8
+    target_kl: float | None = None
+    validation_interval: int = 50
+    validation_hands: int = 2000
+    checkpoint_interval: int = 50
 
     def __post_init__(self):
         if type(self.seed) is not int or not 0 <= self.seed < 2**63:
             raise ValueError("seed must be an integer in [0, 2**63)")
-        for name in ("threads", "updates", "num_envs", "rollout_steps", "epochs", "minibatch_size", "stack_bb"):
+        for name in ("threads", "updates", "num_envs", "rollout_steps", "epochs", "minibatch_size", "stack_bb",
+                     "num_workers", "pool_interval", "pool_size", "validation_interval", "validation_hands",
+                     "checkpoint_interval"):
             if type(getattr(self, name)) is not int or getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be a positive integer")
         for name in ("gamma", "gae_lambda", "learning_rate", "adam_epsilon", "clip_range",
@@ -41,8 +50,16 @@ class PPOConfig:
                 raise ValueError(f"{name} is outside its valid range")
         if self.gamma > 1 or self.gae_lambda > 1 or self.clip_range >= 1:
             raise ValueError("gamma/lambda must be <= 1 and clip_range < 1")
-        if self.opponent not in ("heuristic", "random"):
-            raise ValueError("opponent must be heuristic or random")
+        if self.opponent not in ("heuristic", "random", "self_play"):
+            raise ValueError("opponent must be heuristic, random, or self_play")
+        if self.num_envs % self.num_workers or self.rollout_steps < self.num_workers:
+            raise ValueError("num_envs must divide evenly across workers; rollout_steps must cover all workers")
+        if self.pool_size < 2 or self.validation_hands % 2:
+            raise ValueError("pool_size must be >= 2 and validation_hands must be even")
+        if self.target_kl is not None and (isinstance(self.target_kl, bool)
+                or not isinstance(self.target_kl, (int, float))
+                or not math.isfinite(self.target_kl) or self.target_kl <= 0):
+            raise ValueError("target_kl must be positive and finite")
         if not isinstance(self.device, str) or not self.device:
             raise ValueError("device must be a nonempty Torch device string")
 

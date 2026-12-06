@@ -39,7 +39,7 @@ def save_training(trainer: PPOTrainer, path: str | Path) -> None:
     boundaries = [env.boundary_state() for env in trainer.envs]
     _validate_optimizer(trainer.optimizer)
     payload = {
-        "training_format_version": TRAINING_CHECKPOINT_VERSION,
+        "training_format_version": 2 if trainer.collector else TRAINING_CHECKPOINT_VERSION,
         "policy": _policy_payload(trainer.agent), "config": trainer.config.to_dict(),
         "optimizer": _cpu_tree(trainer.optimizer.state_dict()),
         "counters": {"updates": trainer.completed_updates, "learner_decisions": trainer.learner_decisions,
@@ -54,6 +54,9 @@ def save_training(trainer: PPOTrainer, path: str | Path) -> None:
                     "library_versions": {name: version(name) for name in ("torch", "numpy", "pokerkit", "gymnasium")}},
         "last_metrics": trainer.last_metrics,
     }
+    if trainer.collector:
+        payload["collection"] = {"workers": trainer.collector.states,
+                                 "pool": trainer.pool.entries if trainer.pool else None}
     _atomic_save(_cpu_tree(payload), path)
 
 
@@ -64,7 +67,7 @@ def load_training(path: str | Path, *, config: PPOConfig | None = None, **overri
         raise ValueError(f"cannot read training checkpoint {path}: {error}") from error
     if (
         not isinstance(payload, dict) or type(payload.get("training_format_version")) is not int
-        or payload["training_format_version"] != TRAINING_CHECKPOINT_VERSION
+        or payload["training_format_version"] not in (1, 2)
     ):
         raise ValueError("unsupported or missing training checkpoint format")
     try:
@@ -80,10 +83,20 @@ def load_training(path: str | Path, *, config: PPOConfig | None = None, **overri
         if resolved.updates < counters["updates"]:
             raise ValueError("target updates cannot be below completed updates")
         rng = payload["rng"]
-        if len(rng["environments"]) != resolved.num_envs:
+        if payload["training_format_version"] == 1 and len(rng["environments"]) != resolved.num_envs:
             raise ValueError("environment count does not match configuration")
         agent = _policy_from_payload(payload["policy"], seed=resolved.seed, device=resolved.device)
         trainer = PPOTrainer(resolved, agent=agent)
+        if payload["training_format_version"] == 2:
+            if trainer.collector is None:
+                raise ValueError("parallel checkpoint requires a collector")
+            trainer.collector.restore(payload["collection"]["workers"])
+            if counters["updates"] and trainer.collector.states is None:
+                raise ValueError("missing worker state")
+            if trainer.pool:
+                trainer.pool.restore(payload["collection"]["pool"])
+        elif trainer.collector is not None:
+            raise ValueError("legacy checkpoint does not contain parallel collection state")
         trainer.optimizer.load_state_dict(payload["optimizer"])
         _validate_optimizer(trainer.optimizer)
         for env, state in zip(trainer.envs, rng["environments"]):

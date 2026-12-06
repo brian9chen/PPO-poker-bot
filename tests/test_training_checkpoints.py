@@ -47,7 +47,7 @@ def test_resume_matches_uninterrupted_training_and_actions(tmp_path, opponent):
     for index in range(1, 3):
         metrics = resumed.step()
         for name, value in metrics.items():
-            if not name.endswith("_seconds"):
+            if not name.endswith(("_seconds", "_mib")) and name != "collection_profile":
                 assert value == full_metrics[index][name]
     assert_equal_tree(full.agent.model.state_dict(), resumed.agent.model.state_dict())
     assert_equal_tree(full.optimizer.state_dict(), resumed.optimizer.state_dict())

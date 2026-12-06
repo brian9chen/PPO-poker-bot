@@ -24,8 +24,8 @@ class PokerGymEnv(gym.Env):
         initial_button: int = 0, max_reset_attempts: int = 1024,
         opponent_factory: Callable[[int], Agent] | None = None,
     ) -> None:
-        if opponent not in ("heuristic", "random"):
-            raise ValueError("opponent must be heuristic or random")
+        if opponent not in ("heuristic", "random", "self_play") or (opponent == "self_play" and opponent_factory is None):
+            raise ValueError("opponent must be heuristic/random, or self_play with an opponent_factory")
         if type(learner_seat) is not int or learner_seat not in (0, 1):
             raise ValueError("learner_seat must be 0 or 1")
         if type(initial_button) is not int or initial_button not in (0, 1):
@@ -69,7 +69,7 @@ class PokerGymEnv(gym.Env):
             "hand_index": self._hand_index - 1, "learner_seat": self.learner_seat,
             "button": self._button,
             "position": "button" if self._button == self.learner_seat else "big_blind",
-            "opponent": self.opponent_kind,
+            "opponent": getattr(getattr(self, "_opponent", None), "opponent_id", self.opponent_kind),
         }
 
     def _outcome(self, turn: HandTransition) -> dict:

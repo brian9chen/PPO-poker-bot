@@ -39,17 +39,20 @@ def update_ppo(
     model: ActorCritic, optimizer: torch.optim.Optimizer, batch: RolloutBatch,
     config: PPOConfig, shuffle_rng: torch.Generator,
 ) -> dict:
-    started = perf_counter()
     if len(batch) == 0:
         raise ValueError("cannot update from an empty rollout")
     device = next(model.parameters()).device
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    started = perf_counter()
     tensors = {name: torch.from_numpy(getattr(batch, name)).to(device) for name in (
         "features", "masks", "actions", "old_log_probabilities", "advantages", "returns",
     )}
     advantages = tensors["advantages"]
     tensors["advantages"] = (advantages - advantages.mean()) / (advantages.std(unbiased=False) + 1e-8)
-    totals = {name: 0.0 for name in ("policy_loss", "value_loss", "entropy", "approximate_kl", "clip_fraction", "gradient_norm")}
+    totals = {name: 0.0 for name in ("policy_loss", "value_loss", "entropy", "approximate_kl", "clip_fraction", "gradient_norm", "total_loss")}
     samples = minibatches = 0
+    early_stopped = False
     model.train()
     for _ in range(config.epochs):
         order = torch.randperm(len(batch), generator=shuffle_rng)
@@ -60,16 +63,27 @@ def update_ppo(
                             tensors["advantages"][indices], tensors["returns"][indices], config)
             if not all(torch.isfinite(getattr(loss, name)).all() for name in PPOLoss.__dataclass_fields__):
                 raise ValueError("PPO loss or metrics are nonfinite")
+            if config.target_kl is not None and float(loss.approximate_kl.detach()) > 1.5 * config.target_kl:
+                early_stopped = True
+                break
             optimizer.zero_grad(set_to_none=True)
             loss.total.backward()
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), config.max_grad_norm, error_if_nonfinite=True)
             optimizer.step()
             count = len(indices)
-            for name, value in zip(totals, (loss.policy, loss.value, loss.entropy,
-                                           loss.approximate_kl, loss.clip_fraction, norm)):
-                totals[name] += float(value.detach().item()) * count
+            values = torch.stack([value.detach() for value in (
+                loss.policy, loss.value, loss.entropy, loss.approximate_kl, loss.clip_fraction, norm, loss.total)]).cpu().tolist()
+            for name, value in zip(totals, values):
+                totals[name] += value * count
             samples += count
             minibatches += 1
+        if early_stopped:
+            break
     model.eval()
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    if not samples:
+        raise ValueError("policy changed before PPO optimization; check rollout policy synchronization")
     return {**{name: total / samples for name, total in totals.items()},
-            "minibatches": minibatches, "update_seconds": perf_counter() - started}
+            "minibatches": minibatches, "kl_early_stopped": early_stopped,
+            "update_seconds": perf_counter() - started}

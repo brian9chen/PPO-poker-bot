@@ -1,5 +1,5 @@
 # Generated with OpenAI Codex; see ATTRIBUTION.md.
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from time import perf_counter
 
 import numpy as np
@@ -53,6 +53,7 @@ class CollectedRollout:
     outcomes: list[dict]
     truncated_episodes: int
     seconds: float
+    timings: dict = field(default_factory=dict)
 
 
 def _bootstrap(agent, observation):
@@ -69,9 +70,13 @@ def collect_rollout(agent: PolicyAgent, envs, target_steps: int, *, gamma=1.0, g
     started = perf_counter()
     active, paths, completed, outcomes = {}, {}, [], []
     steps = truncated_count = 0
+    inference_seconds = environment_seconds = 0.0
 
     def reset(index):
+        nonlocal environment_seconds
+        reset_started = perf_counter()
         observation, info = envs[index].reset()
+        environment_seconds += perf_counter() - reset_started
         outcomes.extend(info.get("skipped_hands", []))
         active[index], paths[index] = observation, []
 
@@ -83,9 +88,13 @@ def collect_rollout(agent: PolicyAgent, envs, target_steps: int, *, gamma=1.0, g
             np.stack([active[index]["features"] for index in indices]),
             np.stack([active[index]["action_mask"] for index in indices]).astype(bool),
         )
+        inference_started = perf_counter()
         inference = agent.infer_encoded(encoded)
+        inference_seconds += perf_counter() - inference_started
         for row, index in enumerate(indices):
+            environment_started = perf_counter()
             observation, reward, terminated, truncated, info = envs[index].step(int(inference.actions[row]))
+            environment_seconds += perf_counter() - environment_started
             paths[index].append({
                 "features": encoded.features[row].copy(), "masks": encoded.masks[row].copy(),
                 "actions": int(inference.actions[row]),
@@ -122,4 +131,6 @@ def collect_rollout(agent: PolicyAgent, envs, target_steps: int, *, gamma=1.0, g
     }
     if any(not np.isfinite(array).all() for array in arrays.values()):
         raise ValueError("rollout contains nonfinite values")
-    return CollectedRollout(RolloutBatch(**arrays), outcomes, truncated_count, perf_counter() - started)
+    return CollectedRollout(RolloutBatch(**arrays), outcomes, truncated_count, perf_counter() - started,
+                            {"learner_inference_seconds": inference_seconds,
+                             "environment_seconds": environment_seconds})
