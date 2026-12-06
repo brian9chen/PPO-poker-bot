@@ -12,6 +12,7 @@ dependencies = ["pokerkit==0.7.8", "numpy==2.3.5", "torch==2.15.0", "gymnasium==
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
+analysis = ["matplotlib>=3.10,<4"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

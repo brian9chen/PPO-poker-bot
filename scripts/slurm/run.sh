@@ -1,0 +1,23 @@
+#!/bin/bash
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
+set -euo pipefail
+ROOT=${POKER_ROOT:-/usr/xtmp/$USER/ppo-poker-bot}
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export POKER_RELEASE="$PWD"
+LOCAL_TMP=$(mktemp -d "/var/tmp/poker-${USER}-${SLURM_JOB_ID:-local}-XXXXXX")
+export TMPDIR="$LOCAL_TMP"
+trap 'rm -rf -- "$LOCAL_TMP"' EXIT
+PY="$ROOT/envs/train/bin/python"
+MODE=$1
+shift
+case "$MODE" in
+  smoke) srun --cpu-bind=cores "$PY" scripts/smoke_training.py --output-dir "$ROOT/runs/integrated-${SLURM_JOB_ID}" "$@" ;;
+  benchmark) srun --cpu-bind=cores "$PY" scripts/benchmark_training.py --output-dir "$ROOT/runs/benchmark-${SLURM_JOB_ID}" "$@" ;;
+  pilot) srun --cpu-bind=cores "$PY" scripts/train.py --config configs/ppo_self_play.json --seed 99 --updates 50 --validate \
+    --output-dir "$ROOT/runs/pilot-${SLURM_JOB_ID}" "$@" ;;
+  train) srun --cpu-bind=cores "$PY" scripts/train.py --config configs/ppo_self_play.json --validate \
+    --seed "${SLURM_ARRAY_TASK_ID:-0}" --output-dir "$ROOT/runs/main-${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}/seed-${SLURM_ARRAY_TASK_ID:-0}" "$@" ;;
+  resume) srun --cpu-bind=cores "$PY" scripts/train.py --validate "$@" ;;
+  *) echo "unknown mode: $MODE" >&2; exit 2 ;;
+esac
