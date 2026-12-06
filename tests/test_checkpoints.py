@@ -1,5 +1,6 @@
 # Generated with OpenAI Codex; see ATTRIBUTION.md.
 import hashlib
+from importlib.metadata import version
 
 import numpy as np
 import pytest
@@ -26,7 +27,7 @@ def test_checkpoint_roundtrip_and_sampling_replay(tmp_path):
         np.testing.assert_array_equal(getattr(first, field), getattr(second, field))
     payload = torch.load(path, map_location='cpu', weights_only=True)
     assert all(tensor.device.type == 'cpu' for tensor in payload['state_dict'].values())
-    assert payload['library_versions']['torch'] == '2.15.0'
+    assert payload['library_versions']['torch'] == version('torch')
     assert not {'optimizer', 'environment', 'rollout'} & payload.keys()
 
 

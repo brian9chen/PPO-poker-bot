@@ -1,10 +1,10 @@
 # Neural Heads-Up Poker Agent
 
-A heads-up No-Limit Texas Hold'em project targeting custom PyTorch PPO and checkpoint-based self-play. Current status: tested PokerKit environment; agents, training, and application remain to be implemented.
+A heads-up No-Limit Texas Hold'em project targeting custom PyTorch PPO and checkpoint-based self-play. Current status: tested environment, baseline agents, untrained policy/value network, checkpoints, and match runner. Training and the application remain to be implemented.
 
 ## What it Does
 
-This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. The implemented PokerKit environment simulates seeded hands with protected player observations, nine discrete actions, and net returns in big blinds. Next steps are training the policy and exposing it through a human-playable web application. GTO Wizard is reserved for independent evaluation.
+This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. The implemented PokerKit environment simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Random, rule-based, and untrained neural agents can play reproducible matches; neural inference and checkpoints are ready for PPO. Next steps are training the policy and exposing it through a human-playable web application. GTO Wizard is reserved for independent evaluation.
 
 ## Quick Start
 
@@ -13,10 +13,12 @@ From the repository root, using Python 3.11+ in a virtual environment:
 ```sh
 python -m pip install -e '.[dev]'
 python -m pytest -q
+python scripts/evaluate.py --hands 100 --output runs/match.json
 ```
 
-See [SETUP.md](SETUP.md) for setup and timing/profiling commands, and the
-[environment contract](docs/ENVIRONMENT.md) for usage, observations, actions, and rewards.
+See [SETUP.md](SETUP.md) for setup, evaluation, and timing commands; the
+[environment contract](docs/ENVIRONMENT.md) and [policy contract](docs/POLICY.md)
+describe shared interfaces.
 
 ## Video Links
 
@@ -25,16 +27,17 @@ See [SETUP.md](SETUP.md) for setup and timing/profiling commands, and the
 
 ## Evaluation
 
-Environment verification passes 66 tests, including 1,000 seeded random-legal hands,
-fixed-deck outcomes, and hidden-information isolation. See the
-[simulation timing baseline](docs/ENVIRONMENT_PERFORMANCE.md) for measured throughput.
-No agents have been trained or strategically evaluated yet. Planned evaluation covers
-bb/100 against local baselines and checkpoints, independent GTO Wizard results,
-and inference latency.
+The suite passes 157 tests, covering environment rules/privacy, baseline legality,
+masked neural decisions and gradients, checkpoint round-trips, and paired-seat
+matches. See [initial agent results and inference timing](docs/AGENT_RESULTS.md)
+and the [simulation timing baseline](docs/ENVIRONMENT_PERFORMANCE.md).
+Neural agents remain untrained; the initial comparisons are diagnostic references.
+Formal trained-agent evaluation and the independent GTO Wizard benchmark remain pending.
 
 ## Repository Structure
 
-The environment, tests, and timing script are implemented; other components are scaffolded.
+The environment, agents, checkpoints, diagnostic match runner, tests, and timing
+scripts are implemented. Training, formal evaluation, API, and frontend are scaffolded.
 
 ```text
 PPO-poker-bot/

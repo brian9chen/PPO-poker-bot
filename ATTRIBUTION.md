@@ -8,12 +8,15 @@ OpenAI Codex implemented the heads-up environment, private seeded dealing, seat 
 
 OpenAI Codex implemented the Part 2 random/rule-based baselines, actor-relative
 observation encoder, masked policy/value network, seeded batch inference,
-portable checkpoint validation/loading, and their tests on December 5, 2026,
+portable checkpoint validation/loading, paired-seat matches, evaluation and
+inference-benchmark commands, and their tests on December 5, 2026,
 following the author's approved plan. The
 heuristic is project-specific and is not borrowed poker strategy. Gradient tests
 verify differentiable masked decisions without performing a training update.
 Checkpoint tests cover prediction/sampling round-trips, incompatible metadata,
 malformed/nonfinite weights, and preservation of an existing file after save failure.
+Recorded baseline matches use project-generated hands and untrained neural
+weights; no external poker dataset, model, or benchmark data was used.
 
 ## Project and Course Materials
 

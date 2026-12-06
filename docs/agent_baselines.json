@@ -1,0 +1,553 @@
+{
+  "recorded_at_utc": "2026-12-06T04:32:19.755237+00:00",
+  "python": "3.12.12",
+  "purpose": "Initial diagnostic comparisons; neural agents are untrained. No claim of strategic convergence.",
+  "cases": [
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 1000,
+        "seed": 0,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands"
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          200,
+          200
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        },
+        "b": {
+          "type": "random",
+          "seed": 2
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 1000,
+          "total_bb": 1596.5,
+          "bb_per_100": 159.65
+        },
+        "b": {
+          "hands": 1000,
+          "total_bb": -1596.5,
+          "bb_per_100": -159.65
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": 981.5,
+            "bb_per_100": 196.3
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": 615.0,
+            "bb_per_100": 123.0
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": -615.0,
+            "bb_per_100": -123.0
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": -981.5,
+            "bb_per_100": -196.3
+          }
+        }
+      },
+      "command_settings": {
+        "threads": 1,
+        "neural_without_checkpoint": "untrained initialization; no training updates performed"
+      },
+      "raw_report_local": "runs/part2/heuristic_vs_random_100bb.json"
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 1000,
+        "seed": 0,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands"
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          200,
+          200
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 1,
+          "initialization_seed": 0,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": null
+        },
+        "b": {
+          "type": "random",
+          "seed": 2
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 1000,
+          "total_bb": -910.5,
+          "bb_per_100": -91.05
+        },
+        "b": {
+          "hands": 1000,
+          "total_bb": 910.5,
+          "bb_per_100": 91.05
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": -628.5,
+            "bb_per_100": -125.7
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": -282.0,
+            "bb_per_100": -56.4
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": 282.0,
+            "bb_per_100": 56.4
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": 628.5,
+            "bb_per_100": 125.7
+          }
+        }
+      },
+      "command_settings": {
+        "threads": 1,
+        "neural_without_checkpoint": "untrained initialization; no training updates performed"
+      },
+      "raw_report_local": "runs/part2/neural_vs_random_100bb.json"
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 1000,
+        "seed": 0,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands"
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          200,
+          200
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 1,
+          "initialization_seed": 0,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": null
+        },
+        "b": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 1000,
+          "total_bb": -1524.5,
+          "bb_per_100": -152.45
+        },
+        "b": {
+          "hands": 1000,
+          "total_bb": 1524.5,
+          "bb_per_100": 152.45
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": -1204.0,
+            "bb_per_100": -240.8
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": -320.5,
+            "bb_per_100": -64.1
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": 320.5,
+            "bb_per_100": 64.1
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": 1204.0,
+            "bb_per_100": 240.8
+          }
+        }
+      },
+      "command_settings": {
+        "threads": 1,
+        "neural_without_checkpoint": "untrained initialization; no training updates performed"
+      },
+      "raw_report_local": "runs/part2/neural_vs_heuristic_100bb.json"
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 1000,
+        "seed": 0,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands"
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        },
+        "b": {
+          "type": "random",
+          "seed": 2
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 1000,
+          "total_bb": 5225.5,
+          "bb_per_100": 522.55
+        },
+        "b": {
+          "hands": 1000,
+          "total_bb": -5225.5,
+          "bb_per_100": -522.55
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": 2548.5,
+            "bb_per_100": 509.7
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": 2677.0,
+            "bb_per_100": 535.4
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": -2677.0,
+            "bb_per_100": -535.4
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": -2548.5,
+            "bb_per_100": -509.7
+          }
+        }
+      },
+      "command_settings": {
+        "threads": 1,
+        "neural_without_checkpoint": "untrained initialization; no training updates performed"
+      },
+      "raw_report_local": "runs/part2/heuristic_vs_random_200bb.json"
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 1000,
+        "seed": 0,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands"
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 1,
+          "initialization_seed": 0,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": null
+        },
+        "b": {
+          "type": "random",
+          "seed": 2
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 1000,
+          "total_bb": -2220.0,
+          "bb_per_100": -222.0
+        },
+        "b": {
+          "hands": 1000,
+          "total_bb": 2220.0,
+          "bb_per_100": 222.0
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": 621.5,
+            "bb_per_100": 124.3
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": -2841.5,
+            "bb_per_100": -568.3
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": 2841.5,
+            "bb_per_100": 568.3
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": -621.5,
+            "bb_per_100": -124.3
+          }
+        }
+      },
+      "command_settings": {
+        "threads": 1,
+        "neural_without_checkpoint": "untrained initialization; no training updates performed"
+      },
+      "raw_report_local": "runs/part2/neural_vs_random_200bb.json"
+    },
+    {
+      "protocol": {
+        "name": "paired_deals_v1",
+        "hands": 1000,
+        "seed": 0,
+        "button": 0,
+        "fresh_stacks_each_hand": true,
+        "agent_rng": "fresh seeded agents supplied by caller; streams continue across hands"
+      },
+      "game_config": {
+        "small_blind": 1,
+        "big_blind": 2,
+        "starting_stacks": [
+          400,
+          400
+        ]
+      },
+      "agents": {
+        "a": {
+          "type": "neural",
+          "seed": 1,
+          "initialization_seed": 0,
+          "deterministic": false,
+          "device": "cpu",
+          "model_config": {
+            "input_dim": 388,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "action_dim": 9
+          },
+          "encoder_schema_version": 1,
+          "encoder_config": {
+            "history_length": 16,
+            "chip_scale_bb": 200.0
+          },
+          "checkpoint": null
+        },
+        "b": {
+          "type": "heuristic",
+          "rules_version": 1,
+          "maximum_call_pot_odds": 0.25
+        }
+      },
+      "schemas": {
+        "observation": 1,
+        "action": 1,
+        "encoder": 1
+      },
+      "library_versions": {
+        "pokerkit": "0.7.8",
+        "numpy": "2.3.5",
+        "torch": "2.15.0"
+      },
+      "summary": {
+        "a": {
+          "hands": 1000,
+          "total_bb": -3399.0,
+          "bb_per_100": -339.9
+        },
+        "b": {
+          "hands": 1000,
+          "total_bb": 3399.0,
+          "bb_per_100": 339.9
+        },
+        "a_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": -2191.0,
+            "bb_per_100": -438.2
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": -1208.0,
+            "bb_per_100": -241.6
+          }
+        },
+        "b_by_position": {
+          "button": {
+            "hands": 500,
+            "total_bb": 1208.0,
+            "bb_per_100": 241.6
+          },
+          "big_blind": {
+            "hands": 500,
+            "total_bb": 2191.0,
+            "bb_per_100": 438.2
+          }
+        }
+      },
+      "command_settings": {
+        "threads": 1,
+        "neural_without_checkpoint": "untrained initialization; no training updates performed"
+      },
+      "raw_report_local": "runs/part2/neural_vs_heuristic_200bb.json"
+    }
+  ]
+}

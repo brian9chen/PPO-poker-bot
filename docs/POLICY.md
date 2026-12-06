@@ -110,3 +110,29 @@ Sampling seeds and deterministic mode are supplied by the caller. This is an
 inference checkpoint, not a training-resume checkpoint: it has no optimizer,
 rollouts, environment, or advanced sampling-RNG state. Part 3 can add training
 state around this policy payload. Saving/loading alone does not train a model.
+
+## Diagnostic matches
+
+`run_match(agent_a, agent_b, hands=1000, seed=0, config=GameConfig())` plays a
+positive even number of hands. For pair `i`, both hands use deal seed `seed+i`
+and button seat 0; A/B swap seats for the second hand. Stacks reset each hand.
+Thus each agent receives each position/card allocation once per pair. Agent RNG
+streams continue between hands; create fresh seeded agents to replay a match.
+
+The report includes game/agent settings, schema/library versions, per-hand deal
+seeds, seat assignments, decision counts, and agent-relative returns. Summaries
+give total BB, `100 * total_BB / hands`, and position breakdowns. Checkpoint-backed
+agents retain their source identifier. Only acting-player observations reach an
+agent; hand outcomes come from terminal seat-ordered rewards, including when the
+opponent takes the last action or a hand terminates during reset.
+
+`scripts/evaluate.py` builds fresh agents with sampling seeds `seed+1` and
+`seed+2`. Defaults are heuristic versus random, 1,000 hands, 100 BB, and seed 0.
+Use `--agent-a neural`/`--agent-b neural`; a matching `--checkpoint-a`/`-b` loads
+weights, while omission uses untrained initialization (`--model-seed`, default 0).
+`--deterministic` selects argmax for neural agents. `--threads` defaults to 1 and
+`--device` to CPU. JSON goes to stdout and optionally `--output`.
+
+These matches are training diagnostics, not PPO rollout collection or the final
+evaluation protocol. Formal uncertainty must account for paired deals. Gymnasium
+and learner-facing transitions belong to Part 3; the match runner never trains.
