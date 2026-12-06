@@ -82,3 +82,12 @@ class HandTransition:
     terminated: bool
     rewards_bb: tuple[float, float]
     observation: Observation | None
+
+
+@dataclass(frozen=True, slots=True)
+class HandOutcome:
+    reason: str
+    last_action_street: int
+    hole_cards: tuple[tuple[int, ...], tuple[int, ...]]
+    board_cards: tuple[int, ...]
+    history: tuple[ActionRecord, ...]

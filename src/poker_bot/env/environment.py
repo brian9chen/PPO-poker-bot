@@ -5,7 +5,7 @@ from random import Random
 from pokerkit import Automation, BlindOrStraddlePosting, Card, Deck, Mode, NoLimitTexasHoldem, State
 
 from .actions import translate_actions
-from .types import Action, ActionRecord, GameConfig, HandTransition, LegalActions, Observation
+from .types import Action, ActionRecord, GameConfig, HandOutcome, HandTransition, LegalActions, Observation
 
 _CARD_IDS = {card: index for index, card in enumerate(Deck.STANDARD)}
 
@@ -107,6 +107,18 @@ class PokerEnv:
 
     def legal_actions(self) -> LegalActions:
         return translate_actions(self._require_state())
+
+    def hand_outcome(self) -> HandOutcome:
+        """Terminal-only evaluator record; never pass private cards to an agent."""
+        if not self.terminated:
+            raise RuntimeError("hand outcome is available only after termination")
+        return HandOutcome(
+            reason="fold" if any(record.kind == "fold" for record in self._history) else "showdown",
+            last_action_street=self._history[-1].street,
+            hole_cards=tuple(tuple(_CARD_IDS[card] for card in cards) for cards in self._hole_cards),
+            board_cards=tuple(_CARD_IDS[card] for card in self._board),
+            history=tuple(self._history),
+        )
 
     def observe(self, player_id: int) -> Observation:
         state = self._require_state()

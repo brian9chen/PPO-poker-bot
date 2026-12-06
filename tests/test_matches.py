@@ -9,6 +9,7 @@ import pytest
 from poker_bot.agents import HeuristicAgent, PolicyAgent, RandomAgent, load_policy, save_policy
 from poker_bot.env import Action, GameConfig
 from poker_bot.evaluation import run_match
+from poker_bot.evaluation.matches import match_metrics
 
 pytestmark = pytest.mark.usefixtures('torch_single_threaded')
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,10 @@ def test_known_paired_seat_reward_accounting():
     assert result['summary']['a_by_position']['big_blind']['total_bb'] == 1
     assert result['summary']['b_by_position']['button']['total_bb'] == -1
     assert result['summary']['b_by_position']['big_blind']['total_bb'] == -2
+    assert result['metrics']['a']['showdowns'] == 0
+    assert result['metrics']['a']['showdown_win_rate'] is None
+    assert result['metrics']['a']['fold_wins'] == 4
+    assert result['metrics']['a']['ci95_bb_per_100'] == [75, 75]
 
 
 @pytest.mark.parametrize('chips', [200, 400])
@@ -60,6 +65,39 @@ def test_terminal_during_reset_does_not_ask_agent_to_act():
     report = run_match(NeverActs(), NeverActs(), hands=4, config=GameConfig(starting_stacks=(1, 1)))
     assert all(row['decisions'] == 0 for row in report['hands'])
     assert report['summary']['a']['total_bb'] + report['summary']['b']['total_bb'] == 0
+    assert report['metrics']['a']['showdowns'] == 4
+
+
+def test_metrics_use_pairs_and_count_ties_in_showdown_denominator():
+    rows = [dict(a_return_bb=value, end_reason=reason) for value, reason in
+            ((10, 'showdown'), (-2, 'fold'), (2, 'showdown'), (-6, 'showdown'))]
+    metrics = match_metrics(rows)
+    assert metrics['variance_bb2'] == pytest.approx(140 / 3)
+    assert metrics['ci95_bb_per_100'] == pytest.approx([-488, 688])
+    assert metrics['showdown_win_rate'] == pytest.approx(2 / 3)
+    assert metrics['showdown_losses'] == 1
+    assert metrics['fold_losses'] == 1
+    rows = [dict(a_return_bb=value, end_reason='showdown') for value in (0, 2)]
+    metrics = match_metrics(rows)
+    assert metrics['showdown_win_rate'] == 0.75
+    assert metrics['showdown_ties'] == 1
+    assert metrics['ci95_bb_per_100'] is None
+
+
+def test_analysis_traces_do_not_change_play():
+    def play(record):
+        return run_match(RandomAgent(1), RandomAgent(2), hands=10, seed=3, record_actions=record)
+    plain, traced = play(False), play(True)
+    assert plain['summary'] == traced['summary']
+    assert plain['metrics'] == traced['metrics']
+    assert plain['action_counts_by_street'] == traced['action_counts_by_street']
+    assert all('hole_cards' not in row for row in plain['hands'])
+    for row in traced['hands']:
+        assert len(row['actions']) == row['decisions']
+        assert len(row['hole_cards']) == 2
+        assert all(len(cards) == 2 for cards in row['hole_cards'])
+    assert sum(sum(counts.values()) for agent in traced['action_counts_by_street'].values()
+               for counts in agent.values()) == sum(row['decisions'] for row in traced['hands'])
 
 
 def test_loaded_checkpoint_plays_identical_matches(tmp_path):

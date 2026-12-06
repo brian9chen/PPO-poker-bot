@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Generated with OpenAI Codex; see ATTRIBUTION.md.
-"""Run seeded, paired-seat diagnostic matches without training a policy."""
+"""Run seeded, paired-seat matches without training a policy."""
 import argparse
 import json
 from pathlib import Path
@@ -38,6 +38,7 @@ def main() -> None:
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--record-actions", action="store_true", help="retain terminal cards and decision traces for analysis")
     args = parser.parse_args()
     if args.hands <= 0 or args.hands % 2 or args.stack_bb <= 0 or args.threads <= 0:
         parser.error("hands must be positive/even; stack-bb and threads must be positive")
@@ -49,7 +50,8 @@ def main() -> None:
         first = build_agent(args.agent_a, args.seed + 1, args.checkpoint_a, args)
         second = build_agent(args.agent_b, args.seed + 2, args.checkpoint_b, args)
         report = run_match(first, second, hands=args.hands, seed=args.seed,
-                           config=GameConfig(starting_stacks=(2 * args.stack_bb, 2 * args.stack_bb)))
+                           config=GameConfig(starting_stacks=(2 * args.stack_bb, 2 * args.stack_bb)),
+                           record_actions=args.record_actions)
     except (ValueError, RuntimeError, AssertionError) as error:
         parser.error(str(error))
     report["command_settings"] = {

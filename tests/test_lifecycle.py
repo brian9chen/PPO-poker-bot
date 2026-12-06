@@ -49,11 +49,30 @@ def test_known_showdown_and_tie(fixed_deck):
     while not env.terminated:
         result = env.step(Action.CHECK_CALL)
     assert result.rewards_bb == (-1, 1)  # BB's aces win the four-chip pot.
+    assert env.hand_outcome().reason == "showdown"
+    assert env.hand_outcome().last_action_street == 3
     env._reset(deck=fixed_deck("2c3d4h5s6cThJhQh7cKh8cAh"))
     while not env.terminated:
         result = env.step(Action.CHECK_CALL)
     assert result.rewards_bb == (0, 0)
     assert env.stacks == (200, 200)
+
+
+def test_terminal_record_is_unavailable_during_play_and_tracks_all_in_street():
+    env = PokerEnv()
+    env.reset(seed=3)
+    with pytest.raises(RuntimeError, match="only after termination"):
+        env.hand_outcome()
+    env.step(Action.ALL_IN)
+    env.step(Action.CHECK_CALL)
+    outcome = env.hand_outcome()
+    assert outcome.reason == "showdown"
+    assert outcome.last_action_street == 0
+    assert len(outcome.board_cards) == 5
+    env.reset(seed=3)
+    env.step(Action.FOLD)
+    assert env.hand_outcome().reason == "fold"
+    assert env.hand_outcome().board_cards == ()
 
 
 def test_seeded_deals_and_automatic_blind_all_in():
