@@ -91,8 +91,10 @@ def retry_delay(value, attempt):
 
 class Runner:
     def __init__(self, client, store, checkpoint, *, target=10000, concurrency=5, seed=22000000,
-                 stop_after=None, resume=False, sleep=asyncio.sleep):
-        self.client, self.store, self.sleep = client, store, sleep
+                 stop_after=None, resume=False, sleep=asyncio.sleep, clock=time.time):
+        self.client, self.store, self.sleep, self.clock = client, store, sleep, clock
+        self.retry_deadlines = store.get('retry_deadlines', {})
+        self.retry_attempts = store.get('retry_attempts', {})
         self.target, self.concurrency, self.seed = target, concurrency, seed
         self.limit = min(target, stop_after) if stop_after is not None else target
         self.resume = resume
@@ -212,6 +214,7 @@ class Runner:
         except (httpx.TransportError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
             data = {'kind': type(error).__name__, 'message': str(error).replace(self.client.key, '[REDACTED]'),
                     'definitely_rejected': isinstance(error, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout))}
+        data['hand_id'] = snapshot['hand_id'] if snapshot else None
         self.store.request_error(request_id, data)
         return data
 
@@ -232,8 +235,16 @@ class Runner:
         self.store.save_decision(hand_id, state['action_history'], data, rng)
         return payload
 
+    @staticmethod
+    def retry_key(snapshot):
+        return str(snapshot['hand_id']) if snapshot else 'create'
+
     async def batch(self, work):
         errors = [error for error in await asyncio.gather(*(self.post(snapshot, payload) for snapshot, payload in work)) if error]
+        error_keys = {str(error['hand_id']) if error['hand_id'] is not None else 'create' for error in errors}
+        for key in {self.retry_key(snapshot) for snapshot, _ in work} - error_keys:
+            self.retry_deadlines.pop(key, None)
+            self.retry_attempts.pop(key, None)
         if errors:
             for error in errors:
                 self.log('post_error', **error)
@@ -241,12 +252,17 @@ class Runner:
             if fatal:
                 raise RuntimeError(fatal[0]['message'])
             self.retries += len(errors)
-            delay = max(retry_delay(e.get('retry_after'), self.retries) for e in errors)
-            self.status = 'waiting_for_api'
-            self.log('recovering', delay_seconds=delay)
-            await self.sleep(delay)
+            for key in error_keys:
+                attempt = self.retry_attempts.get(key, 0)
+                self.retry_attempts[key] = attempt + 1
+                relevant = [e for e in errors if (str(e['hand_id']) if e['hand_id'] is not None else 'create') == key]
+                delay = max(retry_delay(e.get('retry_after'), attempt) for e in relevant)
+                self.retry_deadlines[key] = self.clock() + delay
+                self.log('retry_scheduled', scope=key, delay_seconds=delay)
+            with self.store.db:
+                self.store.set('retry_deadlines', self.retry_deadlines)
+                self.store.set('retry_attempts', self.retry_attempts)
             await self.reconcile()
-            self.status = 'running'
 
     def summary(self, detailed=True):
         completed, active, observed = self.store.counts()
@@ -341,14 +357,24 @@ class Runner:
                     raise ValueError('server hand count exceeded target; possible concurrent account use')
                 if not active and (completed >= self.limit or self.stopping):
                     break
+                made_request = False
                 slots = min(self.concurrency - active, self.limit - completed - active)
-                if slots > 0 and not self.stopping:
+                if slots > 0 and not self.stopping and self.clock() >= self.retry_deadlines.get('create', 0):
+                    self.status = 'running'
                     await self.batch([(None, {'game_name': GAME}) for _ in range(slots)])
-                active_hands = self.store.active()[:self.concurrency]
+                    made_request = True
+                active_hands = [snapshot for snapshot in self.store.active()
+                                if self.clock() >= self.retry_deadlines.get(str(snapshot['hand_id']), 0)][:self.concurrency]
                 if active_hands:
                     work = [(snapshot, self.decision(snapshot)) for snapshot in active_hands]
+                    self.status = 'running'
                     await self.batch(work)
+                    made_request = True
                 self.write_progress()
+                if not made_request:
+                    deadlines = [deadline for deadline in self.retry_deadlines.values() if deadline > self.clock()]
+                    self.status = 'waiting_for_api'
+                    await self.sleep(min(30, max(0.1, min(deadlines) - self.clock())) if deadlines else 1)
             await self.reconcile(require_totals=True)
             completed, active, _ = self.store.counts()
             if active:

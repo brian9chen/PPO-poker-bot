@@ -218,8 +218,11 @@ def execute(directory, server, target=11, concurrency=5, resume=False, stop_afte
         store = Store(directory)
         client = Client('private-test-key', concurrency, transport=httpx.MockTransport(server))
         try:
+            now = [0.0]
+            async def advance(seconds):
+                now[0] += seconds
             runner = Runner(client, store, CHECKPOINT, target=target, concurrency=concurrency,
-                            resume=resume, stop_after=stop_after, sleep=no_sleep)
+                            resume=resume, stop_after=stop_after, sleep=advance, clock=lambda: now[0])
             # Real heartbeat uses a delay; a zero-delay test stub would spin forever.
             async def quiet():
                 await asyncio.Event().wait()
@@ -350,3 +353,30 @@ def test_lagging_aggregate_does_not_lose_confirmed_completions(tmp_path):
         assert store.counts() == (2, 0, 2)
     finally:
         store.close()
+
+
+def test_busy_hand_does_not_pause_other_hands(tmp_path):
+    server = Server()
+    async def run():
+        store = Store(tmp_path)
+        client = Client('private-test-key', transport=httpx.MockTransport(server))
+        try:
+            runner = Runner(client, store, CHECKPOINT, target=3, clock=lambda: 0)
+            await runner.initialize()
+            await runner.batch([(None, {'game_name': GAME}), (None, {'game_name': GAME})])
+            snapshots = store.active()
+            busy = snapshots[0]['hand_id']
+            original = server.__call__
+            def selective(request):
+                if request.url.path == f'/hands/{busy}/act':
+                    return httpx.Response(503, text='Service unavailable')
+                return original(request)
+            await client.close()
+            client.http = httpx.AsyncClient(base_url='https://researcher.gtowizard.com', transport=httpx.MockTransport(selective))
+            await runner.batch([(s, runner.decision(s)) for s in snapshots])
+            assert str(busy) in runner.retry_deadlines
+            assert all(str(s['hand_id']) not in runner.retry_deadlines for s in snapshots[1:])
+        finally:
+            await client.close()
+            store.close()
+    asyncio.run(run())
