@@ -52,7 +52,7 @@ class PolicyAgent:
         return {
             "type": "neural", "seed": self.seed, "initialization_seed": self.model_seed,
             "deterministic": self.deterministic, "device": str(self.device),
-            "model_config": asdict(self.model.config), "encoder_schema_version": ENCODER_SCHEMA_VERSION,
+            "model_config": asdict(self.model.config), "encoder_schema_version": self.encoder.schema_version,
             "encoder_config": asdict(self.encoder.config),
             "checkpoint": self.checkpoint,
         }

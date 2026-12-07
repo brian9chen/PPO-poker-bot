@@ -1,0 +1,45 @@
+{
+  "job_id": "14129780",
+  "continuation_job_id": "14129802",
+  "source_revision": "44c02e73922e9156f0c94d1660f40cfad0816cbe",
+  "release_sha256": "77748762107647a79ab83af0f7e33ac16a850bed73a74c2eb79a3bb8a395348e",
+  "status": {
+    "state": "complete",
+    "completed_updates": 5,
+    "learner_decisions": 164666,
+    "elapsed_seconds": 44.65099899191409,
+    "parameter_change_l2_this_invocation": 0.7495370857622234,
+    "draw_input_weights_l2": 0.010890948586165905
+  },
+  "initialization": {
+    "source_checkpoint": {
+      "path": "models/trained_policy.pt",
+      "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+      "format_version": 1
+    },
+    "source_input_dim": 388,
+    "target_input_dim": 390,
+    "added_features": [
+      "flush_draw",
+      "straight_draw_outs"
+    ],
+    "new_input_weights": "zero",
+    "optimizer": "fresh Adam",
+    "source_encoder_schema": 1,
+    "target_encoder_schema": 2
+  },
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "optimization_device": "cuda",
+    "rollout_device": "cpu",
+    "gpu": "NVIDIA RTX A5000"
+  },
+  "checks": {
+    "python_tests_passed": 313,
+    "artifact_hashes_verified": true,
+    "new_inputs": 390,
+    "optimizer_and_pool_resume_verified": true
+  }
+}

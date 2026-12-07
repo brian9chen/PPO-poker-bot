@@ -40,7 +40,7 @@ def _policy_payload(agent: PolicyAgent) -> dict:
     weights = {name: tensor.detach().cpu().clone() for name, tensor in agent.model.state_dict().items()}
     _validate_weights(weights)
     return {
-        "format_version": CHECKPOINT_FORMAT_VERSION, "schemas": dict(_SCHEMAS),
+        "format_version": CHECKPOINT_FORMAT_VERSION, "schemas": {**_SCHEMAS, "encoder": agent.encoder.schema_version},
         "model_config": asdict(agent.model.config), "encoder": agent.encoder.metadata,
         "state_dict": weights, "initialization_seed": agent.model_seed,
         "library_versions": {name: version(name) for name in ("torch", "numpy", "pokerkit")},
@@ -90,14 +90,14 @@ def _policy_from_payload(
         raise ValueError("malformed policy checkpoint: missing required metadata or state_dict")
     if type(payload["format_version"]) is not int or payload["format_version"] != CHECKPOINT_FORMAT_VERSION:
         raise ValueError(f"unsupported checkpoint format: expected {CHECKPOINT_FORMAT_VERSION}")
-    if payload["schemas"] != _SCHEMAS:
+    if payload["schemas"] not in (_SCHEMAS, {**_SCHEMAS, "encoder": 2}):
         raise ValueError(f"incompatible checkpoint schemas: expected {_SCHEMAS}, got {payload['schemas']}")
     try:
         encoder = ObservationEncoder(EncoderConfig(**payload["encoder"]["config"]))
         config = ModelConfig(**payload["model_config"])
     except (KeyError, TypeError, ValueError) as error:
         raise ValueError(f"malformed checkpoint configuration: {error}") from error
-    if encoder.metadata != payload["encoder"]:
+    if encoder.schema_version != payload["schemas"]["encoder"] or encoder.metadata != payload["encoder"]:
         raise ValueError("incompatible encoder feature layout or metadata")
     if config.input_dim != encoder.input_dim:
         raise ValueError("checkpoint model input_dim does not match encoder")

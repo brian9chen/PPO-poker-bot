@@ -46,6 +46,7 @@ Run `python -m pytest -q` and, with Node 20+,
 `node --test tests/web_client.test.mjs tests/web_build.test.mjs`.
 Three GPU/self-play runs completed **91.13 million learner decisions**; training curves and validation
 selection are retained in the [trained-model handoff](docs/OVERNIGHT_TRAINING.md).
+A separate [draw-feature continuation](docs/DRAW_WARMSTART.md) warm-starts from that selected model.
 
 The frozen selected policy was then tested on **10,000 fresh hands per opponent**
 at 200 BB. Results include paired-deal 95% confidence intervals:

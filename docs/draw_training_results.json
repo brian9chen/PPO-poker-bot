@@ -1,0 +1,37 @@
+{
+  "pilot_job_id": "14129780",
+  "continuation_job_id": "14129802",
+  "slurm_state": "COMPLETED",
+  "slurm_exit_code": "0:0",
+  "slurm_elapsed": "01:24:53",
+  "source_revision": "44c02e73922e9156f0c94d1660f40cfad0816cbe",
+  "source_policy_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+  "final_policy_sha256": "2b91aa4d18d740459772f000912c41bc369cefc168f152c3e8170ab8f693e5d0",
+  "final_training_sha256": "f252dfbeac3f302a5a1a78d918632bb2daf296d9fce53f077f26558461df4c7a",
+  "status": {
+    "state": "complete",
+    "completed_updates": 916,
+    "learner_decisions": 30158521,
+    "elapsed_seconds": 5085.075543863,
+    "parameter_change_l2_this_invocation": 33.68987206501489,
+    "draw_input_weights_l2": 0.8892390131950378
+  },
+  "encoder_input_dim": 390,
+  "encoder_schema": 2,
+  "all_metrics_finite": true,
+  "artifact_hashes_verified": true,
+  "cpu_checkpoint_restore_verified": true,
+  "cpu_smoke_hands": 20,
+  "cpu_smoke_legal_decisions": 20,
+  "initial_validation_bb_per_100": {
+    "heuristic": 24.125,
+    "random": 408.35
+  },
+  "final_validation_bb_per_100": {
+    "heuristic": 14.05,
+    "random": -472.95
+  },
+  "validation_hands_per_opponent": 2000,
+  "validation_is_not_held_out": true,
+  "original_active_policy_preserved": true
+}

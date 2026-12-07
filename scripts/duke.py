@@ -54,7 +54,7 @@ def main():
     evaluation.add_argument("--pilot", action="store_true")
     evaluation.add_argument("--minutes", type=int, default=10)
     evaluation.add_argument("--test-only", action="store_true")
-    for name in ("setup", "smoke", "benchmark", "pilot", "train", "resume"):
+    for name in ("setup", "smoke", "benchmark", "pilot", "train", "resume", "warmstart"):
         item = sub.add_parser(name)
         item.add_argument("--workers", type=int, default=16)
         item.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
@@ -131,7 +131,15 @@ def main():
         command.append("scripts/slurm/setup.sh")
     else:
         command += ["scripts/slurm/run.sh", args.command]
-        if args.command in ("pilot", "train", "resume"):
+        if args.command in ("pilot", "train", "resume", "warmstart"):
+            if args.command == "warmstart":
+                checkpoint = args.checkpoint or "models/trained_policy.pt"
+                if Path(checkpoint).is_absolute() or ".." in Path(checkpoint).parts or checkpoint not in state["files"]:
+                    parser.error("warmstart checkpoint must be a synced release-relative file")
+                for name in (checkpoint, "configs/ppo_draw_warmstart.json"):
+                    if hashlib.sha256((REPO / name).read_bytes()).hexdigest() != state["files"].get(name):
+                        parser.error("sync the warmstart checkpoint and configuration before submitting")
+                command += ["--init-policy", checkpoint]
             if args.command == "resume":
                 if not args.checkpoint:
                     parser.error("resume requires --checkpoint")
