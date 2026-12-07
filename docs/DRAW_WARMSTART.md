@@ -40,3 +40,16 @@ python scripts/duke.py resume --gpu-type a6000 --hours 4 --updates 916 --checkpo
 artifact hashes. `draw_input_weights_l2` confirms the new columns changed after
 training. Fetch completed artifacts using the existing Duke fetch command.
 Keep this experiment in its own worktree so GTO recovery uses its frozen source.
+
+## Completed run
+
+The A5000 continuation job **14129802** completed 916 total updates and
+30,158,521 learner decisions, exiting successfully after 1:24:53. Final artifacts
+were fetched and hash-verified; the 390-input policy and resumable state load on
+CPU. The new draw-input weight norm reached 0.8892.
+
+On the fixed 2,000-hand validation sets, initial → final returns were
++24.13 → +14.05 bb/100 against heuristic and +408.35 → −472.95 against random.
+These are validation results, not held-out tests. The final policy regressed and
+was not promoted; the original served/GTO policy remains unchanged. Full
+verification and artifact hashes are in [the run record](draw_training_results.json).
