@@ -246,8 +246,8 @@ Each Slurm task requests one CPU, 4 GiB, and ten minutes, with at most four task
 at once. Completed outputs are hash-verified and skipped on rerun. Use
 `--case-index 0` through `7` to repeat a single local matchup. See
 [results and failure analysis](docs/EVALUATION.md) for metric definitions and evidence.
-GTO Wizard was skipped after authentication failed; no key or external service is
-needed to reproduce the submitted evaluation.
+No key or external service is needed to reproduce this simulator evaluation.
+See the separate [GTO Wizard runner](docs/GTO_WIZARD.md) for external benchmarking.
 
 ## Individual matches and checkpoints
 

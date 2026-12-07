@@ -4,7 +4,7 @@ A heads-up No-Limit Texas Hold'em project with custom PyTorch PPO, parallel chec
 
 ## What it Does
 
-This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. PokerKit simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Custom PPO trains a shared policy/value network against fixed baselines or a frozen checkpoint pool. CPU workers collect experience; optimization runs on CPU or CUDA, with resumable state and portable policy exports. Duke/Slurm tools submit jobs and retrieve verified checkpoints. Held-out CPU evaluation compares four checkpoints against random and heuristic opponents. A browser poker table connects to the FastAPI backend for human-versus-model hands at 200 BB using CPU inference, legal preset actions, protected cards, and cumulative results. Vercel/Railway deployment configuration is included; the public URL is pending. GTO Wizard was skipped after authentication failed.
+This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. PokerKit simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Custom PPO trains a shared policy/value network against fixed baselines or a frozen checkpoint pool. CPU workers collect experience; optimization runs on CPU or CUDA, with resumable state and portable policy exports. Duke/Slurm tools submit jobs and retrieve verified checkpoints. Held-out CPU evaluation compares four checkpoints against random and heuristic opponents. A browser poker table connects to the FastAPI backend for human-versus-model hands at 200 BB using CPU inference, legal preset actions, protected cards, and cumulative results. Vercel/Railway deployment configuration is included; the public URL is pending. A separate resumable GTO Wizard benchmark runner supports external evaluation.
 
 ## Quick Start
 
@@ -40,8 +40,8 @@ and [training contract](docs/TRAINING.md) describe shared interfaces.
 
 ## Evaluation
 
-The suite passes **270 Python tests** and **19 JavaScript tests**, covering
-rules/privacy, PPO, API behavior, safe recovery, and static deployment/proxy routing.
+The Python and JavaScript suites cover rules/privacy, PPO, API behavior, safe
+recovery, and static deployment/proxy routing.
 Run `python -m pytest -q` and, with Node 20+,
 `node --test tests/web_client.test.mjs tests/web_build.test.mjs`.
 Three GPU/self-play runs completed **91.13 million learner decisions**; training curves and validation
@@ -60,7 +60,8 @@ The random result is positive; the heuristic interval includes zero. The complet
 return variance, position breakdowns, failure cases, plots, and reproduction
 commands are in [held-out evaluation and error analysis](docs/EVALUATION.md).
 The CPU-only Slurm array completed in 91 seconds including queue time.
-GTO Wizard returned an invalid-key error and was skipped; no integration was built.
+GTO Wizard was skipped in that original evaluation after authentication failed.
+A separate [resumable external benchmark](docs/GTO_WIZARD.md) now uses the frozen model.
 
 ## Repository Structure
 
