@@ -337,3 +337,16 @@ def test_missing_terminal_response_is_counted_without_fabricated_details(tmp_pat
     assert result['missing_terminal_records'] == 1
     assert result['detailed_terminal_records'] == 4
     assert result['server_run_aggregate']['hands'] == 5
+
+
+def test_lagging_aggregate_does_not_lose_confirmed_completions(tmp_path):
+    server = Server()
+    execute(tmp_path, server, target=3, concurrency=1, stop_after=2)
+    store = Store(tmp_path)
+    delayed = server.results()
+    delayed['total_hands'] = 0
+    try:
+        store.reconcile([], delayed)
+        assert store.counts() == (2, 0, 2)
+    finally:
+        store.close()

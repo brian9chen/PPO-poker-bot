@@ -23,13 +23,15 @@ in the foreground. Send SIGTERM to the Python PID in `progress.json` to stop
 starting hands and drain active hands. Resume with the same settings and directory.
 
 The SQLite journal records requests before sending, decisions and sampling state,
-responses, and unique hand completions. Resume verifies the model, source, key,
+responses, and unique hand completions. Resume verifies the model, policy source, key,
 seed, and target. Concurrency and pilot stopping points may change. An unchanged action after a transport timeout, or an unresolved hand creation,
 stops the run: this API has no
 idempotency token or completed-hand lookup, so blindly retrying could alter the
 benchmark or exceed its target. Accepted actions with advanced states and lost
 terminal responses are reconciled against unfinished hands and aggregate totals.
-Missing terminal details remain explicitly marked. Do not edit the journal to
+Missing terminal details remain explicitly marked. Aggregate scoring may lag confirmed
+terminal responses; final reconciliation waits for it. Operational source updates
+are accepted only when committed history proves the policy code is unchanged. Do not edit the journal to
 force a retry.
 
 HTTP 502/503/504 are retried after state reconciliation, following the official

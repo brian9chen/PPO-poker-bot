@@ -7,6 +7,9 @@ from contextlib import suppress
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
+from io import BytesIO
+import subprocess
+import tarfile
 import json
 import math
 import os
@@ -41,6 +44,39 @@ def source_hash():
             digest.update(str(path.relative_to(root)).encode())
             digest.update(path.read_bytes())
     return digest.hexdigest()
+
+
+def compatible_runtime_update(previous_source):
+    """Allow operational fixes only when a committed prior tree proves policy code unchanged."""
+    root = Path(__file__).resolve().parents[3]
+    paths = ['src/poker_bot/' + name for name in ('agents', 'env', 'evaluation')]
+    try:
+        revisions = subprocess.check_output(['git', 'log', '-20', '--format=%H', '--', *paths], cwd=root, text=True).splitlines()
+        current_policy = hashlib.sha256()
+        for directory in ('agents', 'env', 'evaluation'):
+            for path in sorted((root / 'src/poker_bot' / directory).glob('*.py')):
+                if directory != 'evaluation' or path.name == 'gto_adapter.py':
+                    current_policy.update(str(path.relative_to(root / 'src/poker_bot')).encode())
+                    current_policy.update(path.read_bytes())
+        for revision in revisions:
+            archive = subprocess.check_output(['git', 'archive', revision, *paths], cwd=root)
+            full, policy = hashlib.sha256(), hashlib.sha256()
+            with tarfile.open(fileobj=BytesIO(archive)) as tree:
+                for member in sorted(tree.getmembers(), key=lambda m: m.name):
+                    if not member.isfile() or not member.name.endswith('.py'):
+                        continue
+                    relative = member.name.removeprefix('src/poker_bot/')
+                    contents = tree.extractfile(member).read()
+                    full.update(relative.encode())
+                    full.update(contents)
+                    if not relative.startswith('evaluation/') or relative == 'evaluation/gto_adapter.py':
+                        policy.update(relative.encode())
+                        policy.update(contents)
+            if full.hexdigest() == previous_source:
+                return policy.digest() == current_policy.digest()
+    except (OSError, subprocess.CalledProcessError, tarfile.TarError):
+        pass
+    return False
 
 
 def retry_delay(value, attempt):
@@ -101,9 +137,9 @@ class Runner:
             only_rejected_actions = bool(actions) and self.store.counts()[0] == 0 and all(
                 row['error'] and json.loads(row['error']).get('status') in (429, 502, 503, 504)
                 and row['outcome'] == 'pending' for row in actions)
-            if changed == {'source_sha256'} and (decisions == 0 or only_rejected_actions):
+            if changed == {'source_sha256'} and (decisions == 0 or only_rejected_actions or compatible_runtime_update(existing['source_sha256'])):
                 with self.store.db:
-                    self.store.event('source_update_before_first_accepted_decision', {'old': existing['source_sha256'], 'new': self.settings['source_sha256']})
+                    self.store.event('compatible_source_update', {'old': existing['source_sha256'], 'new': self.settings['source_sha256']})
                     self.store.set('settings', self.settings)
             elif changed:
                 raise ValueError(f'resume settings changed: {sorted(changed)}')
@@ -134,19 +170,25 @@ class Runner:
         self.status = 'running'
         self.write_progress()
 
-    async def reconcile(self):
+    async def reconcile(self, require_totals=False):
         self.status = 'reconciling'
-        # Wait for any already-issued POSTs to settle before calling this method.
-        for attempt in range(5):
+        attempt = 0
+        while True:
             remote = await self.read(self.client.unfinished)
             results = await self.read(self.client.results)
             try:
                 self.store.reconcile(remote, results)
-                return
             except ValueError as error:
                 if 'not accounted' not in str(error) or attempt == 4:
                     raise
+                attempt += 1
                 await self.sleep(2)
+                continue
+            if require_totals and results['total_hands'] - self.store.get('baseline')['total_hands'] < self.store.counts()[0]:
+                self.status = 'waiting_for_results'
+                await self.sleep(30)
+                continue
+            return
 
     async def post(self, snapshot, payload):
         request_id = self.store.request(snapshot, payload)
@@ -307,7 +349,7 @@ class Runner:
                     work = [(snapshot, self.decision(snapshot)) for snapshot in active_hands]
                     await self.batch(work)
                 self.write_progress()
-            await self.reconcile()
+            await self.reconcile(require_totals=True)
             completed, active, _ = self.store.counts()
             if active:
                 raise ValueError('server still has unfinished hands after drain')

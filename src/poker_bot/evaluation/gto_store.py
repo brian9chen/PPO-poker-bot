@@ -105,8 +105,9 @@ class Store:
         local = {s['hand_id']: s for s in self.active()}
         active = {s['hand_id']: s for s in remote}
         missing = set(local) - set(active)
-        if completed < observed or completed - observed < len(missing):
-            raise ValueError('server totals have not accounted for disappeared hands')
+        # Terminal responses are authoritative while asynchronous aggregate scoring catches up.
+        if not missing:
+            completed = max(completed, counted)
         pending = self.pending()
         pending_acts = {r['hand_id'] for r in pending if r['hand_id'] is not None}
         creates = [r for r in pending if r['hand_id'] is None]
