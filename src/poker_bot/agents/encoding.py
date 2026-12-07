@@ -8,6 +8,7 @@ import numpy as np
 from poker_bot.env import Observation
 
 from .base import validate_decision
+from .draws import draw_features
 
 ENCODER_SCHEMA_VERSION = 1
 _KINDS = ("blind", "fold", "check", "call", "bet", "raise")
@@ -25,8 +26,11 @@ _EVENT_FIELDS = (
 class EncoderConfig:
     history_length: int = 16
     chip_scale_bb: float = 200.0
+    draw_features: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.draw_features) is not bool:
+            raise ValueError("draw_features must be boolean")
         if type(self.history_length) is not int or self.history_length <= 0:
             raise ValueError("history_length must be a positive integer")
         if (
@@ -53,6 +57,7 @@ class ObservationEncoder:
             *(f"history_{slot}_{field}" for slot in range(self.config.history_length) for field in _EVENT_FIELDS),
             *(f"street_{street}_{field}" for street in range(4)
               for field in ("own_invested", "other_invested", "own_aggression", "other_aggression")),
+            *(("flush_draw", "straight_draw_outs") if self.config.draw_features else ()),
         )
 
     @property
@@ -60,9 +65,16 @@ class ObservationEncoder:
         return len(self.feature_names)
 
     @property
+    def schema_version(self) -> int:
+        return 2 if self.config.draw_features else ENCODER_SCHEMA_VERSION
+
+    @property
     def metadata(self) -> dict:
+        config = asdict(self.config)
+        if not self.config.draw_features:
+            config.pop("draw_features")
         return {
-            "schema_version": ENCODER_SCHEMA_VERSION, "config": asdict(self.config),
+            "schema_version": self.schema_version, "config": config,
             "feature_names": list(self.feature_names), "input_dim": self.input_dim,
         }
 
@@ -99,12 +111,14 @@ class ObservationEncoder:
                 vector[offset + 4 + (record.player != own)] = 1
                 vector[offset + 6 + _KINDS.index(record.kind)] = 1
                 vector[offset + 12:offset + 15] = record.amount / scale, (record.raise_to or 0) / scale, 1
-            summary = vector[history_end:].reshape(4, 4)
+            summary = vector[history_end:history_end + 16].reshape(4, 4)
             for record in observation.history:
                 relative = int(record.player != own)
                 summary[record.street, relative] += record.amount / scale
                 if record.kind in ("bet", "raise"):
                     summary[record.street, 2 + relative] += 0.1
+            if self.config.draw_features:
+                vector[-2:] = draw_features(observation.hole_cards, observation.board_cards, observation.street)
         if not np.isfinite(features).all():
             raise ValueError("encoded features must be finite")
         return EncodedBatch(features, masks)

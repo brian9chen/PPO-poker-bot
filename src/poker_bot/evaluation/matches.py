@@ -103,7 +103,7 @@ def run_match(
             "record_actions": record_actions,
         },
         "game_config": asdict(game), "agents": metadata,
-        "schemas": {"observation": OBSERVATION_SCHEMA_VERSION, "action": ACTION_SCHEMA_VERSION, "encoder": ENCODER_SCHEMA_VERSION},
+        "schemas": {"observation": OBSERVATION_SCHEMA_VERSION, "action": ACTION_SCHEMA_VERSION, "encoder": max(row.get("encoder_schema_version", ENCODER_SCHEMA_VERSION) for row in metadata.values())},
         "library_versions": {name: version(name) for name in ("pokerkit", "numpy", "torch")},
         "summary": summary, "metrics": {name: match_metrics(rows, name) for name in ("a", "b")},
         "action_counts_by_street": action_counts, "hands": rows,
