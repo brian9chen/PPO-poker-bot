@@ -2,7 +2,7 @@
 
 Measured December 5, 2026, on an Apple M3 Pro (11 logical CPUs), macOS 15.5,
 Python 3.12.12, PokerKit 0.7.8. The simulator runs in one process without a neural
-policy or GPU. [Raw trial data](environment_baseline.json) includes exact settings,
+policy or GPU. [Raw trial data](data/environment_baseline.json) includes exact settings,
 elapsed times, decision counts, and return checksums.
 
 Each case used seed 0, blinds 1/2, alternating buttons, 100 warm-up hands, and

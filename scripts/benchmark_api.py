@@ -96,6 +96,8 @@ def main():
     checkpoint = args.checkpoint.resolve()
     environment = dict(os.environ, POKER_MODEL_PATH=str(checkpoint), POKER_TORCH_THREADS="1",
                        POKER_MAX_SESSIONS=str(max(args.concurrency)), POKER_SESSION_TTL_SECONDS="1800",
+                       POKER_CREATE_PER_MINUTE="1000000", POKER_CREATE_BURST="1000000",
+                       POKER_MUTATION_PER_MINUTE="1000000", POKER_MUTATION_BURST="1000000",
                        POKER_MODEL_SHA256=hashlib.sha256(checkpoint.read_bytes()).hexdigest())
     with tempfile.TemporaryFile() as log:
         process = subprocess.Popen(
@@ -136,6 +138,7 @@ def main():
         "backend_processes": 1, "backend_peak_rss_bytes": peak_rss_bytes,
         "workload": "loopback HTTP/1.1 with connection reuse; human check/calls; new hand after termination",
         "measurement": "warm request serialization, server game progression/inference, transfer and response decoding; excludes session creation",
+        "rate_limit_scope": "Budgets raised to 1,000,000/minute and burst for this isolated localhost benchmark; limiter checks remain enabled",
         "results": results,
         "policy_inference_including_warmup": summary(inference_ms) if inference_ms else None,
     }

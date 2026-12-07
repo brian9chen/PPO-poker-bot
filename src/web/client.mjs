@@ -2,18 +2,21 @@
 export const SESSION_KEY = "ppo-poker-session";
 
 export class ApiError extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, retryAfter = 0) {
     super(message);
     this.status = status;
     this.code = code;
+    this.retryAfter = retryAfter;
   }
 }
 
 export class GameClient {
-  constructor({fetchImpl = (...args) => globalThis.fetch(...args), storage, timeoutMs = 90000} = {}) {
+  constructor({fetchImpl = (...args) => globalThis.fetch(...args), storage, timeoutMs = 90000, clock = () => Date.now()} = {}) {
     this.fetch = fetchImpl;
     this.storage = storage;
     this.timeoutMs = timeoutMs;
+    this.clock = clock;
+    this.retryAt = 0;
     this.view = null;
     this.busy = false;
     this.needsRecovery = false;
@@ -49,7 +52,10 @@ export class GameClient {
       }
       const result = await response.json();
       if (!response.ok) {
-        throw new ApiError(response.status, result.error?.code || "request_failed", result.error?.message || "The request could not be completed.");
+        const seconds = Number(response.headers.get("Retry-After"));
+        const retryAfter = Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 1;
+        if (response.status === 429) this.retryAt = this.clock() + retryAfter * 1000;
+        throw new ApiError(response.status, result.error?.code || "request_failed", result.error?.message || "The request could not be completed.", retryAfter);
       }
       return result;
     } catch (error) {
@@ -74,7 +80,7 @@ export class GameClient {
     this.onChange();
     try { await operation(); }
     catch (error) {
-      this.notice = error.code === "session_capacity" ? "All seats are busy. Please try again in a little while." : error.message;
+      this.notice = error.code === "session_capacity" ? "All seats are busy. Please try again in a little while." : error.status === 429 ? this.cooldownMessage() : error.message;
     } finally {
       this.busy = false;
       this.onChange();
@@ -109,6 +115,7 @@ export class GameClient {
   start() {
     return this.run(async () => {
       if (this.view || this.sessionId) return;
+      this.checkCooldown();
       this.accept(await this.request("POST", "/sessions"));
     });
   }
@@ -118,12 +125,14 @@ export class GameClient {
       if (!this.view || this.needsRecovery) return;
       if (kind === "actions" && (this.view.terminated || !this.view.legal_actions.some(action => action.action_id === actionId))) return;
       if (kind === "hands" && !this.view.terminated) return;
+      this.checkCooldown();
       const body = {expected_revision: this.view.revision};
       if (kind === "actions") body.action_id = actionId;
       try {
         this.accept(await this.request("POST", `/sessions/${encodeURIComponent(this.sessionId)}/${kind}`, body));
       } catch (error) {
-        if (error.status === 422) { this.notice = "That action could not be accepted. Reconnect to check the table."; this.needsRecovery = true; }
+        if (error.status === 429) await this.sync(this.cooldownMessage());
+        else if (error.status === 422) { this.notice = "That action could not be accepted. Reconnect to check the table."; this.needsRecovery = true; }
         else {
           // A lost response can still mean the action succeeded; only read to recover.
           await this.sync(error.code === "stale_revision" ? "Table updated. Choose your next action." : "Connection recovered. Review the table before acting again.");
@@ -134,4 +143,13 @@ export class GameClient {
 
   act(actionId) { return this.mutate("actions", actionId); }
   newHand() { return this.mutate("hands"); }
+
+  cooldownMessage() {
+    const seconds = Math.max(1, Math.ceil((this.retryAt - this.clock()) / 1000));
+    return `Please wait ${seconds} second${seconds === 1 ? "" : "s"}, then choose your action again.`;
+  }
+
+  checkCooldown() {
+    if (this.clock() < this.retryAt) throw new ApiError(429, "rate_limited", this.cooldownMessage());
+  }
 }

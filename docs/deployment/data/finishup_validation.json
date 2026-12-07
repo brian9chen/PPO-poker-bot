@@ -1,0 +1,149 @@
+{
+  "recorded_at_utc": "2026-12-07T09:24:46.255655+00:00",
+  "branch": "codex/poker-finishup",
+  "base_revision": "de2d7b2c5024f40b6383836aaa6fd15eeb8a5263",
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.15.0",
+    "numpy": "2.3.5",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0"
+  },
+  "installation": {
+    "fresh_temporary_environment": true,
+    "editable_api_dev_analysis_install": "passed",
+    "requirements_install": "passed",
+    "pip_check": "no broken requirements"
+  },
+  "tests": {
+    "python_passed": 285,
+    "javascript_passed": 21,
+    "python_warnings": "Two existing Gymnasium warnings about unbounded observation space"
+  },
+  "browser_checks": {
+    "scope": "Local real-checkpoint server; not the deployed release",
+    "desktop_review": "passed",
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "mobile_document_width": 390,
+    "mobile_review": "passed",
+    "keyboard_expand": "passed",
+    "refresh_restores_terminal_review": "passed",
+    "new_hand_hides_and_clears_review": "passed",
+    "fold_hides_bot_cards": "passed",
+    "console_errors_or_warnings": []
+  },
+  "rate_limits": {
+    "global_creation": "10/minute, burst 3",
+    "per_session_mutations": "120/minute, burst 20",
+    "verification": "Automated concurrent burst/refill, unchanged state on 429, Retry-After, exempt readiness/read/delete; client cooldown and no action replay"
+  },
+  "local_smoke": {
+    "checked_at_utc": "2026-12-07T09:24:23.504148+00:00",
+    "base_url": "http://127.0.0.1:8765",
+    "model_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+    "completed_hands": 3,
+    "post_hand_review_supported": true,
+    "checks": [
+      "ready with expected CPU checkpoint",
+      "homepage served",
+      "app.js served",
+      "client.mjs served",
+      "style.css served",
+      "safe missing-session error",
+      "safe validation error",
+      "hand 1 restores without advancing",
+      "hand 1 protects active bot state",
+      "hand 1 completes and settles",
+      "hand 1 exposes terminal review",
+      "hand 2 restores without advancing",
+      "hand 2 protects active bot state",
+      "hand 2 completes and settles",
+      "hand 2 exposes terminal review",
+      "hand 3 restores without advancing",
+      "hand 3 protects active bot state",
+      "hand 3 completes and settles",
+      "hand 3 exposes terminal review",
+      "smoke session deleted"
+    ],
+    "api_requests": 28,
+    "request_median_ms": 7.081708463374525,
+    "request_p95_ms": 10.581707931123674,
+    "timing_scope": "Sequential client-observed smoke requests, including network; not a load benchmark"
+  },
+  "benchmark_smoke": {
+    "recorded_at_utc": "2026-12-07T09:20:42.718255+00:00",
+    "hardware": {
+      "platform": "macOS-15.5-arm64-arm-64bit",
+      "machine": "arm64",
+      "cpu_model": "Apple M3 Pro",
+      "logical_cpus": 11
+    },
+    "python": "3.12.12",
+    "library_versions": {
+      "torch": "2.15.0",
+      "numpy": "2.3.5",
+      "pokerkit": "0.7.8",
+      "fastapi": "0.165.2",
+      "uvicorn": "0.55.0"
+    },
+    "model_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+    "device": "cpu",
+    "torch_threads": 1,
+    "backend_processes": 1,
+    "backend_peak_rss_bytes": 242434048,
+    "workload": "loopback HTTP/1.1 with connection reuse; human check/calls; new hand after termination",
+    "measurement": "warm request serialization, server game progression/inference, transfer and response decoding; excludes session creation",
+    "rate_limit_scope": "Budgets raised to 1,000,000/minute and burst for this isolated localhost benchmark; limiter checks remain enabled",
+    "results": [
+      {
+        "concurrent_sessions": 1,
+        "warmup_operations_per_session": 1,
+        "latency": {
+          "count": 30,
+          "p50_ms": 1.6110835131257772,
+          "p95_ms": 2.659666002728045,
+          "max_ms": 2.9942080145701766
+        },
+        "operation_counts": {
+          "action": 26,
+          "new_hand": 4
+        }
+      },
+      {
+        "concurrent_sessions": 3,
+        "warmup_operations_per_session": 1,
+        "latency": {
+          "count": 30,
+          "p50_ms": 4.25637501757592,
+          "p95_ms": 5.884082987904549,
+          "max_ms": 6.296833045780659
+        },
+        "operation_counts": {
+          "action": 27,
+          "new_hand": 3
+        }
+      }
+    ],
+    "policy_inference_including_warmup": {
+      "count": 40,
+      "p50_ms": 0.9515,
+      "p95_ms": 2.134,
+      "max_ms": 2.819
+    }
+  },
+  "evidence_checks": {
+    "unchanged_moved_artifacts": 23,
+    "regenerated_evaluation_json_and_returns": "identical",
+    "regenerated_figures": "nonempty",
+    "local_markdown_links_and_anchors": 114
+  },
+  "deployment_status": {
+    "public_original_version_verified": true,
+    "finishup_features_deployed": false,
+    "host_dashboard_settings_or_logs_inspected": false,
+    "scheduled_monitoring_or_alerting_configured": false
+  }
+}

@@ -17,7 +17,7 @@ CHECKPOINT = Path(__file__).resolve().parents[1] / "models/trained_policy.pt"
 
 @pytest.fixture
 def client(torch_single_threaded):
-    with TestClient(create_app(Settings(model_path=CHECKPOINT))) as client:
+    with TestClient(create_app(Settings(model_path=CHECKPOINT, mutation_burst=1000))) as client:
         yield client
 
 
@@ -87,8 +87,8 @@ def test_fold_privacy_and_capability_lifecycle(client):
     assert client.delete(path).status_code == 404
 
 
-def test_all_in_showdown_uses_bot_turn_and_reveals_cards(client, monkeypatch):
-    monkeypatch.setattr(PolicyAgent, "act", lambda self, obs: 1)
+def test_all_in_showdown_uses_bot_turn_and_reveals_cards(client, monkeypatch, force_bot_action):
+    force_bot_action(1)
     view = client.post("/sessions").json()
     response = action(client, view, 8)
     final = response.json()
@@ -114,8 +114,8 @@ def test_malformed_actions_are_rejected_without_state_changes(client, body):
     assert client.get(path).json() == view
 
 
-def test_revision_and_lifecycle_conflicts(client, monkeypatch):
-    monkeypatch.setattr(PolicyAgent, "act", lambda self, obs: 1)
+def test_revision_and_lifecycle_conflicts(client, monkeypatch, force_bot_action):
+    force_bot_action(1)
     view = client.post("/sessions").json()
     path = f"/sessions/{view['session_id']}"
     assert client.post(path + "/hands", json={"expected_revision": 0}).json()["error"]["code"] == "hand_in_progress"
@@ -167,7 +167,7 @@ def test_internal_failure_is_safe_and_requires_a_new_session(client, monkeypatch
     view = client.post("/sessions").json()
     def fail(self, obs):
         raise RuntimeError("private engine state")
-    monkeypatch.setattr(PolicyAgent, "act", fail)
+    monkeypatch.setattr(PolicyAgent, "infer_batch", fail)
     response = action(client, view)
     assert response.status_code == 503 and "private" not in response.text
     assert client.get(f"/sessions/{view['session_id']}").json()["error"]["code"] == "session_failed"

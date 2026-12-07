@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-12-07T09:18:56.619830+00:00",
+  "base_url": "https://poker-bot-plum.vercel.app",
+  "model_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+  "completed_hands": 3,
+  "post_hand_review_supported": false,
+  "checks": [
+    "ready with expected CPU checkpoint",
+    "homepage served",
+    "app.js served",
+    "client.mjs served",
+    "style.css served",
+    "safe missing-session error",
+    "safe validation error",
+    "hand 1 restores without advancing",
+    "hand 1 protects active bot state",
+    "hand 1 completes and settles",
+    "hand 2 restores without advancing",
+    "hand 2 protects active bot state",
+    "hand 2 completes and settles",
+    "hand 3 restores without advancing",
+    "hand 3 protects active bot state",
+    "hand 3 completes and settles",
+    "smoke session deleted"
+  ],
+  "api_requests": 28,
+  "request_median_ms": 142.76983350282535,
+  "request_p95_ms": 386.0112919937819,
+  "timing_scope": "Sequential client-observed smoke requests, including network; not a load benchmark"
+}

@@ -5,7 +5,7 @@ same encoder, masked inference, actions, and PokerKit environment used in evalua
 The checkpoint is loaded once at startup on CPU. No training or remote service is
 needed. The same process serves the webpage locally; production uses Vercel static
 hosting with API rewrites to Railway. Setup and verification steps are in
-[SETUP.md](../SETUP.md#railway-backend-and-vercel-frontend).
+[SETUP.md](../../SETUP.md#railway-backend-and-vercel-frontend).
 
 ## Run
 
@@ -29,6 +29,8 @@ The launcher uses one worker and disables URL-bearing access logs.
 | `POKER_TORCH_THREADS` | `1` |
 | `POKER_SESSION_TTL_SECONDS` | `1800` seconds idle |
 | `POKER_MAX_SESSIONS` | `100` |
+| `POKER_CREATE_PER_MINUTE` / `POKER_CREATE_BURST` | `10` / `3`, shared new-session token bucket |
+| `POKER_MUTATION_PER_MINUTE` / `POKER_MUTATION_BURST` | `120` / `20`, token bucket per session for actions/new hands |
 
 The current checkpoint SHA-256 is
 `70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d`.
@@ -68,9 +70,21 @@ during play; afterward it includes the reason and seat-ordered net `rewards_bb`.
 Seeds, future/burn cards, engine objects, and raw actor observations are excluded.
 Responses use `Cache-Control: no-store`.
 
+`bot_decisions` is null during play and an array after termination (empty if the
+bot never acted). Each record contains `history_index` (zero-based, including
+blind records), `street`, `chosen_action_id`, and `actions`. Each legal option in
+`actions` has `action_id`, `label`, `amount`, `raise_to`, and `probability`.
+Probabilities are captured from the same inference that sampled the chosen action;
+they sum to one up to floating-point error. Unavailable actions are omitted.
+Records contain no bot cards, encoded observations, values, or future deck state.
+GET restores the same completed-hand records; the next hand clears them.
+
 Domain/validation errors return `{"error": {"code": "...", "message": "..."}}`:
 `422` for malformed inputs, `409` for stale/illegal actions or lifecycle conflicts,
-`404` for unknown/expired sessions, and `503` for capacity or internal failures.
+`404` for unknown/expired sessions, `429` for rate limits (with `Retry-After`
+seconds), and `503` for capacity or internal failures. Limit rejection does not
+advance the game. GET, DELETE, readiness, and static assets are exempt. Limits are
+in-process and reset on restart; no forwarded IP header is trusted.
 After an internal game failure, the affected session becomes unusable (`409`)
 and can be deleted; create another session to resume play.
 
@@ -89,7 +103,7 @@ The tests cover checkpoint startup, complete real-model hands, settlement after
 bot actions, all-ins/ties, filtered state, legal presets, revisions/concurrent
 submissions, expiration/capacity, safe errors, and independent session state.
 
-[Recorded HTTP measurements](api_timing.json), December 6, 2026: M3 Pro, one
+[Recorded HTTP measurements](../deployment/data/api_timing.json), December 6, 2026: M3 Pro, one
 backend process, one Torch thread, 500 measured operations per case after ten
 warm-up operations per session. The client reuses loopback HTTP/1.1 connections
 and check/calls, starting another hand after termination. Session creation is
@@ -108,6 +122,5 @@ forwards uncached API requests; the model stays on Railway.
 
 Sessions live in process memory and expire after inactivity. Run one worker on
 one instance; a restart/deployment loses active sessions. Multiple instances or
-durable games require a shared session design. Verify the host's access-log
-handling and operational behavior in Part 7 before claiming hosted or
-production-grade deployment.
+durable games require a shared session design. See [operations and verification](../deployment/README.md)
+for dated hosted evidence, local measurements, and remaining host-account checks.

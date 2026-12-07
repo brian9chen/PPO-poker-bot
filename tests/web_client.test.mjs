@@ -11,6 +11,47 @@ const storage = () => {
 };
 const error = (status, code) => response({error: {code, message: code}}, status);
 
+test("rate limits recover with one read, enforce cooldown, and never replay a bet", async () => {
+  let now = 0;
+  let limited = true;
+  const calls = [];
+  const client = new GameClient({storage: storage(), clock: () => now, fetchImpl: async (url, options) => {
+    calls.push(options.method);
+    if (options.method === "GET") return response(view());
+    if (limited) return new Response(JSON.stringify({error: {code: "rate_limited", message: "wait"}}), {
+      status: 429, headers: {"Content-Type": "application/json", "Retry-After": "3"},
+    });
+    return response(view(1));
+  }});
+  client.accept(view());
+  await client.act(1);
+  assert.deepEqual(calls, ["POST", "GET"]);
+  assert.equal(client.needsRecovery, false);
+  assert.match(client.notice, /wait 3 seconds/);
+  await client.act(1);
+  assert.deepEqual(calls, ["POST", "GET"]);
+  now = 3000;
+  limited = false;
+  await client.act(1);
+  assert.deepEqual(calls, ["POST", "GET", "POST"]);
+  assert.equal(client.view.revision, 1);
+});
+
+test("new-game rate limits show retry guidance without creating another session", async () => {
+  let calls = 0;
+  const client = new GameClient({storage: storage(), clock: () => 0, fetchImpl: async () => {
+    calls += 1;
+    return new Response(JSON.stringify({error: {code: "rate_limited", message: "wait"}}), {
+      status: 429, headers: {"Content-Type": "application/json", "Retry-After": "6"},
+    });
+  }});
+  await client.start();
+  await client.start();
+  assert.equal(calls, 1);
+  assert.equal(client.sessionId, null);
+  assert.match(client.notice, /wait 6 seconds/);
+});
+
 test("refresh restores the stored session with a read, without creating a game", async () => {
   const saved = storage();
   saved.setItem(SESSION_KEY, "private-session");

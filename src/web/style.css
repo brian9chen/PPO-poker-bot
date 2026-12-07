@@ -89,6 +89,16 @@ h1 { font-size: 23px; letter-spacing: -.7px; line-height: 1.2; }
 .history .history-empty { color: var(--muted); padding: 7px 0 16px; }
 .history-player { color: #c6d7c6; flex-shrink: 0; }
 .history-action { color: #f0f3e9; text-align: right; }
+.bot-decision { width: 100%; min-width: 0; }
+.bot-decision summary { display: flex; justify-content: space-between; gap: 8px; cursor: pointer; border-bottom: 1px dotted #61795e; padding-bottom: 3px; }
+.bot-decision summary::after { content: "+"; color: var(--mint); }
+.bot-decision[open] summary::after { content: "−"; }
+.probability-note { color: var(--muted); font-size: 11px; line-height: 1.4; padding: 10px 0 6px; }
+.probability-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; padding: 5px 0; font-size: 11px; font-variant-numeric: tabular-nums; }
+.probability-option.chosen { color: var(--mint); font-weight: 650; }
+.probability-track { grid-column: 1 / -1; height: 4px; border-radius: 3px; overflow: hidden; background: #334238; }
+.probability-track > div { height: 100%; background: #789676; }
+.chosen .probability-track > div { background: var(--mint); }
 .about-panel { padding: 15px 20px; }
 .about-panel summary { color: #c6d7c6; cursor: pointer; }
 .about-panel p { font-size: 13px; color: var(--muted); padding-top: 12px; line-height: 1.6; }

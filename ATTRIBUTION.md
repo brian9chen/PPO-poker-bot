@@ -1,84 +1,27 @@
 # Attribution
 
-## AI Assistance
+## AI development assistance
 
-OpenAI Codex generated the repository scaffold, package configuration, ignore rules, documentation, and implementation session plan on December 5, 2026, following the project author's instructions. Generated Python package files carry a file-level attribution comment.
+OpenAI Codex generated and revised substantial portions of this repository on December 5–7, 2026, following the project author’s design constraints and approved implementation plans. This includes Python/JavaScript/HTML/CSS, tests, infrastructure scripts, and documentation. Generated source files carry file-level attribution comments. Codex also ran authorized training/evaluation jobs and helped analyze their outputs. The author supplied the project direction and approved design and experiment choices; this account does not claim unaided human authorship of generated code.
 
-OpenAI Codex implemented the heads-up environment, private seeded dealing, seat mapping, terminal rewards, nine-action betting abstraction, protected observations, derived features, pytest suite, benchmark/profiling script, and related documentation on December 5, 2026. The author approved the interface and implementation plan; generated code carries file-level attribution. Hand-calculated fixtures verify settlement and bet translation; replay, information-isolation, and seeded random-hand checks verify the wrapper. Pot odds exclude uncallable excess wagers, and own cards are retained privately across engine mucking for terminal player views. The benchmark reports local measurements without optimizing the simulator or claiming trained-agent performance.
+| Component | Generated or adapted work | Material fixes and validation |
+|---|---|---|
+| Poker environment | PokerKit wrapper, seeded dealing/seat mapping, action presets, protected observations, rewards, Gymnasium adapter | Corrected contestable-pot odds for uncallable wagers and retained own cards across engine mucking. Fixed-deck settlement/privacy tests and seeded random-hand replay check behavior. |
+| Agents and inference | Project-specific heuristic/random baselines, encoder, compact policy/value network, masked sampling, portable checkpoints | Tests cover illegal-mask probabilities, seeded batch inference, finite gradients, schema validation, nonfinite weights, and atomic save failures. No pretrained poker model was used. |
+| PPO and self-play | Complete-hand learner rollouts, custom GAE/clipped PPO, checkpoint pool, CPU collectors, resumable state, Duke/Slurm scripts | Tests distinguish opponent actions from learner samples, preserve terminal rewards, compare exact CPU resume, and check pool/worker cleanup and artifact hashes. |
+| Training and analysis | Authorized three-seed campaign, retrieval, plotting, checkpoint selection, paired evaluation/report generation | Heuristic-only selection exposed a specialist that lost to random. Selection was revised using validation against both baselines; fresh final tests remained separate. Later regression/entropy collapse is documented rather than called convergence. |
+| API and browser table | CPU model serving, sessions, legal presets, revisions, safe errors, frontend, deployment configuration | Fixed recovery after lost/stale responses to read state without repeating bets; protected showdown-only card reveal and independent session sampling. Local HTTP/browser checks use the actual checkpoint. |
+| Finish-up | Documentation reorganization, rubric mapping, exact sampled-distribution capture, expandable terminal history, token buckets, cooldown handling, sanitized deployment probe | Probability tests compare the same sampled inference and RNG state; rate tests check concurrent budgets, refill, safe errors, unchanged state, and read recovery. Local and hosted evidence are labeled separately. |
 
-OpenAI Codex implemented the Part 2 random/rule-based baselines, actor-relative
-observation encoder, masked policy/value network, seeded batch inference,
-portable checkpoint validation/loading, paired-seat matches, evaluation and
-inference-benchmark commands, and their tests on December 5, 2026,
-following the author's approved plan. The
-heuristic is project-specific and is not borrowed poker strategy. Gradient tests
-verify differentiable masked decisions without performing a training update.
-Checkpoint tests cover prediction/sampling round-trips, incompatible metadata,
-malformed/nonfinite weights, and preservation of an existing file after save failure.
-Recorded baseline matches use project-generated hands and untrained neural
-weights; no external poker dataset, model, or benchmark data was used.
+These fixes and checks were implemented with Codex assistance; the table does not invent debugging performed independently by the author. The final technical walkthrough and personal reflection must demonstrate the author’s understanding.
 
-OpenAI Codex implemented Part 3 on December 6, 2026, following the author's approved
-plan: Gymnasium learner adapter, shared encoded inference, complete-hand batched
-rollouts, custom GAE/clipped PPO, training-resume checkpoints, CLI/configuration,
-tests, and smoke evidence. Generated Python files carry attribution comments.
-Hand-calculated fixtures verify the objectives; CPU save/load tests compare exact
-weights, Adam state, subsequent samples, and nontiming metrics with uninterrupted
-training. The recorded four-update run changed weights and produced a playable
-policy export; no strategic convergence, self-play, or GPU training is claimed.
+## Data, model, and assets
 
-OpenAI Codex implemented Part 4's parallel CPU collector, frozen opponent pool,
-portable pool/worker checkpoints, minimal KL guard, bounded artifact retention,
-Duke/Slurm launch and retrieval tools, timing/resource measurements, and plotting
-on December 6, 2026, following the author's approved plan. Tests verify independent
-opponent streams, frozen snapshots, learner-only updates, exact CPU resume,
-worker failure cleanup, signals, and artifact hashes. Actual Duke CPU/CUDA smoke
-runs and retrieved exports are recorded in `docs/duke_smoke.json`; longer training
-and strategic conclusions require their own evidence.
+Training hands and validation/test deals were generated by the project through PokerKit. No external poker training dataset or pretrained weights were used. The served model is the project’s validation-selected seed 1/update 250 policy; [training provenance](docs/training/README.md) and [held-out evaluation](docs/evaluation/README.md) record settings, hashes, seeds, outcomes, and limitations. GTO Wizard authentication failed during the original evaluation; no external benchmark data contributed to that model or the submitted local results.
 
-OpenAI Codex supervised the three authorized Duke runs, retrieved and verified
-their artifacts, generated training/validation evidence, and prepared the model
-handoff on December 6, 2026. A random-opponent cross-check exposed specialization
-in heuristic-only checkpoint selection; a retained earlier checkpoint was chosen
-using both validation baselines. No extra training run or external benchmark data
-was used. Selection/uncertainty limitations are documented in the handoff.
+Cards, icons, and styling use local HTML/CSS/Unicode; no external image assets are included. Course requirements and rubric were supplied by the author from Duke Intro to Applied Machine Learning. No uncredited borrowed implementation is intentionally included. The PPO and GAE mechanisms below informed project-specific implementations rather than copied library training code.
 
-OpenAI Codex implemented Part 5's terminal outcome records, paired uncertainty,
-showdown metrics, frozen CPU/Slurm evaluation suite, and analysis/reporting on
-December 6, 2026, following the author's approved scope. Hand-calculated tests
-cover metrics and settlement; replay and artifact checks protect reproducibility.
-The GTO Wizard key failed authentication, so the author requested skipping that
-integration. No external hands were played and no benchmark data was used.
-
-OpenAI Codex implemented Part 6 on December 6, 2026, following the author's
-approved plan: CPU checkpoint serving, isolated game sessions, protected human
-views, preset actions, revision validation, FastAPI routes, operational logging,
-integration tests, and a localhost HTTP latency/memory benchmark. Tests include
-real-checkpoint hands and controlled folds, all-ins, and ties. No model training,
-frontend, or hosted deployment was performed in this increment.
-
-OpenAI Codex implemented Part 7's browser poker table, session restoration and
-safe request recovery, static asset serving, client tests, and Render Free
-Blueprint/build configuration on December 6, 2026, following the author's approved
-plan. Browser checks used the actual checkpoint for folds, showdown, all-in
-settlement, repeated hands, refresh recovery, and desktop/mobile layouts. Cards,
-styling, and icons use local HTML/CSS/Unicode; no external image assets were used.
-A fresh CPU-only Linux x86-64 build and constrained API workload are recorded in
-`docs/render_validation.json`; this was Docker emulation, not a hosted measurement.
-Public deployment verification remains pending.
-
-On December 7, 2026, OpenAI Codex replaced the active Render deployment with a
-Vercel static frontend build and Railway CPU Dockerfile at the author's request.
-The frontend build generates same-origin API rewrites from `RAILWAY_BACKEND_URL`;
-tests exercise asset isolation, configuration errors, and proxied HTTP session
-methods/bodies/status. Existing model weights, rules, and API schemas were preserved.
-Hosted account setup and public deployment verification remain pending.
-
-## Project and Course Materials
-
-The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
-
-## External Resources
+## External libraries, services, and research
 
 - [PokerKit 0.7.8](https://github.com/uoftcprg/pokerkit/tree/v0.7.8), MIT license: game rules, dealing, hand evaluation, and settlement. Its API/source were inspected to verify heads-up seat mapping and explicit dealing controls; the environment and tests are project-specific code.
 - [pytest](https://docs.pytest.org/), MIT license: correctness tests (development dependency).
@@ -115,3 +58,6 @@ The project author supplied the poker-agent design and constraints. Repository a
 - [Duke CS cluster documentation](https://computing.cs.duke.edu/): Slurm submission,
   CPU/GPU resources, modules, and scratch/local storage policies.
 - [Matplotlib](https://matplotlib.org/), PSF-based license: optional exported training plots.
+
+- Moravčík et al., [DeepStack](https://arxiv.org/abs/1701.01724) (2017): background motivating imperfect-information poker research. No DeepStack code, model, or results were reproduced.
+- Python standard library: HTTP smoke probe, CLI, concurrency, logging, serialization, and file utilities.

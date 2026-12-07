@@ -1,7 +1,7 @@
 # Fixed-opponent PPO
 
-Run commands are in [SETUP.md](../SETUP.md); defaults are in
-[ppo_fixed.json](../configs/ppo_fixed.json). The initial opponent is the fixed
+Run commands are in [SETUP.md](../../SETUP.md); defaults are in
+[ppo_fixed.json](../../configs/ppo_fixed.json). The initial opponent is the fixed
 heuristic baseline. Random is available for debugging. Checkpoint-pool self-play
 is implemented separately in [SELF_PLAY.md](SELF_PLAY.md).
 
@@ -77,8 +77,8 @@ can change subsequent numerical results.
 
 The CLI saves `training_latest.pt` and a separate `policy_latest.pt` export after
 each update. Use `load_training` for resume and `load_policy` for evaluation/serving.
-Exports use the unchanged inference format and can become frozen self-play opponents
-later; retaining/sampling historical versions remains Part 4. The latest filenames
+Exports use the inference format shared with [checkpoint-pool self-play](SELF_PLAY.md).
+The latest filenames
 are overwritten atomically per file, not as a pair. Resume regenerates the policy
 export and recovers the final metrics row from the training checkpoint if interrupted
 between writes. A new resume directory starts its metrics log with that checkpoint's
@@ -86,7 +86,7 @@ latest row; previous history remains in the source directory.
 
 ## Verification record
 
-[training_smoke.json](training_smoke.json) records a four-update CPU run on
+[training_smoke.json](../training/data/training_smoke.json) records a four-update CPU run on
 December 6, 2026: 1,064 learner decisions, 1,162 completed hands, finite losses and
 gradient metrics, and changed weights. The exported policy completed a 100-hand
 paired diagnostic match against the heuristic, earning -202 BB (-202 bb/100).

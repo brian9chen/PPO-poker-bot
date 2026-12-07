@@ -1,6 +1,6 @@
 # Trained model and evaluation handoff
 
-The ready-to-load model is [`models/trained_policy.pt`](../models/trained_policy.pt), with [metadata](../models/trained_policy.json). It is seed 1, update 250, after 8,239,474 learner decisions. It is an earlier validation-selected checkpoint, not the final update.
+The ready-to-load model is [`models/trained_policy.pt`](../../models/trained_policy.pt), with [metadata](../../models/trained_policy.json). It is seed 1, update 250, after 8,239,474 learner decisions. It is an earlier validation-selected checkpoint, not the final update.
 
 ## Completed training
 
@@ -12,7 +12,7 @@ Three independent 200 BB self-play runs completed 916 updates each: **91,125,822
 | 1 | 30,729,336 | 88.6 | 6.82 |
 | 2 | 30,229,791 | 92.1 | 6.76 |
 
-[Run settings and provenance](main_training_runs.json), [all update metrics](main_training_metrics.csv), and [training curves](figures/main_training.png) are retained. Full resumable states and periodic exports are also downloaded under ignored `runs/duke/main-14097167/`. The inference export is portable to CPU.
+[Run settings and provenance](data/main_training_runs.json), [all update metrics](data/main_training_metrics.csv), and [training curves](figures/main_training.png) are retained. Full resumable states and periodic exports are also downloaded under ignored `runs/duke/main-14097167/`. The inference export is portable to CPU.
 
 ## Local validation
 
@@ -23,7 +23,7 @@ Each row uses **10,000 hands / 5,000 paired deals** at 200 BB. Initial and train
 | heuristic | -312.24 [-383.20, -241.27] | +5.18 [-17.94, +28.31] | 139.98 |
 | random | +8.87 [-181.03, +198.77] | +133.83 [+24.21, +243.45] | 3289.72 |
 
-The selected policy is approximately break-even against the heuristic on validation and positive against random play; its heuristic interval includes zero. The before/after improvement against the heuristic is clear on these validation deals. The random-opponent improvement over initialization is less certain; inspect its paired difference interval in [the raw validation evidence](model_validation.json).
+The selected policy is approximately break-even against the heuristic on validation and positive against random play; its heuristic interval includes zero. The before/after improvement against the heuristic is clear on these validation deals. The random-opponent improvement over initialization is less certain; inspect its paired difference interval in [the raw validation evidence](data/model_validation.json).
 
 The original heuristic-only selection (seed 1, update 400) scored +43.34 bb/100 against the heuristic but -162.03 against random play. To avoid serving that specialist, selection was revised using the highest worst-opponent score across the two-baseline 2,000-hand screens, then confirmed at 10,000 hands per opponent. This selected update 250. The criterion changed using validation data; held-out testing remains untouched.
 
@@ -39,7 +39,7 @@ Later checkpoints regressed and seed 1 became nearly deterministic (final mean e
 | Training curves | Policy/value losses, entropy, KL, clipping and validation are plotted across three seeds. Losses can rise when the opponent distribution changes; validation assesses playing results. |
 | Baseline comparison | Trained and initial policies evaluated against fixed heuristic/random agents with stated stacks, seeds, sample counts and uncertainty. |
 
-These support the corresponding rubric discussions; final claims should follow the course rubric and its overlap rules. Three random seeds are replication, not three hyperparameter configurations. Formal error analysis, independent testing, and showdown metrics are now recorded in [the Part 5 evaluation](EVALUATION.md). External benchmarking was skipped after authentication failed.
+These support the corresponding rubric discussions; final claims should follow the course rubric and its overlap rules. Three random seeds are replication, not three hyperparameter configurations. Formal error analysis, independent testing, and showdown metrics are now recorded in [the Part 5 evaluation](../evaluation/README.md). External benchmarking was skipped after authentication failed.
 
 ## Reproduce the selected-model validation
 
@@ -55,11 +55,11 @@ Use stochastic policy sampling (the default), one Torch thread, and the recorded
 70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d
 ```
 
-## Part 5 follow-through
+## Independent evaluation and serving
 
-[Held-out evaluation and error analysis](EVALUATION.md) completes the local
+[Held-out evaluation and error analysis](../evaluation/README.md) completes the local
 handoff: fresh seeds, 80,000 comparison hands, paired uncertainty, showdown
 metrics, position/action analysis, and concrete failure cases. The checkpoint
 remains frozen. GTO Wizard authentication failed and the author requested
 skipping integration. Use this same checkpoint/encoder/action mapping for the
-later backend and app.
+backend and app.

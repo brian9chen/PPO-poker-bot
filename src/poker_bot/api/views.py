@@ -14,6 +14,19 @@ class ActionOption:
 
 
 @dataclass(frozen=True, slots=True)
+class ActionProbability(ActionOption):
+    probability: float
+
+
+@dataclass(frozen=True, slots=True)
+class BotDecisionView:
+    history_index: int
+    street: int
+    chosen_action_id: int
+    actions: tuple[ActionProbability, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class OutcomeView:
     reason: Literal["fold", "showdown"]
     rewards_bb: tuple[float, float]
@@ -44,6 +57,7 @@ class SessionView:
     completed_hands: int
     human_total_bb: float
     model_sha256: str
+    bot_decisions: tuple[BotDecisionView, ...] | None
 
 
 _LABELS = ("Fold", "Check", "Min raise", "1/4 pot", "1/2 pot", "3/4 pot", "Pot", "2x pot", "All-in")
@@ -69,7 +83,7 @@ def action_options(observation: Observation) -> tuple[ActionOption, ...]:
 def human_view(
     env: PokerEnv, *, session_id: str, revision: int, hand_number: int,
     outcome: OutcomeView | None, completed_hands: int, human_total_bb: float,
-    model_sha256: str,
+    model_sha256: str, bot_decisions: tuple[BotDecisionView, ...] | None = None,
 ) -> SessionView:
     # step() returns the next actor's observation, which can contain the bot's cards.
     observation = env.observe(0)
@@ -88,4 +102,5 @@ def human_view(
         legal_actions=action_options(observation), history=observation.history,
         outcome=outcome, completed_hands=completed_hands,
         human_total_bb=human_total_bb, model_sha256=model_sha256,
+        bot_decisions=bot_decisions if observation.terminated else None,
     )

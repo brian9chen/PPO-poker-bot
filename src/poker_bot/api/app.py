@@ -16,6 +16,7 @@ import torch
 from poker_bot.agents import load_policy
 
 from .sessions import SessionError, SessionStore
+from .limits import TokenBucket
 from .settings import Settings
 from .views import SessionView
 
@@ -64,7 +65,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise ValueError("checkpoint SHA-256 does not match POKER_MODEL_SHA256")
         app.state.sessions = SessionStore(
             policy, ttl_seconds=settings.session_ttl_seconds, max_sessions=settings.max_sessions,
+            mutation_rate=(settings.mutation_per_minute, settings.mutation_burst),
         )
+        app.state.create_limit = TokenBucket(settings.create_per_minute, settings.create_burst)
         app.state.health = HealthView("ready", policy.checkpoint["sha256"], "cpu", settings.torch_threads)
         logger.info("model_ready sha256=%s device=cpu torch_threads=%d", policy.checkpoint["sha256"], settings.torch_threads)
         try:
@@ -76,7 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(
         title="Heads-up Poker API", version="1.0", lifespan=lifespan,
-        responses={status: {"model": ErrorResponse} for status in (404, 409, 422, 503)},
+        responses={status: {"model": ErrorResponse} for status in (404, 409, 422, 429, 503)},
     )
     app.state.sessions = None
     app.state.health = None
@@ -100,7 +103,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(SessionError)
     async def session_error(request: Request, error: SessionError):
-        return _error(error.status_code, error.code, str(error))
+        response = _error(error.status_code, error.code, str(error))
+        if error.retry_after is not None:
+            response.headers["Retry-After"] = str(error.retry_after)
+        return response
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, error: RequestValidationError):
@@ -119,6 +125,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/sessions", response_model=SessionView, status_code=201)
     def create_session(request: Request):
+        retry = request.app.state.create_limit.retry_after()
+        if retry:
+            raise SessionError(429, "rate_limited", "Too many new games; wait before trying again.", retry_after=retry)
         return request.app.state.sessions.create()
 
     @app.get("/sessions/{session_id}", response_model=SessionView)

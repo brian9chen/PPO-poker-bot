@@ -11,15 +11,17 @@ from time import monotonic, perf_counter
 from poker_bot.agents import PolicyAgent
 from poker_bot.env import GameConfig, HandTransition, PokerEnv
 
-from .views import OutcomeView, SessionView, human_view
+from .limits import TokenBucket
+from .views import ActionProbability, BotDecisionView, OutcomeView, SessionView, action_options, human_view
 
 logger = logging.getLogger("poker_bot.api")
 
 
 class SessionError(Exception):
-    def __init__(self, status_code: int, code: str, message: str) -> None:
+    def __init__(self, status_code: int, code: str, message: str, *, retry_after: int | None = None) -> None:
         super().__init__(message)
         self.status_code, self.code = status_code, code
+        self.retry_after = retry_after
 
 
 @dataclass(slots=True)
@@ -35,6 +37,8 @@ class _Session:
     human_total_bb: float = 0.0
     outcome: OutcomeView | None = None
     failed: bool = False
+    bot_decisions: list[BotDecisionView] = field(default_factory=list)
+    mutation_limit: TokenBucket | None = None
 
 
 class SessionStore:
@@ -43,6 +47,7 @@ class SessionStore:
         clock: Callable[[], float] = monotonic,
         seed_factory: Callable[[], int] = lambda: secrets.randbits(63),
         env_factory: Callable[[], PokerEnv] | None = None,
+        mutation_rate: tuple[int, int] | None = None,
     ) -> None:
         if not math.isfinite(ttl_seconds) or ttl_seconds <= 0:
             raise ValueError("ttl_seconds must be finite and positive")
@@ -52,6 +57,7 @@ class SessionStore:
             raise ValueError("interactive sessions require a checkpoint-backed CPU policy")
         self.policy, self.ttl_seconds, self.max_sessions = policy, ttl_seconds, max_sessions
         self.clock, self.seed_factory = clock, seed_factory
+        self.mutation_rate = mutation_rate
         self.env_factory = env_factory or (lambda: PokerEnv(GameConfig(starting_stacks=(400, 400))))
         self._sessions: dict[str, _Session] = {}
         self._registry_lock = Lock()
@@ -100,14 +106,23 @@ class SessionStore:
             hand_number=session.hand_number, outcome=session.outcome,
             completed_hands=session.completed_hands, human_total_bb=session.human_total_bb,
             model_sha256=self.policy.checkpoint["sha256"],
+            bot_decisions=tuple(session.bot_decisions) if session.outcome is not None else None,
         )
 
     def _advance(self, session: _Session, turn: HandTransition) -> None:
         while not turn.terminated and turn.player_to_act == 1:
             start = perf_counter()
-            action = session.agent.act(session.env.observe(1))
+            observation = session.env.observe(1)
+            batch = session.agent.infer_batch([observation])
+            action = int(batch.actions[0])
             logger.info("policy_inference duration_ms=%.3f", (perf_counter() - start) * 1000)
             turn = session.env.step(action)
+            session.bot_decisions.append(BotDecisionView(
+                len(observation.history), observation.street, action,
+                tuple(ActionProbability(option.action_id, option.label, option.amount, option.raise_to,
+                                        float(batch.probabilities[0, option.action_id]))
+                      for option in action_options(observation)),
+            ))
         if turn.terminated:
             session.outcome = OutcomeView(session.env.hand_outcome().reason, turn.rewards_bb)
             session.completed_hands += 1
@@ -119,6 +134,8 @@ class SessionStore:
             deterministic=False, device="cpu", model_seed=self.policy.model_seed,
         )
         session = _Session(secrets.token_urlsafe(32), self.env_factory(), agent, self.clock())
+        if self.mutation_rate is not None:
+            session.mutation_limit = TokenBucket(*self.mutation_rate, clock=self.clock)
         with session.lock:
             with self._registry_lock:
                 self._prune()
@@ -154,6 +171,7 @@ class SessionStore:
                 raise SessionError(422, "invalid_action", "Action ID must be an integer from 0 to 8.")
             if not session.env.observe(0).legal_action_mask[action_id]:
                 raise SessionError(409, "illegal_action", "Action is unavailable in this state.")
+            self._limit_mutation(session)
             self._advance(session, session.env.step(action_id))
             session.revision += 1
             return self._snapshot(session)
@@ -163,8 +181,10 @@ class SessionStore:
             self._check_revision(session, expected_revision)
             if not session.env.terminated:
                 raise SessionError(409, "hand_in_progress", "Finish the current hand before starting another.")
+            self._limit_mutation(session)
             session.hand_number += 1
             session.outcome = None
+            session.bot_decisions.clear()
             self._advance(session, session.env.reset(
                 seed=self.seed_factory(), button=(session.hand_number - 1) % 2,
             ))
@@ -179,3 +199,9 @@ class SessionStore:
     def clear(self) -> None:
         with self._registry_lock:
             self._sessions.clear()
+
+    @staticmethod
+    def _limit_mutation(session: _Session) -> None:
+        retry = session.mutation_limit.retry_after() if session.mutation_limit else 0
+        if retry:
+            raise SessionError(429, "rate_limited", "Too many requests; wait before trying again.", retry_after=retry)
