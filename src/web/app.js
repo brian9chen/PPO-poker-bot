@@ -63,8 +63,15 @@ function button(label, callback, {detail, style = "", actionId} = {}) {
 
 function renderHistory(view) {
   const container = byId("history");
+  const handKey = view ? `${view.session_id}:${view.hand_number}` : "";
+  const open = container.dataset.handKey === handKey
+    ? new Set([...container.querySelectorAll("details[open]")].map(item => item.dataset.historyIndex)) : new Set();
+  const scrollTop = container.scrollTop;
+  const sameHand = container.dataset.handKey === handKey;
+  container.dataset.handKey = handKey;
   container.replaceChildren();
   const history = view?.history || [];
+  const decisions = new Map((view?.terminated ? view.bot_decisions || [] : []).map(item => [item.history_index, item]));
   byId("history-count").textContent = `${history.length} action${history.length === 1 ? "" : "s"}`;
   if (!history.length) {
     const empty = document.createElement("li");
@@ -74,7 +81,7 @@ function renderHistory(view) {
     return;
   }
   let previousStreet = -1;
-  for (const item of history) {
+  for (const [index, item] of history.entries()) {
     if (item.street !== previousStreet) {
       const heading = document.createElement("li");
       heading.className = "street-heading";
@@ -93,10 +100,42 @@ function renderHistory(view) {
       call: `Calls ${chips(item.amount)}`, bet: `Bets ${chips(item.raise_to)}`,
       raise: `Raises to ${chips(item.raise_to)}`,
     }[item.kind];
-    row.append(player, action);
+    const decision = item.player === 1 ? decisions.get(index) : null;
+    if (decision) {
+      const details = document.createElement("details");
+      details.className = "bot-decision";
+      details.dataset.historyIndex = String(index);
+      details.open = open.has(String(index));
+      const summary = document.createElement("summary");
+      player.textContent = "Bot · policy";
+      summary.append(player, action);
+      const note = document.createElement("p");
+      note.className = "probability-note";
+      note.textContent = "Action probabilities at this decision. Chosen action highlighted.";
+      details.append(summary, note);
+      for (const option of decision.actions) {
+        const choice = document.createElement("div");
+        const chosen = option.action_id === decision.chosen_action_id;
+        choice.className = `probability-option${chosen ? " chosen" : ""}`;
+        const label = document.createElement("span");
+        const amount = option.raise_to != null ? ` to ${chips(option.raise_to)}` : option.amount ? ` ${chips(option.amount)}` : "";
+        label.textContent = `${chosen ? "✓ " : ""}${option.label}${amount}`;
+        const value = document.createElement("span");
+        value.textContent = option.probability > 0 && option.probability < .001 ? "<0.1%" : `${(option.probability * 100).toFixed(1)}%`;
+        const track = document.createElement("div");
+        track.className = "probability-track";
+        track.setAttribute("aria-hidden", "true");
+        const bar = document.createElement("div");
+        bar.style.width = `${Math.max(0, Math.min(1, option.probability)) * 100}%`;
+        track.append(bar);
+        choice.append(label, value, track);
+        details.append(choice);
+      }
+      row.append(details);
+    } else row.append(player, action);
     container.append(row);
   }
-  container.scrollTop = container.scrollHeight;
+  container.scrollTop = sameHand && open.size ? scrollTop : container.scrollHeight;
 }
 
 function outcomeText(view) {

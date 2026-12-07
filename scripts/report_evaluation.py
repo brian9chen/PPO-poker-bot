@@ -74,7 +74,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('results', type=Path)
     parser.add_argument('--protocol', type=Path, default=REPO / 'configs/evaluation.json')
-    parser.add_argument('--output-dir', type=Path, default=REPO / 'docs')
+    parser.add_argument('--output-dir', type=Path, default=REPO / 'docs/evaluation')
     parser.add_argument('--timing', type=Path)
     args = parser.parse_args()
     raw = args.protocol.read_bytes()
@@ -95,13 +95,15 @@ def main():
                 raise ValueError(f'incomplete or mismatched final result: {name}')
             reports[(policy['name'], opponent['name'])] = report
     output = args.output_dir
+    data = output / 'data'
+    data.mkdir(parents=True, exist_ok=True)
     figures = output / 'figures'
     figures.mkdir(parents=True, exist_ok=True)
     summaries = [{key: value for key, value in report.items() if key != 'hands'} for report in reports.values()]
     improvements = {opponent['name']: paired_improvement(reports[('selected', opponent['name'])]['hands'],
                                                         reports[('initial', opponent['name'])]['hands'])
                     for opponent in protocol['opponents']}
-    atomic_json(output / 'evaluation_results.json', {
+    atomic_json(data / 'evaluation_results.json', {
         'protocol_sha256': protocol_hash, 'reports': summaries,
         'selected_minus_initial': improvements, 'gto_wizard': protocol['gto_wizard'],
         'selected_decision_diagnostics': {
@@ -110,7 +112,7 @@ def main():
     })
     fields = ['policy', 'opponent', 'hand_index', 'pair_index', 'deal_seed', 'a_seat',
               'a_return_bb', 'end_reason', 'last_action_street']
-    with (output / 'evaluation_returns.csv.gz').open('wb') as binary:
+    with (data / 'evaluation_returns.csv.gz').open('wb') as binary:
         with gzip.GzipFile(filename='', fileobj=binary, mode='wb', mtime=0) as compressed:
             with io.TextIOWrapper(compressed, encoding='utf-8', newline='') as stream:
                 writer = csv.DictWriter(stream, fieldnames=fields)
@@ -121,9 +123,9 @@ def main():
                                          **{name: row[name] for name in fields[2:]}})
     examples = [case for opponent in protocol['opponents']
                 for case in example_hands(reports[('selected', opponent['name'])])]
-    atomic_json(output / 'evaluation_cases.json', examples)
+    atomic_json(data / 'evaluation_cases.json', examples)
     if args.timing:
-        atomic_json(output / 'selected_policy_timing.json', json.loads(args.timing.read_text()))
+        atomic_json(data / 'selected_policy_timing.json', json.loads(args.timing.read_text()))
 
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
     fig, axes = plt.subplots(1, len(protocol['opponents']), figsize=(10, 4), squeeze=False)

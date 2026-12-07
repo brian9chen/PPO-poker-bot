@@ -1,0 +1,94 @@
+{
+  "status": "stopped",
+  "target": 10000,
+  "completed": 2020,
+  "active": 0,
+  "detailed_terminal_records": 2020,
+  "missing_terminal_records": 0,
+  "retries": 12032,
+  "updated_at_utc": "2026-12-07T21:30:29.223516+00:00",
+  "model_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+  "source_sha256": "196ff353daa36cce8d9a4da8aebac3319f6a72f34719b079051df47f4dfcc6da",
+  "game": "HUNL 200BB",
+  "concurrency": 20,
+  "device": "cpu",
+  "torch_threads": 1,
+  "metrics_for_observed_hands": {
+    "raw": {
+      "bb_per_100": -54.20346534653465,
+      "standard_error_bb_per_100": 24.124669167847046,
+      "ci95_bb_per_100": [
+        -101.48781691551486,
+        -6.919113777554443
+      ]
+    },
+    "aivat": {
+      "bb_per_100": -90.81331148514852,
+      "standard_error_bb_per_100": 13.27684133024663,
+      "ci95_bb_per_100": [
+        -116.83592049243191,
+        -64.79070247786512
+      ]
+    }
+  },
+  "returns_by_position": {
+    "big_blind": {
+      "hands": 1077,
+      "bb_per_100": -86.65366759517177
+    },
+    "button": {
+      "hands": 943,
+      "bb_per_100": -17.142099681866384
+    }
+  },
+  "returns_by_ending": {
+    "fold": {
+      "hands": 1847,
+      "bb_per_100": -41.26583649160801,
+      "wins": 615,
+      "ties": 0
+    },
+    "showdown": {
+      "hands": 173,
+      "bb_per_100": -192.32947976878614,
+      "wins": 61,
+      "ties": 9
+    }
+  },
+  "actions_by_street_and_preset": {
+    "0:2": 1049,
+    "1:2": 612,
+    "1:0": 81,
+    "2:3": 405,
+    "3:3": 260,
+    "0:0": 1028,
+    "3:0": 73,
+    "0:4": 7,
+    "2:0": 50,
+    "1:3": 111,
+    "0:7": 3,
+    "2:2": 32,
+    "1:1": 15,
+    "0:5": 12,
+    "0:1": 9,
+    "3:2": 18,
+    "1:8": 2,
+    "0:6": 9,
+    "2:1": 1,
+    "0:8": 2,
+    "1:6": 1
+  },
+  "server_run_aggregate": {
+    "hands": 2020,
+    "raw_bb_per_100": -54.20346534653466,
+    "aivat_bb_per_100": -90.81331148514852,
+    "aivat_standard_error_bb_per_100": 13.273554576555894,
+    "aivat_ci95_bb_per_100": [
+      -116.82947845519807,
+      -64.79714451509896
+    ]
+  },
+  "stop_reason": "Author requested stopping the runner",
+  "limitation": "Target sample size not reached; frequent upstream HTTP 503 responses",
+  "gto_wizard_version": 3
+}

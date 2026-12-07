@@ -1,13 +1,13 @@
 # Duke training readiness
 
 Initial readiness checks recorded December 6, 2026. The main campaign has since
-completed; see the [trained-model results](OVERNIGHT_TRAINING.md).
+completed; see the [trained-model results](README.md).
 
 ## Correctness and pilot
 
 219 local tests pass. Duke CPU/CUDA smoke checks verify pool promotion/eviction,
 resume, exact CPU replay, and loading GPU exports for CPU inference. The
-[smoke record](duke_smoke.json) and [pilot record](duke_pilot.json) retain evidence.
+[smoke record](data/duke_smoke.json) and [pilot record](data/duke_pilot.json) retain evidence.
 
 The GPU pilot completed 50 updates, 1,649,469 learner decisions, and 916,048 hands
 in 318.3 seconds of trainer time (332 seconds including launch/import overhead).
@@ -34,7 +34,7 @@ a 17-CPU Slurm allocation. Slurm CPU units include SMT threads.
 | CUDA | 8 | 4,421 | 7.47 |
 | CUDA | 16 | 5,209 | 6.34 |
 
-[Raw measurements](duke_benchmark.json): three warm-up updates followed by ten
+[Raw measurements](data/duke_benchmark.json): three warm-up updates followed by ten
 timed updates per repeat, twice per parallel configuration. The serial baseline
 completed one capped repeat with eight timed updates; the user cancelled its
 remaining confirmation. Its partial second repeat is excluded from this table.
@@ -62,12 +62,12 @@ main run. Store these in Duke scratch and fetch completed results locally;
 
 Proposed main campaign: seeds 0/1/2, 200 BB, 16 workers, 17 requested CPUs,
 one A6000, 32 GiB, and 916 updates per seed (about 30 million learner decisions).
-The [measured estimate](duke_training_estimate.json) includes validation/checkpoint
+The [measured estimate](data/duke_training_estimate.json) includes validation/checkpoint
 overhead and a 20% margin: 1.69 hours typical or 2.10 hours conservative per seed.
 That is approximately 2.1 hours with three concurrent jobs or 4.2 hours in two
 waves, excluding queue delay. Later policy behavior can change simulation cost.
 Request four hours of walltime per job and save/resume at update boundaries.
 
-Use [SETUP.md](../SETUP.md) for sync, test-only submission, three-seed launch,
+Use [training reproduction](RUNNING.md) for sync, test-only submission, three-seed launch,
 retrieval, plotting, and validation-based checkpoint selection. The main
-campaign is now complete; [Part 5 held-out evaluation](EVALUATION.md) is also complete.
+campaign is now complete; [Part 5 held-out evaluation](../evaluation/README.md) is also complete.

@@ -2,7 +2,7 @@
 
 ## Protocol and metrics
 
-The checkpoint was frozen before final testing. [The protocol](../configs/evaluation.json)
+The checkpoint was frozen before final testing. [The protocol](../../configs/evaluation.json)
 records hashes for seed 1's initial, selected (update 250), specialist (400), and
 final (916) policies. Each plays 10,000 hands against the fixed heuristic and
 uniform-random legal-action baselines: **80,000 hands total**. Earlier validation
@@ -47,8 +47,8 @@ difference remains uncertain despite the selected model's positive absolute resu
 The specialist earns more against the heuristic but loses against random. The
 final checkpoint regresses against the heuristic. These results support retaining
 earlier checkpoints and checking more than one opponent; they do not establish
-convergence or general poker strength. The [training curves](figures/main_training.png)
-and [handoff](OVERNIGHT_TRAINING.md) show the later entropy collapse and validation
+convergence or general poker strength. The [training curves](../training/figures/main_training.png)
+and [handoff](../training/README.md) show the later entropy collapse and validation
 regression. Three training seeds are replication, not hyperparameter tuning.
 
 ## Failure analysis
@@ -71,7 +71,7 @@ pot odds of at most 5%, the policy folds 59 times, including three flop/turn flu
 draws. These are post-test diagnostics, not a new model-selection criterion;
 cheap folds alone do not establish that every decision was wrong.
 
-[Saved cases](evaluation_cases.json) contain terminal cards and the exact decision
+[Saved cases](data/evaluation_cases.json) contain terminal cards and the exact decision
 sequence. Examples were selected by largest showdown loss and largest postflop
 fold pot, so they illustrate failures rather than estimate their frequency:
 
@@ -105,19 +105,19 @@ The array took **91 seconds from submission to final completion**, including an
 initial 30-second queue wait; the execution span was 61 seconds. Selected-model
 simulation took 10.63 seconds against heuristic and 17.20 against random for
 10,000 hands. Hostnames, versions, and throughput are in the result records;
-[Slurm accounting](evaluation_slurm.json) separates queue and execution time.
+[Slurm accounting](data/evaluation_slurm.json) separates queue and execution time.
 
 On an Apple M3 Pro, macOS 15.5, one Torch thread, selected-policy encode/mask/sample
 inference took a median **0.0945 ms per state** at batch size 1. This used 100
 warm-up iterations and three trials of 1,000 iterations on precollected 200 BB
 random-legal observations. It excludes simulation and network/server overhead.
-[Timing evidence](selected_policy_timing.json) includes batches 1/32/128.
+[Timing evidence](data/selected_policy_timing.json) includes batches 1/32/128.
 
-[Summary records](evaluation_results.json) retain all three metrics, counts,
+[Summary records](data/evaluation_results.json) retain all three metrics, counts,
 position/action breakdowns, checkpoint hashes, and paired improvements.
-[Compressed hand returns](evaluation_returns.csv.gz) reproduce the statistics;
+[Compressed hand returns](data/evaluation_returns.csv.gz) reproduce the statistics;
 full local traces are under ignored `runs/duke/evaluation-14117976/`. Retained
-reference checkpoints and [setup commands](../SETUP.md#held-out-evaluation) allow
+reference checkpoints and [setup commands](../../SETUP.md#held-out-evaluation) allow
 the whole suite to be rerun. The report command verifies the input artifacts.
 
 GTO Wizard authentication returned **401 Invalid API Key**. At the author's

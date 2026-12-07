@@ -54,7 +54,15 @@ sequences are discarded, but all events contribute to per-street summaries.
 `EncoderConfig(history_length=16, chip_scale_bb=200.0)` controls these settings.
 The encoder rejects empty batches, invalid decision views, and nonfinite output.
 It never reads an engine or deck. Changes to layout or feature meaning require
-a new `ENCODER_SCHEMA_VERSION`.
+a distinct encoder schema version.
+
+## Optional encoder schema 2
+
+`EncoderConfig(draw_features=True)` appends a flush-draw flag and normalized
+straight-draw outs, giving 390 inputs at the default history length. Schema 1
+remains the default and loads legacy checkpoints unchanged. The
+[draw-feature continuation](../training/DRAW_WARMSTART.md) defines the features
+and zero-column warm start; checkpoint metadata selects the matching schema.
 
 ## Neural policy
 

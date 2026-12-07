@@ -65,8 +65,8 @@ def test_real_checkpoint_completes_repeated_hands_and_accounts_once(served_polic
             assert view.starting_stacks == (400, 400)
 
 
-def test_fold_hides_bot_cards_and_new_hand_keeps_total(served_policy, monkeypatch):
-    monkeypatch.setattr(PolicyAgent, "act", lambda self, obs: int(Action.CHECK_CALL))
+def test_fold_hides_bot_cards_and_new_hand_keeps_total(served_policy, monkeypatch, force_bot_action):
+    force_bot_action(int(Action.CHECK_CALL))
     store = SessionStore(served_policy)
     initial = store.create()
     final = store.act(initial.session_id, 0, initial.revision)
@@ -83,8 +83,8 @@ def test_fold_hides_bot_cards_and_new_hand_keeps_total(served_policy, monkeypatc
     ("AcKcAdKd2c3h7s9d2dJh2hQs", (-1.0, 1.0)),
     ("2c3d4h5s6cThJhQh7cKh8cAh", (0.0, 0.0)),
 ])
-def test_showdown_and_tie_reveal_only_terminal_cards(served_policy, monkeypatch, fixed_deck, prefix, expected):
-    monkeypatch.setattr(PolicyAgent, "act", lambda self, obs: int(Action.CHECK_CALL))
+def test_showdown_and_tie_reveal_only_terminal_cards(served_policy, monkeypatch, fixed_deck, prefix, expected, force_bot_action):
+    force_bot_action(int(Action.CHECK_CALL))
     store = store_for_deck(served_policy, fixed_deck(prefix))
     initial = store.create()
     assert initial.bot_cards is None
@@ -94,8 +94,8 @@ def test_showdown_and_tie_reveal_only_terminal_cards(served_policy, monkeypatch,
     assert final.human_total_bb == expected[0]
 
 
-def test_all_in_runout_and_legal_amounts(served_policy, monkeypatch):
-    monkeypatch.setattr(PolicyAgent, "act", lambda self, obs: int(Action.CHECK_CALL))
+def test_all_in_runout_and_legal_amounts(served_policy, monkeypatch, force_bot_action):
+    force_bot_action(int(Action.CHECK_CALL))
     store = SessionStore(served_policy)
     initial = store.create()
     options = {option.action_id: option for option in initial.legal_actions}
@@ -111,8 +111,8 @@ def test_all_in_runout_and_legal_amounts(served_policy, monkeypatch):
     assert sum(final.stacks) == 800
 
 
-def test_bot_fold_credits_human_without_revealing_cards(served_policy, monkeypatch):
-    monkeypatch.setattr(PolicyAgent, "act", lambda self, obs: int(Action.FOLD))
+def test_bot_fold_credits_human_without_revealing_cards(served_policy, monkeypatch, force_bot_action):
+    force_bot_action(int(Action.FOLD))
     store = SessionStore(served_policy)
     initial = store.create()
     final = store.act(initial.session_id, 6, initial.revision)
@@ -128,8 +128,8 @@ def test_public_view_does_not_serialize_private_state(served_policy):
     assert len(payload["human_cards"]) == 2
 
 
-def test_invalid_actions_and_lifecycle_leave_state_unchanged(served_policy, monkeypatch):
-    monkeypatch.setattr(PolicyAgent, "act", lambda self, obs: int(Action.CHECK_CALL))
+def test_invalid_actions_and_lifecycle_leave_state_unchanged(served_policy, monkeypatch, force_bot_action):
+    force_bot_action(int(Action.CHECK_CALL))
     store = SessionStore(served_policy)
     view = store.create()
     for action in (True, "1", -1, 9):
@@ -201,7 +201,7 @@ def test_unexpected_inference_failure_invalidates_session_without_private_logs(s
     view = store.create()
     def fail(self, observation):
         raise RuntimeError("secret cards and seed")
-    monkeypatch.setattr(PolicyAgent, "act", fail)
+    monkeypatch.setattr(PolicyAgent, "infer_batch", fail)
     with pytest.raises(SessionError) as error:
         store.act(view.session_id, 1, view.revision)
     assert error.value.status_code == 503

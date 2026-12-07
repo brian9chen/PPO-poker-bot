@@ -43,7 +43,8 @@ not complete observations. A fresh run needs an empty directory.
 `--validate` checks 2,000 paired-seat hands per baseline initially, every 50
 updates, and at completion. It clones CPU policies without changing training
 sampling. Fixed validation deals begin at 10,000,000 and 10,100,000; these are
-model-selection data, not held-out testing. Reserve independent seeds for Part 5.
+model-selection data, not held-out testing. [Final evaluation](../evaluation/README.md)
+uses independent seeds.
 
 Metrics include PPO losses, entropy, KL, clipping, gradient norms, decisions,
 collection/optimization/checkpoint/validation times, rollout bytes, and process
@@ -66,7 +67,7 @@ release manifest including the Git revision. Jobs import that release's code;
 later local edits do not alter an existing run. The environment is shared across
 releases and must not be upgraded during active jobs.
 
-Submission, status, and retrieval commands are in [SETUP.md](../SETUP.md). Fetch
+Submission, status, and retrieval commands are in [training reproduction](../training/RUNNING.md). Fetch
 after job completion/interruption; copying an actively changing run can require
 a retry if its manifest advances. Retrieval verifies committed checkpoint hashes.
 SIGUSR1/TERM/INT requests a stop after the current update. Hard termination can

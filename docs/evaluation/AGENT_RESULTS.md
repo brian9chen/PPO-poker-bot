@@ -21,7 +21,7 @@ uses one Torch thread. Returns below are from Agent A's perspective.
 | 200 BB | Untrained neural | Random | -2,220.0 | -222.00 |
 | 200 BB | Untrained neural | Heuristic | -3,399.0 | -339.90 |
 
-[Tracked settings and summaries](agent_baselines.json) include schema/library
+[Tracked settings and summaries](data/agent_baselines.json) include schema/library
 versions, position breakdowns, and agent configurations. CLI reports under ignored
 `runs/part2/` also retain every hand's seed, seat assignment, decisions, and return.
 Reproduce a row with:
@@ -35,7 +35,7 @@ other rows. Small samples and frequent large random bets produce substantial
 variance. No confidence intervals or held-out final testing are included here;
 paired-deal uncertainty, trained-policy comparisons, and external evaluation
 belong to Part 5. The heuristic's hand-tier rules are described in
-[the policy contract](POLICY.md).
+[the policy contract](../architecture/POLICY.md).
 
 ## Inference baseline
 
@@ -58,7 +58,7 @@ includes those operations, using the same `PolicyAgent.infer_batch` as evaluatio
 and future serving. Creating game observations, simulation, and PPO updates are
 outside both measurements. GPU runs synchronize before/after each timed trial.
 
-[Raw timing data](policy_baseline.json) records hardware, versions, model settings,
+[Raw timing data](data/policy_baseline.json) records hardware, versions, model settings,
 and all trials. Reproduce with:
 
 ```sh

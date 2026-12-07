@@ -52,4 +52,4 @@ On the fixed 2,000-hand validation sets, initial → final returns were
 +24.13 → +14.05 bb/100 against heuristic and +408.35 → −472.95 against random.
 These are validation results, not held-out tests. The final policy regressed and
 was not promoted; the original served/GTO policy remains unchanged. Full
-verification and artifact hashes are in [the run record](draw_training_results.json).
+verification and artifact hashes are in [the run record](data/draw_training_results.json).

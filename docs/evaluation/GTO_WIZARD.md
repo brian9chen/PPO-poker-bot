@@ -55,7 +55,15 @@ deals cannot be reproduced from the policy sampling seed.
 The earlier simulator evaluation remains separate, including its historical failed
 GTO Wizard authentication. Avoid interpreting a small pilot as a performance result.
 
-The [100-hand pilot audit](gto_wizard_pilot.json) verifies all recorded requests
+The [100-hand pilot audit](data/gto_wizard_pilot.json) verifies all recorded requests
 against the frozen model, including both positions and all four streets.
 Production uses concurrency 20 within the official client limit after the
 five-concurrent pilot showed API-limited throughput.
+
+## Recorded run
+
+The author stopped the target run at **2,020 of 10,000 hands**, with no unfinished
+hands or missing terminal records. Frequent upstream HTTP 503 responses limited
+throughput. [Partial results](data/gto_wizard_results.json) retain returns,
+uncertainty, model identity, and record coverage. This is a partial external
+benchmark of the original policy; the draw-feature model was not used.
