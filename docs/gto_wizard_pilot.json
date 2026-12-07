@@ -1,0 +1,24 @@
+{
+  "run_id": "gto-wizard-20261207",
+  "checkpoint_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+  "source_sha256": "196ff353daa36cce8d9a4da8aebac3319f6a72f34719b079051df47f4dfcc6da",
+  "completed": 100,
+  "unfinished": 0,
+  "missing_terminal_records": 0,
+  "requests_audited": 295,
+  "unique_decisions": 208,
+  "streets": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "positions": [
+    "big_blind",
+    "button"
+  ],
+  "policy_probabilities_recomputed": true,
+  "python_full_suite_passed": 297,
+  "gto_focused_tests_passed": 28,
+  "production_concurrency": 20
+}

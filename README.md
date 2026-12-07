@@ -40,8 +40,8 @@ and [training contract](docs/TRAINING.md) describe shared interfaces.
 
 ## Evaluation
 
-The suite passes **295 Python tests** and **19 JavaScript tests**, covering
-rules/privacy, PPO, API behavior, safe recovery, and static deployment/proxy routing.
+The Python and JavaScript suites cover rules/privacy, PPO, API behavior, safe
+recovery, and static deployment/proxy routing.
 Run `python -m pytest -q` and, with Node 20+,
 `node --test tests/web_client.test.mjs tests/web_build.test.mjs`.
 Three GPU/self-play runs completed **91.13 million learner decisions**; training curves and validation

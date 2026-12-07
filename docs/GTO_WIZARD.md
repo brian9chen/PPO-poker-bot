@@ -36,7 +36,8 @@ force a retry.
 
 HTTP 502/503/504 are retried after state reconciliation, following the official
 client; transport timeouts without evidence of acceptance remain conservative.
-Transient failures use backoff and respect `Retry-After`; authentication, state
+Retries have separate per-hand deadlines so an unavailable hand does not pause
+healthy hands. Transient failures use backoff and respect `Retry-After`; authentication, state
 translation, and unresolved reconciliation errors stop with saved evidence.
 GTO Wizard currently limits usage to 10,000 hands daily, 25,000 weekly, and 50,000
 monthly per user/game, with UTC resets. Pilot hands count toward the target.
@@ -53,3 +54,8 @@ deals cannot be reproduced from the policy sampling seed.
 
 The earlier simulator evaluation remains separate, including its historical failed
 GTO Wizard authentication. Avoid interpreting a small pilot as a performance result.
+
+The [100-hand pilot audit](gto_wizard_pilot.json) verifies all recorded requests
+against the frozen model, including both positions and all four streets.
+Production uses concurrency 20 within the official client limit after the
+five-concurrent pilot showed API-limited throughput.

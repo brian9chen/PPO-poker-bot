@@ -380,3 +380,15 @@ def test_busy_hand_does_not_pause_other_hands(tmp_path):
             await client.close()
             store.close()
     asyncio.run(run())
+
+
+def test_operational_update_rejects_changed_policy_source(monkeypatch):
+    from poker_bot.evaluation.gto_runner import compatible_runtime_update, source_hash
+    previous = source_hash()
+    assert compatible_runtime_update(previous)
+    original = Path.read_bytes
+    def changed(path):
+        content = original(path)
+        return content + b'\n# changed policy\n' if path.name == 'policy.py' else content
+    monkeypatch.setattr(Path, 'read_bytes', changed)
+    assert not compatible_runtime_update(previous)
