@@ -115,3 +115,11 @@ The project author supplied the poker-agent design and constraints. Repository a
 - [Duke CS cluster documentation](https://computing.cs.duke.edu/): Slurm submission,
   CPU/GPU resources, modules, and scratch/local storage policies.
 - [Matplotlib](https://matplotlib.org/), PSF-based license: optional exported training plots.
+
+OpenAI Codex implemented the separate GTO Wizard research API benchmark on
+December 7, 2026: native-chip observation/action translation, shared preset sizing,
+CPU inference, durable request/decision journaling, conservative recovery, and a
+resumable Mac launcher. The official API schema/client informed the protocol;
+project tests compare encoded observations with PokerEnv and simulate lost
+responses, quotas, restarts, and exact target accounting. Live run evidence is
+kept separately from the original simulator evaluation.
