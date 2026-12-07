@@ -123,3 +123,9 @@ resumable Mac launcher. The official API schema/client informed the protocol;
 project tests compare encoded observations with PokerEnv and simulate lost
 responses, quotas, restarts, and exact target accounting. Live run evidence is
 kept separately from the original simulator evaluation.
+
+OpenAI Codex added the draw-feature continuation experiment on December 7, 2026:
+visible-card flush/straight draw inputs, backward-compatible encoder schemas,
+zero-column warm start from the selected model, fresh-optimizer provenance, and
+single-job Duke launch/resume support. Hand-calculated fixtures, prediction
+preservation, new-column gradients, and exact checkpoint resume are tested.

@@ -1,0 +1,42 @@
+# Draw-feature warm start
+
+This experiment starts from the selected seed-1/update-250 policy, SHA-256
+`70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d`.
+It appends two visible-card inputs to the original 388-feature encoder:
+
+- `flush_draw`: four cards of one suit on the flop/turn, including a hole card.
+- `straight_draw_outs`: distinct ranks that complete a straight using a hole-card
+  rank absent from the board, divided by two. Gutshots encode 0.5; open-ended and
+  double-gutshot draws encode 1. Ace-low straights are supported.
+
+Made flushes/straights do not count as their respective draws. Both inputs are
+zero preflop and on the river; backdoor draws are excluded. No opponent cards
+are used. Legacy checkpoints retain schema 1 and their exact feature prefix;
+draw-enabled exports use encoder schema 2 with 390 inputs.
+
+Warm start copies every existing parameter and appends zero-weight input columns.
+Initial predictions agree with the source within floating-point tolerance; tests
+verify gradients reach the new columns. Adam starts fresh because the selected
+inference export has no optimizer state. Subsequent interruption recovery uses
+the complete training checkpoint, including optimizer, sampling state, and pool.
+
+The configuration uses seed 3, 916 updates, 32,768 decisions/update, 200 BB,
+16 CPU rollout workers, CUDA optimization, and learning rate 0.0001. The smaller
+learning rate reduces the size of continuation updates after the earlier
+self-play instability. Baseline validation runs initially and every 50 updates;
+periodic policies and the initial policy are retained. The current served and
+GTO-benchmarked model stays frozen.
+
+```sh
+python scripts/train.py --config configs/ppo_draw_warmstart.json --init-policy models/trained_policy.pt --validate --output-dir runs/draw-warmstart
+# Duke: synchronize this worktree, then validate five updates before continuing it.
+python scripts/duke.py sync
+python scripts/duke.py warmstart --gpu-type a6000 --updates 5 --hours 1
+python scripts/duke.py resume --gpu-type a6000 --hours 4 --updates 916 --checkpoint /remote/run/training_latest.pt
+```
+
+`warmstart` submits one job rather than the earlier three-seed array. Inspect
+`initialization.json`, `runtime.json`, `status.json`, validation records, and
+artifact hashes. `draw_input_weights_l2` confirms the new columns changed after
+training. Fetch completed artifacts using the existing Duke fetch command.
+Keep this experiment in its own worktree so GTO recovery uses its frozen source.
