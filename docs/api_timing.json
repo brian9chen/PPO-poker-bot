@@ -1,0 +1,54 @@
+{
+  "recorded_at_utc": "2026-12-07T00:41:27.391872+00:00",
+  "hardware": {
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_model": "Apple M3 Pro",
+    "logical_cpus": 11
+  },
+  "python": "3.12.12",
+  "library_versions": {
+    "torch": "2.15.0",
+    "numpy": "2.3.5",
+    "pokerkit": "0.7.8",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0"
+  },
+  "model_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+  "device": "cpu",
+  "torch_threads": 1,
+  "backend_processes": 1,
+  "backend_peak_rss_bytes": 243744768,
+  "workload": "loopback HTTP/1.1 with connection reuse; human check/calls; new hand after termination",
+  "measurement": "warm request serialization, server game progression/inference, transfer and response decoding; excludes session creation",
+  "results": [
+    {
+      "concurrent_sessions": 1,
+      "warmup_operations_per_session": 10,
+      "latency": {
+        "count": 500,
+        "p50_ms": 1.611291489098221,
+        "p95_ms": 3.309749998152256,
+        "max_ms": 6.247833021916449
+      },
+      "operation_counts": {"action": 428, "new_hand": 72}
+    },
+    {
+      "concurrent_sessions": 10,
+      "warmup_operations_per_session": 10,
+      "latency": {
+        "count": 500,
+        "p50_ms": 15.745375014375895,
+        "p95_ms": 26.535249897278845,
+        "max_ms": 34.66550004668534
+      },
+      "operation_counts": {"action": 430, "new_hand": 70}
+    }
+  ],
+  "policy_inference_including_warmup": {
+    "count": 652,
+    "p50_ms": 8.373000000000001,
+    "p95_ms": 17.626,
+    "max_ms": 24.0
+  }
+}
