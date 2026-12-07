@@ -50,6 +50,13 @@ cover metrics and settlement; replay and artifact checks protect reproducibility
 The GTO Wizard key failed authentication, so the author requested skipping that
 integration. No external hands were played and no benchmark data was used.
 
+OpenAI Codex implemented Part 6 on December 6, 2026, following the author's
+approved plan: CPU checkpoint serving, isolated game sessions, protected human
+views, preset actions, revision validation, FastAPI routes, operational logging,
+integration tests, and a localhost HTTP latency/memory benchmark. Tests include
+real-checkpoint hands and controlled folds, all-ins, and ties. No model training,
+frontend, or hosted deployment was performed in this increment.
+
 ## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
@@ -58,6 +65,11 @@ The project author supplied the poker-agent design and constraints. Repository a
 
 - [PokerKit 0.7.8](https://github.com/uoftcprg/pokerkit/tree/v0.7.8), MIT license: game rules, dealing, hand evaluation, and settlement. Its API/source were inspected to verify heads-up seat mapping and explicit dealing controls; the environment and tests are project-specific code.
 - [pytest](https://docs.pytest.org/), MIT license: correctness tests (development dependency).
+- [FastAPI](https://fastapi.tiangolo.com/), MIT license: typed HTTP routes,
+  OpenAPI, validation, and startup lifespan. Its lifespan/testing documentation
+  informed startup model loading and integration tests.
+- [Uvicorn](https://www.uvicorn.org/), BSD license: single-process ASGI serving.
+- [HTTPX 2](https://pypi.org/project/httpx2/), BSD license: Starlette's HTTP test client.
 - [NumPy 2.3.5](https://numpy.org/), BSD license: batched feature arrays.
 - [PyTorch 2.15.0](https://pytorch.org/), BSD-style license with bundled third-party
   notices: policy/value network, masked categorical probabilities, and automatic

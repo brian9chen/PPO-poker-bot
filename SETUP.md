@@ -12,7 +12,7 @@ Run these commands from the repository root with Python 3.11 or newer available.
 2. Install the editable package and test dependencies:
 
    ```sh
-   python -m pip install -e '.[dev]'
+   python -m pip install -e '.[api,dev]'
    ```
 
 3. Verify the package can be imported:
@@ -27,10 +27,30 @@ Run these commands from the repository root with Python 3.11 or newer available.
    python -m pytest -q
    ```
 
-For a runtime-only install, use `python -m pip install -r requirements.txt`.
+For training/evaluation without API or test dependencies, use
+`python -m pip install -r requirements.txt`. For API serving alone, install `.[api]`.
 Runtime versions are PokerKit 0.7.8, NumPy 2.3.5, PyTorch 2.15.0, and Gymnasium 1.4.0.
-Verified in Python 3.12.12: 219 tests pass with
+Verified in Python 3.12.12: 269 tests pass with
 pytest 9.2.0, and `python -m pip check` reports no conflicts.
+
+## Interactive API
+
+```sh
+python -m poker_bot.api
+```
+
+Open `http://127.0.0.1:8000/docs` to create a session, submit legal preset actions
+with the returned revision, and start subsequent hands. The included checkpoint
+loads once on CPU; bot cards remain hidden until showdown. Each hand resets to
+200 BB, while the session keeps cumulative net results.
+
+Use `--host 0.0.0.0` when a host requires an external bind address and `--port`
+or `PORT` for its assigned port. The launcher uses one worker because sessions
+are in memory; restarting loses active games. Do not enable URL-bearing access
+logs: session IDs grant access to their game.
+
+Configuration, endpoints, model replacement, latency reproduction, and the
+Part 7 hosting handoff are in [API.md](docs/API.md). No frontend is hosted yet.
 
 ## Fixed-opponent PPO
 

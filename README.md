@@ -1,17 +1,17 @@
 # Neural Heads-Up Poker Agent
 
-A heads-up No-Limit Texas Hold'em project with custom PyTorch PPO, parallel checkpoint-pool self-play, Duke/Slurm CPU/GPU launch tools, and resumable checkpoints. Held-out evaluation is complete; the playable application remains pending.
+A heads-up No-Limit Texas Hold'em project with custom PyTorch PPO, parallel checkpoint-pool self-play, held-out evaluation, and a checkpoint-backed game API. The web interface and hosting remain pending.
 
 ## What it Does
 
-This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. PokerKit simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Custom PPO trains a shared policy/value network against fixed baselines or a frozen checkpoint pool. CPU workers collect experience; optimization runs on CPU or CUDA, with resumable state and portable policy exports. Duke/Slurm tools submit jobs and retrieve verified checkpoints. Held-out CPU evaluation compares four checkpoints against random and heuristic opponents. A human-playable web application remains pending; GTO Wizard was skipped after authentication failed.
+This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. PokerKit simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Custom PPO trains a shared policy/value network against fixed baselines or a frozen checkpoint pool. CPU workers collect experience; optimization runs on CPU or CUDA, with resumable state and portable policy exports. Duke/Slurm tools submit jobs and retrieve verified checkpoints. Held-out CPU evaluation compares four checkpoints against random and heuristic opponents. A FastAPI backend supports human-versus-model hands at 200 BB using CPU inference. The web interface and hosting remain pending; GTO Wizard was skipped after authentication failed.
 
 ## Quick Start
 
 From the repository root, using Python 3.11+ in a virtual environment:
 
 ```sh
-python -m pip install -e '.[dev]'
+python -m pip install -e '.[api,dev]'
 python -m pytest -q
 python scripts/train.py --updates 4 --rollout-steps 256 --output-dir runs/quickstart
 python scripts/evaluate.py --agent-a neural --checkpoint-a runs/quickstart/policy_latest.pt --agent-b heuristic --hands 100 --output runs/match.json
@@ -22,6 +22,10 @@ A trained 200 BB policy is included at `models/trained_policy.pt`:
 ```sh
 python scripts/evaluate.py --agent-a neural --checkpoint-a models/trained_policy.pt --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/trained_match.json
 ```
+
+Run `python -m poker_bot.api` and open `http://127.0.0.1:8000/docs` to play through
+the interactive API client. See [the API contract](docs/API.md) for session flow,
+model identity, and the single-worker hosting constraints.
 
 See [SETUP.md](SETUP.md) for setup, evaluation, and timing commands; the
 [environment contract](docs/ENVIRONMENT.md), [policy contract](docs/POLICY.md),
@@ -34,8 +38,8 @@ and [training contract](docs/TRAINING.md) describe shared interfaces.
 
 ## Evaluation
 
-The suite passes **225 tests**, covering rules/privacy, policy masking, PPO,
-training resume, paired-seat metrics, and evaluation artifacts. Three GPU/self-play
+The suite passes **269 tests**, covering rules/privacy, policy masking, PPO,
+training resume, evaluation, and game/session API behavior. Three GPU/self-play
 runs completed **91.13 million learner decisions**; training curves and validation
 selection are retained in the [trained-model handoff](docs/OVERNIGHT_TRAINING.md).
 
@@ -57,8 +61,8 @@ GTO Wizard returned an invalid-key error and was skipped; no integration was bui
 ## Repository Structure
 
 The environment, agents, parallel self-play PPO, checkpoints, Duke launch tools,
-held-out evaluation, tests, and timing scripts are implemented. API and frontend
-remain pending.
+held-out evaluation, game/session API, tests, and timing scripts are implemented.
+The frontend and hosted deployment remain pending.
 
 ```text
 PPO-poker-bot/
