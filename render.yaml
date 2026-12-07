@@ -1,0 +1,25 @@
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
+services:
+  - type: web
+    name: ppo-poker-bot
+    runtime: python
+    plan: free
+    region: virginia
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: bash scripts/render_build.sh
+    startCommand: python -m poker_bot.api --host 0.0.0.0
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: POKER_MODEL_PATH
+        value: models/trained_policy.pt
+      - key: POKER_MODEL_SHA256
+        value: 70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d
+      - key: POKER_TORCH_THREADS
+        value: "1"
+      - key: POKER_MAX_SESSIONS
+        value: "10"
+      - key: POKER_SESSION_TTL_SECONDS
+        value: "1800"
