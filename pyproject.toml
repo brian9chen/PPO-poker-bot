@@ -11,7 +11,8 @@ requires-python = ">=3.11"
 dependencies = ["pokerkit==0.7.8", "numpy==2.3.5", "torch==2.15.0", "gymnasium==1.4.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10", "httpx2==2.18.0"]
+api = ["fastapi==0.165.2", "uvicorn==0.55.0"]
 analysis = ["matplotlib>=3.10,<4"]
 
 [tool.pytest.ini_options]
