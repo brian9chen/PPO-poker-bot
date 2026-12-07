@@ -32,8 +32,9 @@ For training/evaluation without API or test dependencies, use
 Runtime versions are PokerKit 0.7.8, NumPy 2.3.5, PyTorch 2.15.0, and Gymnasium 1.4.0.
 Verified in Python 3.12.12: 270 Python tests pass with
 pytest 9.2.0, and `python -m pip check` reports no conflicts.
-The browser client has 14 dependency-free tests: with Node 20+, run
-`node --test tests/web_client.test.mjs`. Node is not needed to serve or play the app.
+The browser client and deployment build have 19 dependency-free tests: with
+Node 20+, run `node --test tests/web_client.test.mjs tests/web_build.test.mjs`.
+Node is needed for the Vercel build/tests, not for local play or backend serving.
 
 ## Play locally
 
@@ -55,52 +56,84 @@ logs: session IDs grant access to their game.
 Configuration, endpoints, model replacement, and latency reproduction are in
 [API.md](docs/API.md).
 
-## Render Free deployment
+## Railway backend and Vercel frontend
 
-After the Part 7 commits are on GitHub's `main` branch:
+Use the same GitHub repository for both projects. Merge the deployment commits
+into `main` before importing it, or explicitly deploy their feature branch.
+Public deployment verification remains pending until both services are live.
 
-1. Sign in to [Render](https://dashboard.render.com/) with GitHub.
-2. Choose **New → Blueprint**, connect this repository, and select `main`.
-3. Keep the default `render.yaml` path. Review that it creates one **Free** Python
-   web service in Virginia, then choose **Deploy Blueprint**.
-4. Wait until the service is Live and open its `onrender.com` URL.
-5. Play several hands and check `/healthz` against the checkpoint hash in
-   [API.md](docs/API.md). Add the verified public URL to the README only after
-   checking the hosted app.
+### 1. Deploy Railway first
 
-The Blueprint sets Python 3.12.12, the build/start commands, model path/hash,
-health check, one Torch thread, and a ten-session cap. No credentials or manual
-environment values are needed. Pushes to `main` automatically redeploy the service;
-run the tests first. [Render Blueprint instructions](https://render.com/docs/infrastructure-as-code).
+1. Sign in to [Railway](https://railway.com/), enable Hobby, and select
+   **New Project → Deploy from GitHub repo**. Choose this repository and the branch
+   containing `Dockerfile`. Keep the service root at the repository root.
+2. Railway detects `Dockerfile` and runs the included start command. No build or
+   start command override is needed. The launcher reads Railway's `PORT`.
+3. In service settings, set the health-check path to `/healthz`, keep **one replica**,
+   and leave **Serverless/App Sleeping disabled**. Start with resource limits of
+   one CPU and 1 GB RAM; these are limits, not reserved usage.
+4. Under **Settings → Networking**, select **Generate Domain**. Open the generated
+   HTTPS URL followed by `/healthz`. It should report `ready`, `device=cpu`, and
+   the checkpoint hash listed in [API.md](docs/API.md).
+5. Copy the backend's HTTPS origin, such as `https://your-service.up.railway.app`.
+   Use the origin alone, without `/healthz` or another path.
 
-`scripts/render_build.sh` installs PyTorch 2.15.0's CPU-only Linux wheel, installs
-`.[api]`, and verifies the checkpoint and web assets. For manual Web Service setup,
-use build command `bash scripts/render_build.sh`, start command
-`python -m poker_bot.api --host 0.0.0.0`, and health check `/healthz`; copy the
-environment settings from `render.yaml`.
+The Docker image pins Python 3.12.12, CPU-only PyTorch 2.15.0, the current model
+hash, one Torch thread, a ten-session cap, and a 30-minute idle session timeout.
+`scripts/build_backend.sh` verifies the checkpoint and assets during the build.
+The restricted Docker context excludes credentials and training outputs.
+[Railway Docker deployment](https://docs.railway.com/builds/dockerfiles).
 
-Render Free currently provides 0.1 CPU and 512 MB RAM. It sleeps after 15 minutes
-without traffic and takes about a minute to wake. Sessions are held in memory:
-sleep, restart, or redeploy ends them. The client offers a fresh game when a saved
-session has disappeared, and reads current state after a lost action response
-instead of repeating the bet. No keep-alive polling is used.
-[Free-tier limits](https://render.com/docs/free), [compute plans](https://render.com/docs/compute-plans).
+Hobby starts at $5/month with $5 of usage included; usage above that is extra.
+Paid always-on hosting still loses in-memory games during restarts/redeploys.
+Do not enable multiple workers or replicas without shared session storage.
+[Pricing](https://docs.railway.com/pricing/plans),
+[Serverless behavior](https://docs.railway.com/deployments/serverless).
 
-[Local Linux verification](docs/render_validation.json) built the same CPU-only
-dependencies in Python 3.12.12 and completed API workloads at one/ten concurrent
-sessions under 0.1 CPU and 512 MiB limits. The cgroup peaked at 302.81 MiB with no
-out-of-memory events. Warm p95 requests were 295 ms and 5.29 seconds respectively.
-This was x86-64 emulation on an M3 Pro, including a benchmark client in the same
-container; it establishes a local resource check, not actual Render performance.
-The benchmark's startup deadline was extended to 180 seconds for this emulated
-CPU-limited run. Free hosting is intended for light demo traffic.
+### 2. Deploy the frontend on Vercel
 
-Check deployment logs for `model_ready` with the expected hash and `device=cpu`.
-Application request logs use route templates, status, and timings; raw session
-URLs and private cards are omitted. `/healthz` becomes available after successful
-model loading. Verify host logs, memory, warm response time, and restart recovery
-on the actual service before claiming hosted operational results. The public
-deployment and production-grade rubric claim remain unverified.
+1. Sign in to [Vercel](https://vercel.com/), select **Add New → Project**, and import
+   the same repository and deployment branch.
+2. Use **Other** as the framework preset and leave **Root Directory** at the
+   repository root. Keep the commands from `vercel.json`; leave Output Directory
+   override off. This deploys static assets, not the Python application.
+3. Add **RAILWAY_BACKEND_URL** as an environment variable for **Production and
+   Preview**, using the HTTPS origin copied from Railway.
+4. Select **Deploy**, open the generated frontend URL, and play several hands.
+   Refresh to confirm session restoration, then open `/healthz` on the Vercel
+   URL to confirm that the proxy reaches the expected model.
+5. Record the verified frontend URL in the README and retain the backend URL for
+   operational checks. Changing `RAILWAY_BACKEND_URL` requires a Vercel redeploy.
+
+The dependency-free Node build copies only the webpage, CSS, and JavaScript into
+`.vercel/output` and generates API proxy routes using that environment variable.
+The install command checks Node without installing Python dependencies. Missing
+or invalid backend origins fail the build. API requests keep the same browser
+origin, preserve their methods/bodies, and use `Cache-Control: no-store`; no CORS
+configuration or frontend runtime functions are required.
+[Vercel Build Output configuration](https://vercel.com/docs/build-output-api/configuration).
+
+To inspect the frontend build locally, with Node 20+:
+
+```sh
+RAILWAY_BACKEND_URL=https://your-service.up.railway.app node scripts/build_frontend.mjs
+node --test tests/web_client.test.mjs tests/web_build.test.mjs
+```
+
+The normal local table at `http://127.0.0.1:8000/` does not require this build or
+an environment URL: FastAPI still serves the frontend locally.
+
+Check backend logs for `model_ready` with the expected hash. Application logs use
+route templates, status, and timings; raw session URLs and private cards are
+omitted. Verify platform logs, readiness, session recovery, and complete hands on
+the public deployments before claiming hosted operational results. The earlier
+[0.1-CPU/512-MiB local check](docs/render_validation.json) remains historical
+Linux-emulation evidence; it is not a Railway performance measurement.
+[Split-hosting checks](docs/hosting_checks.json) record the new Dockerfile running
+on a non-default port with one CPU/1 GiB limits, five complete real-model hands
+through the generated routes, session restoration, cache headers, deletion, and
+browser module loading/fold/refresh checks. These are local checks, not a public
+Vercel or Railway deployment.
 
 ## Fixed-opponent PPO
 

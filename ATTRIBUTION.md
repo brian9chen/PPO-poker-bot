@@ -67,6 +67,13 @@ A fresh CPU-only Linux x86-64 build and constrained API workload are recorded in
 `docs/render_validation.json`; this was Docker emulation, not a hosted measurement.
 Public deployment verification remains pending.
 
+On December 7, 2026, OpenAI Codex replaced the active Render deployment with a
+Vercel static frontend build and Railway CPU Dockerfile at the author's request.
+The frontend build generates same-origin API rewrites from `RAILWAY_BACKEND_URL`;
+tests exercise asset isolation, configuration errors, and proxied HTTP session
+methods/bodies/status. Existing model weights, rules, and API schemas were preserved.
+Hosted account setup and public deployment verification remain pending.
+
 ## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
@@ -83,6 +90,10 @@ The project author supplied the poker-agent design and constraints. Repository a
 - [Render documentation](https://render.com/docs/infrastructure-as-code): Blueprint,
   Python runtime, health checks, and free-tier configuration. The Linux build uses
   [PyTorch's CPU wheel index](https://download.pytorch.org/whl/cpu/torch/).
+- [Vercel Build Output API](https://vercel.com/docs/build-output-api/configuration):
+  static deployment output, proxy routing, and response headers.
+- [Railway Dockerfiles](https://docs.railway.com/builds/dockerfiles): deployment
+  image detection and runtime setup for CPU-only model serving.
 - [Node.js test runner](https://nodejs.org/api/test.html): dependency-free client
   behavior tests; Node is not a production dependency.
 - [NumPy 2.3.5](https://numpy.org/), BSD license: batched feature arrays.

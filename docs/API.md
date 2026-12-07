@@ -3,8 +3,9 @@
 The FastAPI backend plays humans against `models/trained_policy.pt` through the
 same encoder, masked inference, actions, and PokerKit environment used in evaluation.
 The checkpoint is loaded once at startup on CPU. No training or remote service is
-needed. The same process serves the poker webpage; Render setup and deployment
-verification steps are in [SETUP.md](../SETUP.md#render-free-deployment).
+needed. The same process serves the webpage locally; production uses Vercel static
+hosting with API rewrites to Railway. Setup and verification steps are in
+[SETUP.md](../SETUP.md#railway-backend-and-vercel-frontend).
 
 ## Run
 
@@ -100,9 +101,10 @@ excluded; serialization, game progression/inference, transfer, and decoding are 
 | 10 | 15.75 ms | 26.54 ms |
 
 The backend process peaked at 232.45 MiB RSS. These are local measurements on an
-11-logical-CPU machine, not a cloud benchmark. The selected Render Free configuration
-uses 0.1 CPU and 512 MB RAM, a CPU-only Torch installation, and ten sessions. Measure
-actual hosted memory/latency; local timings do not establish free-tier performance.
+11-logical-CPU machine, not a cloud benchmark. Railway uses the CPU-only Docker
+image, one worker/thread, and ten sessions. Start with one CPU/1 GB resource limits
+and measure actual hosted memory/latency. Vercel receives only static assets and
+forwards uncached API requests; the model stays on Railway.
 
 Sessions live in process memory and expire after inactivity. Run one worker on
 one instance; a restart/deployment loses active sessions. Multiple instances or

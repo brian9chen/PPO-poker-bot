@@ -1,10 +1,10 @@
 # Neural Heads-Up Poker Agent
 
-A heads-up No-Limit Texas Hold'em project with custom PyTorch PPO, parallel checkpoint-pool self-play, held-out evaluation, and a playable human-versus-model web app. Render Free deployment is configured; public deployment verification remains pending.
+A heads-up No-Limit Texas Hold'em project with custom PyTorch PPO, parallel checkpoint-pool self-play, held-out evaluation, and a playable human-versus-model web app. Vercel frontend and Railway CPU backend deployment are configured; public verification remains pending.
 
 ## What it Does
 
-This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. PokerKit simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Custom PPO trains a shared policy/value network against fixed baselines or a frozen checkpoint pool. CPU workers collect experience; optimization runs on CPU or CUDA, with resumable state and portable policy exports. Duke/Slurm tools submit jobs and retrieve verified checkpoints. Held-out CPU evaluation compares four checkpoints against random and heuristic opponents. A browser poker table connects to the FastAPI backend for human-versus-model hands at 200 BB using CPU inference, legal preset actions, protected cards, and cumulative results. Render deployment configuration is included; the public URL is pending. GTO Wizard was skipped after authentication failed.
+This project investigates whether a neural network trained through PPO self-play can learn an effective heads-up poker strategy, and how it compares with conventional agents and an external poker AI benchmark. PokerKit simulates seeded hands with protected observations, nine discrete actions, and net returns in big blinds. Custom PPO trains a shared policy/value network against fixed baselines or a frozen checkpoint pool. CPU workers collect experience; optimization runs on CPU or CUDA, with resumable state and portable policy exports. Duke/Slurm tools submit jobs and retrieve verified checkpoints. Held-out CPU evaluation compares four checkpoints against random and heuristic opponents. A browser poker table connects to the FastAPI backend for human-versus-model hands at 200 BB using CPU inference, legal preset actions, protected cards, and cumulative results. Vercel/Railway deployment configuration is included; the public URL is pending. GTO Wizard was skipped after authentication failed.
 
 ## Quick Start
 
@@ -16,8 +16,9 @@ python -m poker_bot.api
 ```
 
 Open [the local table](http://127.0.0.1:8000/) and select **Start game**.
-No training, account, Node build, or external API key is needed to play.
-Render setup is in [SETUP.md](SETUP.md#render-free-deployment).
+No training, account, Node build, or external API key is needed for local play.
+Deploy Railway first, then configure Vercel with its backend URL; see
+[SETUP.md](SETUP.md#railway-backend-and-vercel-frontend).
 
 A trained 200 BB policy is included at `models/trained_policy.pt`:
 
@@ -39,9 +40,10 @@ and [training contract](docs/TRAINING.md) describe shared interfaces.
 
 ## Evaluation
 
-The suite passes **270 Python tests** and **14 JavaScript client tests**, covering
-rules/privacy, PPO, evaluation, API behavior, and recovery without repeated bets.
-Run `python -m pytest -q` and, with Node 20+, `node --test tests/web_client.test.mjs`.
+The suite passes **270 Python tests** and **19 JavaScript tests**, covering
+rules/privacy, PPO, API behavior, safe recovery, and static deployment/proxy routing.
+Run `python -m pytest -q` and, with Node 20+,
+`node --test tests/web_client.test.mjs tests/web_build.test.mjs`.
 Three GPU/self-play runs completed **91.13 million learner decisions**; training curves and validation
 selection are retained in the [trained-model handoff](docs/OVERNIGHT_TRAINING.md).
 
@@ -64,7 +66,7 @@ GTO Wizard returned an invalid-key error and was skipped; no integration was bui
 
 The environment, agents, parallel self-play PPO, checkpoints, Duke launch tools,
 held-out evaluation, game/session API, responsive frontend, tests, and timing
-scripts are implemented. Render configuration is ready; hosted verification remains pending.
+scripts are implemented. Vercel/Railway configuration is ready; hosted verification remains pending.
 
 ```text
 PPO-poker-bot/

@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-07T06:08:37.289300+00:00",
+  "environment": "Local emulation of generated Vercel rewrites to Linux x86-64 Railway Dockerfile; not public deployment",
+  "backend_port": 8999,
+  "cpu_limit": 1,
+  "memory_limit_bytes": 1073741824,
+  "health": {
+    "status": "ready",
+    "model_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "complete_hands": 5,
+  "state_restore_verified": true,
+  "uncached_api_responses": true,
+  "delete_verified": true,
+  "frontend_files": [
+    "index.html",
+    "static/app.js",
+    "static/client.mjs",
+    "static/style.css"
+  ],
+  "browser_checks": {
+    "static_modules_loaded": true,
+    "real_model_fold_settled": true,
+    "refresh_preserved_session": true,
+    "console_errors": 0
+  },
+  "observed_cgroup_peak_memory_bytes": 261771264,
+  "out_of_memory_events": 0,
+  "dependency_check_passed": true
+}
