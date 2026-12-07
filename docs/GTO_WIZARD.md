@@ -18,7 +18,7 @@ python scripts/benchmark_gto_wizard.py --env-file /path/to/.env --output-dir run
 `--detach` starts an independent session under `caffeinate -is`; keep the Mac
 plugged in, lid open, and online. Read `progress.json` for current counts,
 heartbeat, PID, retry count, and ETA. `runner.log` records failures and progress;
-`launcher.pid` identifies caffeinate. The same command without `--detach` runs
+`launcher.pid` identifies the detached launch process. The same command without `--detach` runs
 in the foreground. Send SIGTERM to the Python PID in `progress.json` to stop
 starting hands and drain active hands. Resume with the same settings and directory.
 
