@@ -1,0 +1,76 @@
+{
+  "environment": "Docker Linux x86-64 under emulation on Apple M3 Pro; not an actual Render deployment",
+  "python": "3.12.12",
+  "cpu_limit": 0.1,
+  "memory_limit_bytes": 536870912,
+  "cgroup_peak_memory_bytes": 317517824,
+  "memory_events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0"
+  ],
+  "benchmark_startup_deadline_seconds": 180,
+  "benchmark": {
+    "recorded_at_utc": "2026-12-07T04:49:23.283808+00:00",
+    "hardware": {
+      "platform": "Linux-6.10.14-linuxkit-x86_64-with-glibc2.36",
+      "machine": "x86_64",
+      "cpu_model": "x86_64",
+      "logical_cpus": 11
+    },
+    "python": "3.12.12",
+    "library_versions": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.3.5",
+      "pokerkit": "0.7.8",
+      "fastapi": "0.165.2",
+      "uvicorn": "0.55.0"
+    },
+    "model_sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+    "device": "cpu",
+    "torch_threads": 1,
+    "backend_processes": 1,
+    "backend_peak_rss_bytes": 360263680,
+    "workload": "loopback HTTP/1.1 with connection reuse; human check/calls; new hand after termination",
+    "measurement": "warm request serialization, server game progression/inference, transfer and response decoding; excludes session creation",
+    "results": [
+      {
+        "concurrent_sessions": 1,
+        "warmup_operations_per_session": 5,
+        "latency": {
+          "count": 50,
+          "p50_ms": 195.9753124999679,
+          "p95_ms": 294.9265000000878,
+          "max_ms": 303.11249999999745
+        },
+        "operation_counts": {
+          "action": 43,
+          "new_hand": 7
+        }
+      },
+      {
+        "concurrent_sessions": 10,
+        "warmup_operations_per_session": 5,
+        "latency": {
+          "count": 50,
+          "p50_ms": 2151.437688499982,
+          "p95_ms": 5289.510294000024,
+          "max_ms": 5394.27850200002
+        },
+        "operation_counts": {
+          "action": 40,
+          "new_hand": 10
+        }
+      }
+    ],
+    "policy_inference_including_warmup": {
+      "count": 102,
+      "p50_ms": 2104.2780000000002,
+      "p95_ms": 3599.813,
+      "max_ms": 4003.529
+    }
+  }
+}

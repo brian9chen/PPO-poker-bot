@@ -57,6 +57,16 @@ integration tests, and a localhost HTTP latency/memory benchmark. Tests include
 real-checkpoint hands and controlled folds, all-ins, and ties. No model training,
 frontend, or hosted deployment was performed in this increment.
 
+OpenAI Codex implemented Part 7's browser poker table, session restoration and
+safe request recovery, static asset serving, client tests, and Render Free
+Blueprint/build configuration on December 6, 2026, following the author's approved
+plan. Browser checks used the actual checkpoint for folds, showdown, all-in
+settlement, repeated hands, refresh recovery, and desktop/mobile layouts. Cards,
+styling, and icons use local HTML/CSS/Unicode; no external image assets were used.
+A fresh CPU-only Linux x86-64 build and constrained API workload are recorded in
+`docs/render_validation.json`; this was Docker emulation, not a hosted measurement.
+Public deployment verification remains pending.
+
 ## Project and Course Materials
 
 The project author supplied the poker-agent design and constraints. Repository and submission requirements follow the Duke Intro to Applied Machine Learning final project instructions and rubric supplied by the author.
@@ -70,6 +80,11 @@ The project author supplied the poker-agent design and constraints. Repository a
   informed startup model loading and integration tests.
 - [Uvicorn](https://www.uvicorn.org/), BSD license: single-process ASGI serving.
 - [HTTPX 2](https://pypi.org/project/httpx2/), BSD license: Starlette's HTTP test client.
+- [Render documentation](https://render.com/docs/infrastructure-as-code): Blueprint,
+  Python runtime, health checks, and free-tier configuration. The Linux build uses
+  [PyTorch's CPU wheel index](https://download.pytorch.org/whl/cpu/torch/).
+- [Node.js test runner](https://nodejs.org/api/test.html): dependency-free client
+  behavior tests; Node is not a production dependency.
 - [NumPy 2.3.5](https://numpy.org/), BSD license: batched feature arrays.
 - [PyTorch 2.15.0](https://pytorch.org/), BSD-style license with bundled third-party
   notices: policy/value network, masked categorical probabilities, and automatic

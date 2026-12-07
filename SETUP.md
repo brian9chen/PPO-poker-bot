@@ -30,27 +30,77 @@ Run these commands from the repository root with Python 3.11 or newer available.
 For training/evaluation without API or test dependencies, use
 `python -m pip install -r requirements.txt`. For API serving alone, install `.[api]`.
 Runtime versions are PokerKit 0.7.8, NumPy 2.3.5, PyTorch 2.15.0, and Gymnasium 1.4.0.
-Verified in Python 3.12.12: 269 tests pass with
+Verified in Python 3.12.12: 270 Python tests pass with
 pytest 9.2.0, and `python -m pip check` reports no conflicts.
+The browser client has 14 dependency-free tests: with Node 20+, run
+`node --test tests/web_client.test.mjs`. Node is not needed to serve or play the app.
 
-## Interactive API
+## Play locally
 
 ```sh
 python -m poker_bot.api
 ```
 
-Open `http://127.0.0.1:8000/docs` to create a session, submit legal preset actions
-with the returned revision, and start subsequent hands. The included checkpoint
-loads once on CPU; bot cards remain hidden until showdown. Each hand resets to
-200 BB, while the session keeps cumulative net results.
+Open [the poker table](http://127.0.0.1:8000/), select **Start game**, and use the
+legal action buttons. **Next hand** resets stacks to 200 BB while keeping your
+session result. Refreshing restores the table within the same browser tab. Bot
+cards remain hidden until showdown. The checkpoint loads once on CPU.
+The API explorer remains at `http://127.0.0.1:8000/docs`.
 
 Use `--host 0.0.0.0` when a host requires an external bind address and `--port`
 or `PORT` for its assigned port. The launcher uses one worker because sessions
 are in memory; restarting loses active games. Do not enable URL-bearing access
 logs: session IDs grant access to their game.
 
-Configuration, endpoints, model replacement, latency reproduction, and the
-Part 7 hosting handoff are in [API.md](docs/API.md). No frontend is hosted yet.
+Configuration, endpoints, model replacement, and latency reproduction are in
+[API.md](docs/API.md).
+
+## Render Free deployment
+
+After the Part 7 commits are on GitHub's `main` branch:
+
+1. Sign in to [Render](https://dashboard.render.com/) with GitHub.
+2. Choose **New → Blueprint**, connect this repository, and select `main`.
+3. Keep the default `render.yaml` path. Review that it creates one **Free** Python
+   web service in Virginia, then choose **Deploy Blueprint**.
+4. Wait until the service is Live and open its `onrender.com` URL.
+5. Play several hands and check `/healthz` against the checkpoint hash in
+   [API.md](docs/API.md). Add the verified public URL to the README only after
+   checking the hosted app.
+
+The Blueprint sets Python 3.12.12, the build/start commands, model path/hash,
+health check, one Torch thread, and a ten-session cap. No credentials or manual
+environment values are needed. Pushes to `main` automatically redeploy the service;
+run the tests first. [Render Blueprint instructions](https://render.com/docs/infrastructure-as-code).
+
+`scripts/render_build.sh` installs PyTorch 2.15.0's CPU-only Linux wheel, installs
+`.[api]`, and verifies the checkpoint and web assets. For manual Web Service setup,
+use build command `bash scripts/render_build.sh`, start command
+`python -m poker_bot.api --host 0.0.0.0`, and health check `/healthz`; copy the
+environment settings from `render.yaml`.
+
+Render Free currently provides 0.1 CPU and 512 MB RAM. It sleeps after 15 minutes
+without traffic and takes about a minute to wake. Sessions are held in memory:
+sleep, restart, or redeploy ends them. The client offers a fresh game when a saved
+session has disappeared, and reads current state after a lost action response
+instead of repeating the bet. No keep-alive polling is used.
+[Free-tier limits](https://render.com/docs/free), [compute plans](https://render.com/docs/compute-plans).
+
+[Local Linux verification](docs/render_validation.json) built the same CPU-only
+dependencies in Python 3.12.12 and completed API workloads at one/ten concurrent
+sessions under 0.1 CPU and 512 MiB limits. The cgroup peaked at 302.81 MiB with no
+out-of-memory events. Warm p95 requests were 295 ms and 5.29 seconds respectively.
+This was x86-64 emulation on an M3 Pro, including a benchmark client in the same
+container; it establishes a local resource check, not actual Render performance.
+The benchmark's startup deadline was extended to 180 seconds for this emulated
+CPU-limited run. Free hosting is intended for light demo traffic.
+
+Check deployment logs for `model_ready` with the expected hash and `device=cpu`.
+Application request logs use route templates, status, and timings; raw session
+URLs and private cards are omitted. `/healthz` becomes available after successful
+model loading. Verify host logs, memory, warm response time, and restart recovery
+on the actual service before claiming hosted operational results. The public
+deployment and production-grade rubric claim remain unverified.
 
 ## Fixed-opponent PPO
 

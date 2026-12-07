@@ -3,7 +3,8 @@
 The FastAPI backend plays humans against `models/trained_policy.pt` through the
 same encoder, masked inference, actions, and PokerKit environment used in evaluation.
 The checkpoint is loaded once at startup on CPU. No training or remote service is
-needed. The web interface and hosted deployment remain Part 7.
+needed. The same process serves the poker webpage; Render setup and deployment
+verification steps are in [SETUP.md](../SETUP.md#render-free-deployment).
 
 ## Run
 
@@ -14,7 +15,7 @@ python -m pip install -e '.[api,dev]'
 python -m poker_bot.api
 ```
 
-Open `http://127.0.0.1:8000/docs` for the interactive API client. The server starts
+Open `http://127.0.0.1:8000/` to play, or `/docs` for the API explorer. The server starts
 only if its checkpoint loads successfully. `/healthz` reports the served SHA-256,
 CPU device, and Torch thread count. To bind a hosting interface later, use
 `python -m poker_bot.api --host 0.0.0.0`; `--port` overrides `PORT` (default 8000).
@@ -37,6 +38,7 @@ checkpoint deliberately, update any configured expected hash, and restart.
 
 | Method and path | Request / result |
 |---|---|
+| `GET /` / `GET /static/{asset}` | Poker webpage / local CSS and JavaScript |
 | `GET /healthz` | Readiness and served model identity |
 | `POST /sessions` | No body; create session and first hand (`201`) |
 | `GET /sessions/{session_id}` | Current snapshot; does not advance play |
@@ -98,9 +100,9 @@ excluded; serialization, game progression/inference, transfer, and decoding are 
 | 10 | 15.75 ms | 26.54 ms |
 
 The backend process peaked at 232.45 MiB RSS. These are local measurements on an
-11-logical-CPU machine, not a one-vCPU cloud benchmark. Start hosting evaluation
-with one CPU and 2 GB RAM, a CPU-only Torch installation, HTTPS, and the checkpoint
-included in the release; measure cloud memory and latency before resizing.
+11-logical-CPU machine, not a cloud benchmark. The selected Render Free configuration
+uses 0.1 CPU and 512 MB RAM, a CPU-only Torch installation, and ten sessions. Measure
+actual hosted memory/latency; local timings do not establish free-tier performance.
 
 Sessions live in process memory and expire after inactivity. Run one worker on
 one instance; a restart/deployment loses active sessions. Multiple instances or
