@@ -220,3 +220,16 @@ def test_openapi_documents_public_contract(client):
     }
     assert schema["components"]["schemas"]["ActionRequest"]["additionalProperties"] is False
     assert schema["components"]["schemas"]["SessionView"]["properties"]["bot_cards"]
+
+
+def test_webpage_and_modules_are_served_without_creating_sessions(client):
+    home = client.get("/")
+    assert home.status_code == 200 and "text/html" in home.headers["content-type"]
+    assert '<title>PPO Poker' in home.text
+    assert home.headers["Cache-Control"] == "no-store"
+    for name, content_type in (("style.css", "text/css"), ("app.js", "javascript"), ("client.mjs", "javascript")):
+        response = client.get("/static/" + name)
+        assert response.status_code == 200 and content_type in response.headers["content-type"]
+    assert not client.app.state.sessions._sessions
+    assert client.get("/static/missing.js").status_code == 404
+    assert client.get("/static/%2e%2e/models/trained_policy.pt").status_code == 404

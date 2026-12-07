@@ -2,12 +2,14 @@
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 import logging
+from pathlib import Path
 from time import perf_counter
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 import torch
 
@@ -18,6 +20,7 @@ from .settings import Settings
 from .views import SessionView
 
 logger = logging.getLogger("poker_bot.api")
+WEB_ROOT = Path(__file__).resolve().parents[2] / "web"
 
 
 class RevisionRequest(BaseModel):
@@ -104,6 +107,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Validation details can echo submitted private data or capability URLs.
         return _error(422, "invalid_request", "Invalid request body or parameters.")
 
+    @app.get("/", include_in_schema=False)
+    def index():
+        return FileResponse(WEB_ROOT / "index.html")
+
     @app.get("/healthz", response_model=HealthView)
     def health(request: Request):
         if request.app.state.health is None:
@@ -131,4 +138,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         request.app.state.sessions.delete(session_id)
         return Response(status_code=204)
 
+    app.mount("/static", StaticFiles(directory=WEB_ROOT, check_dir=False), name="static")
     return app

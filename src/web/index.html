@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Generated with OpenAI Codex; see ATTRIBUTION.md. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play heads-up Texas Hold’em against a poker bot trained through self-play.">
+  <meta name="theme-color" content="#101b18">
+  <title>PPO Poker — Heads-up Hold’em</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='33' font-size='36'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♠</span><div><h1>PPO Poker</h1><p>Heads-up Texas Hold’em</p></div></div>
+      <div class="table-rules"><span class="practice-tag">Practice table</span><span>1 / 2 blinds <span class="rule-divider">·</span> 200 BB</span></div>
+    </header>
+
+    <main class="game-layout">
+      <section class="play-area" aria-label="Poker game">
+        <div class="table-toolbar"><span id="hand-label">Your seat is open</span><span id="street-label">No-limit Hold’em</span></div>
+        <div class="table-rail">
+          <div class="table-felt">
+            <div class="seat seat-bot">
+              <div class="seat-identity"><span class="avatar avatar-bot" aria-hidden="true">♠</span><div><div class="player-name">Poker Bot <span id="bot-dealer" class="dealer" hidden aria-label="Dealer">D</span></div><div class="player-stack"><strong id="bot-stack">400</strong> chips</div></div></div>
+              <div id="bot-cards" class="cards bot-cards" aria-label="Bot cards"></div>
+              <span id="bot-bet" class="bet-label">Self-play trained opponent</span>
+            </div>
+
+            <div class="board-area">
+              <div class="pot-display"><span class="pot-label">POT</span><strong id="pot-value">0 <span>chips</span></strong></div>
+              <div id="board-cards" class="cards board-cards" aria-label="Community cards"></div>
+              <div id="table-status" class="table-status">One opponent. A fresh hand. Your move.</div>
+            </div>
+
+            <div class="seat seat-human">
+              <span id="human-bet" class="bet-label">200 BB starting stack</span>
+              <div id="human-cards" class="cards human-cards" aria-label="Your cards"></div>
+              <div class="seat-identity"><span class="avatar avatar-human" aria-hidden="true">Y</span><div><div class="player-name">You <span id="human-dealer" class="dealer" hidden aria-label="Dealer">D</span></div><div class="player-stack"><strong id="human-stack">400</strong> chips</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <section id="controls" class="controls" aria-label="Game controls" aria-busy="false">
+          <div class="controls-heading"><h2 id="decision-title">Take a seat</h2><span id="decision-detail">Play against the trained bot</span></div>
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div id="primary-actions" class="primary-actions"></div>
+          <div id="raise-actions" class="raise-actions"></div>
+          <p id="action-hint" class="action-hint">All amounts are play chips. No account needed.</p>
+        </section>
+      </section>
+
+      <aside class="sidebar" aria-label="Session information">
+        <section class="panel session-panel"><h2>Your session</h2><div class="session-result"><span>Net result</span><strong id="session-result">0 <small>BB</small></strong></div><div class="stat-row"><span>Hands played</span><strong id="hands-played">0</strong></div><p class="panel-note">Each hand starts at 200 BB. Your net result carries across hands.</p></section>
+        <section class="panel history-panel"><div class="panel-heading"><h2>Hand history</h2><span id="history-count">0 actions</span></div><ol id="history" class="history"><li class="history-empty">The action starts when you do.</li></ol></section>
+        <details class="panel about-panel"><summary>About this table</summary><p>The bot learned through PPO self-play. It uses only its own cards and the public table to choose a legal action.</p><p>This free demo can take about a minute to wake. Sleeping or restarting clears active games.</p></details>
+      </aside>
+    </main>
+    <footer class="app-footer"><span>Built to learn the game.</span><span>Heads-up <span aria-hidden="true">·</span> Play chips only</span></footer>
+  </div>
+  <noscript><p class="noscript">Enable JavaScript to play at this table.</p></noscript>
+</body>
+</html>
