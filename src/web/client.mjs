@@ -45,7 +45,7 @@ export class GameClient {
       });
       if (response.status === 204) return null;
       if (!response.headers.get("content-type")?.includes("application/json")) {
-        throw new ApiError(response.status, "connection_error", "The table is waking up or the connection was interrupted.");
+        throw new ApiError(response.status, "connection_error", "The backend is unavailable or the connection was interrupted.");
       }
       const result = await response.json();
       if (!response.ok) {
@@ -54,7 +54,7 @@ export class GameClient {
       return result;
     } catch (error) {
       if (error instanceof ApiError) throw error;
-      throw new ApiError(0, "connection_error", "Connection interrupted. The free server may be waking up.");
+      throw new ApiError(0, "connection_error", "Connection interrupted. Reconnect to check your table.");
     } finally { clearTimeout(timer); }
   }
 

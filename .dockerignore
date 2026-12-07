@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!src/
+!src/**
+!models/
+!models/trained_policy.pt
+!scripts/
+!scripts/build_backend.sh
+**/__pycache__
+**/*.pyc
+**/*.egg-info

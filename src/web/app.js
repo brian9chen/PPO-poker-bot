@@ -118,7 +118,7 @@ function renderControls(view) {
     byId("decision-title").textContent = client.busy ? "Reconnecting…" : "Connection interrupted";
     byId("decision-detail").textContent = "Your last action will not be repeated";
     primary.append(button(client.busy ? "Checking table…" : "Reconnect", () => client.reconnect(), {style: "primary"}));
-    byId("action-hint").textContent = "The free server may need about a minute to wake.";
+    byId("action-hint").textContent = "Reconnect to read the current table before acting again.";
   } else if (!view) {
     byId("decision-title").textContent = "Take a seat";
     byId("decision-detail").textContent = "Play against the trained bot";

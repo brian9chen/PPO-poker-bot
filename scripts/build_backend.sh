@@ -11,7 +11,7 @@ import torch
 from poker_bot.agents import load_policy
 
 if torch.version.cuda is not None:
-    raise RuntimeError("The Render build must use CPU-only PyTorch")
+    raise RuntimeError("The serving build must use CPU-only PyTorch")
 torch.set_num_threads(1)
 for name in ("index.html", "style.css", "app.js", "client.mjs"):
     if not (Path("src/web") / name).is_file():
