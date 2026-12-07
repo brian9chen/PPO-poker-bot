@@ -32,8 +32,11 @@ class PPOConfig:
     validation_interval: int = 50
     validation_hands: int = 2000
     checkpoint_interval: int = 50
+    draw_features: bool = False
 
     def __post_init__(self):
+        if type(self.draw_features) is not bool:
+            raise ValueError("draw_features must be boolean")
         if type(self.seed) is not int or not 0 <= self.seed < 2**63:
             raise ValueError("seed must be an integer in [0, 2**63)")
         for name in ("threads", "updates", "num_envs", "rollout_steps", "epochs", "minibatch_size", "stack_bb",

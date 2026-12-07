@@ -17,6 +17,7 @@ os.environ.setdefault("MKL_NUM_THREADS", "1")
 import torch
 
 from poker_bot.agents import save_policy
+from poker_bot.agents.warm_start import warm_start_policy
 from poker_bot.training import PPOConfig, PPOTrainer, load_training, save_training
 from poker_bot.training.artifacts import atomic_json, save_generation, validate_policy
 
@@ -44,7 +45,10 @@ def _prepare_metrics(path, trainer):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path)
-    parser.add_argument("--resume", type=Path)
+    initialization = parser.add_mutually_exclusive_group()
+    initialization.add_argument("--resume", type=Path)
+    initialization.add_argument("--init-policy", type=Path)
+    parser.add_argument("--draw-features", action="store_true", default=None)
     parser.add_argument("--output-dir", type=Path)
     for name in ("updates", "seed", "threads", "num_envs", "rollout_steps", "epochs", "minibatch_size", "stack_bb",
                  "num_workers", "pool_interval", "pool_size", "validation_interval", "validation_hands", "checkpoint_interval"):
@@ -67,10 +71,20 @@ def main():
             raise ValueError("output directory is not empty; choose a new directory or resume its training_latest.pt")
         config = PPOConfig.from_json(args.config) if args.config else None
         torch.set_num_threads(overrides.get("threads", config.threads if config else 1))
-        trainer = (load_training(args.resume, config=config, **overrides) if args.resume else
-                   PPOTrainer(replace(config or PPOConfig(), **overrides)))
+        provenance = None
+        if args.resume:
+            trainer = load_training(args.resume, config=config, **overrides)
+        else:
+            resolved = replace(config or PPOConfig(), **overrides)
+            agent = None
+            if args.init_policy:
+                agent, provenance = warm_start_policy(args.init_policy, draw_features=resolved.draw_features,
+                                                       seed=resolved.seed, device=resolved.device)
+            trainer = PPOTrainer(resolved, agent=agent)
         torch.set_num_threads(trainer.config.threads)
         output.mkdir(parents=True, exist_ok=True)
+        if provenance is not None:
+            atomic_json(output / "initialization.json", provenance)
         (output / "run_config.json").write_text(json.dumps(trainer.config.to_dict(), indent=2, allow_nan=False) + "\n")
         metadata = {"python": platform.python_version(), "platform": platform.platform(), "torch": str(torch.__version__),
                     "cuda": torch.version.cuda, "optimization_device": str(trainer.agent.device),
@@ -130,7 +144,9 @@ def main():
                     for key, value in trainer.agent.model.state_dict().items()) ** .5
         atomic_json(output / "status.json", {"state": "interrupted" if stopping else "complete",
                     "completed_updates": trainer.completed_updates, "learner_decisions": trainer.learner_decisions,
-                    "elapsed_seconds": perf_counter() - started, "parameter_change_l2_this_invocation": delta})
+                    "elapsed_seconds": perf_counter() - started, "parameter_change_l2_this_invocation": delta,
+                    "draw_input_weights_l2": trainer.agent.model.trunk[0].weight[:, -2:].detach().norm().item()
+                    if trainer.config.draw_features else None})
     except (OSError, ValueError, RuntimeError, TypeError) as error:
         parser.error(str(error))
     finally:

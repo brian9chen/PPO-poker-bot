@@ -3,7 +3,7 @@ import numpy as np
 import torch
 from time import perf_counter
 
-from poker_bot.agents import PolicyAgent
+from poker_bot.agents import EncoderConfig, PolicyAgent
 from poker_bot.env import GameConfig
 from poker_bot.env.gymnasium import PokerGymEnv
 
@@ -26,7 +26,10 @@ def _return_summary(outcomes):
 class PPOTrainer:
     def __init__(self, config: PPOConfig, *, agent: PolicyAgent | None = None):
         self.config = config
-        self.agent = agent or PolicyAgent.untrained(seed=config.seed, model_seed=config.seed, device=config.device)
+        self.agent = agent or PolicyAgent.untrained(seed=config.seed, model_seed=config.seed, device=config.device,
+                                                   encoder_config=EncoderConfig(draw_features=config.draw_features))
+        if self.agent.encoder.config.draw_features != config.draw_features:
+            raise ValueError("policy draw features do not match training configuration")
         if self.agent.deterministic or self.agent.device != torch.device(config.device):
             raise ValueError("training requires a stochastic agent on the configured device")
         self.optimizer = torch.optim.Adam(self.agent.model.parameters(), lr=config.learning_rate, eps=config.adam_epsilon)

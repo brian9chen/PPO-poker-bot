@@ -25,6 +25,8 @@ case "$MODE" in
     --output-dir "$ROOT/runs/pilot-${SLURM_JOB_ID}" "$@" ;;
   train) srun --cpu-bind=cores "$PY" scripts/train.py --config configs/ppo_self_play.json --validate \
     --seed "${SLURM_ARRAY_TASK_ID:-0}" --output-dir "$ROOT/runs/main-${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}/seed-${SLURM_ARRAY_TASK_ID:-0}" "$@" ;;
+  warmstart) srun --cpu-bind=cores "$PY" scripts/train.py --config configs/ppo_draw_warmstart.json --validate \
+    --output-dir "$ROOT/runs/draw-warmstart-${SLURM_JOB_ID}" "$@" ;;
   resume) srun --cpu-bind=cores "$PY" scripts/train.py --validate "$@" ;;
   *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
