@@ -4,6 +4,8 @@ import torch
 from time import perf_counter
 
 from poker_bot.agents import EncoderConfig, PolicyAgent
+from poker_bot.agents.network import ModelConfig
+from poker_bot.agents.encoding import ObservationEncoder
 from poker_bot.env import GameConfig
 from poker_bot.env.gymnasium import PokerGymEnv
 
@@ -26,10 +28,14 @@ def _return_summary(outcomes):
 class PPOTrainer:
     def __init__(self, config: PPOConfig, *, agent: PolicyAgent | None = None):
         self.config = config
+        encoder_config = EncoderConfig(draw_features=config.draw_features, strength_features=config.strength_features)
         self.agent = agent or PolicyAgent.untrained(seed=config.seed, model_seed=config.seed, device=config.device,
-                                                   encoder_config=EncoderConfig(draw_features=config.draw_features))
-        if self.agent.encoder.config.draw_features != config.draw_features:
-            raise ValueError("policy draw features do not match training configuration")
+            encoder_config=encoder_config, model_config=ModelConfig(input_dim=ObservationEncoder(encoder_config).input_dim,
+                separate_value_network=config.separate_value_network))
+        if self.agent.encoder.config != encoder_config:
+            raise ValueError("policy features do not match training configuration")
+        if self.agent.model.config.separate_value_network != config.separate_value_network:
+            raise ValueError("policy value network does not match training configuration")
         if self.agent.deterministic or self.agent.device != torch.device(config.device):
             raise ValueError("training requires a stochastic agent on the configured device")
         self.optimizer = torch.optim.Adam(self.agent.model.parameters(), lr=config.learning_rate, eps=config.adam_epsilon)
@@ -52,7 +58,8 @@ class PPOTrainer:
             raise RuntimeError("target update count has already been reached")
         rollout = (self.collector.collect(_policy_payload(self.agent), self.pool.entries if self.pool else [])
                    if self.collector else collect_rollout(self.agent, self.envs, self.config.rollout_steps,
-                                                         gamma=self.config.gamma, gae_lambda=self.config.gae_lambda))
+                                                         gamma=self.config.gamma, gae_lambda=self.config.gae_lambda,
+                                                         reward_scale=self.config.reward_scale))
         metrics = update_ppo(self.agent.model, self.optimizer, rollout.batch, self.config, self.shuffle_rng)
         self.completed_updates += 1
         self.learner_decisions += len(rollout.batch)

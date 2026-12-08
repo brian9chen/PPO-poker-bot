@@ -54,11 +54,11 @@ def validate_policy(agent, config, update):
     payload = _policy_payload(agent)
     results = {}
     for index, (name, opponent) in enumerate((("heuristic", HeuristicAgent()), ("random", RandomAgent(10_100_002)))):
-        candidate = _policy_from_payload(payload, seed=10_000_001 + index)
-        report = run_match(candidate, opponent, hands=config.validation_hands, seed=10_000_000 + index * 100_000,
+        candidate = _policy_from_payload(payload, seed=config.validation_seed + 1 + index)
+        report = run_match(candidate, opponent, hands=config.validation_hands, seed=config.validation_seed + index * 100_000,
                            config=GameConfig(starting_stacks=(2 * config.stack_bb,) * 2))
         # Pair-level returns support uncertainty estimates without retaining game states.
         pairs = [sum(row["a_return_bb"] for row in report["hands"][offset:offset + 2]) / 2
                  for offset in range(0, config.validation_hands, 2)]
         results[name] = {**report["summary"]["a"], "pair_mean_returns_bb": pairs}
-    return {"update": update, "opponents": results, "seed": 10_000_000, "stack_bb": config.stack_bb}
+    return {"update": update, "opponents": results, "seed": config.validation_seed, "stack_bb": config.stack_bb}

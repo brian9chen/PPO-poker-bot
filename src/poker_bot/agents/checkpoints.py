@@ -90,7 +90,7 @@ def _policy_from_payload(
         raise ValueError("malformed policy checkpoint: missing required metadata or state_dict")
     if type(payload["format_version"]) is not int or payload["format_version"] != CHECKPOINT_FORMAT_VERSION:
         raise ValueError(f"unsupported checkpoint format: expected {CHECKPOINT_FORMAT_VERSION}")
-    if payload["schemas"] not in (_SCHEMAS, {**_SCHEMAS, "encoder": 2}):
+    if payload["schemas"] not in tuple({**_SCHEMAS, "encoder": n} for n in (1, 2, 3)):
         raise ValueError(f"incompatible checkpoint schemas: expected {_SCHEMAS}, got {payload['schemas']}")
     try:
         encoder = ObservationEncoder(EncoderConfig(**payload["encoder"]["config"]))

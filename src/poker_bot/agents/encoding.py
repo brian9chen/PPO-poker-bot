@@ -9,6 +9,7 @@ from poker_bot.env import Observation
 
 from .base import validate_decision
 from .draws import draw_features
+from .strength import STRENGTH_NAMES, strength_features
 
 ENCODER_SCHEMA_VERSION = 1
 _KINDS = ("blind", "fold", "check", "call", "bet", "raise")
@@ -27,10 +28,13 @@ class EncoderConfig:
     history_length: int = 16
     chip_scale_bb: float = 200.0
     draw_features: bool = False
+    strength_features: bool = False
 
     def __post_init__(self) -> None:
         if type(self.draw_features) is not bool:
             raise ValueError("draw_features must be boolean")
+        if type(self.strength_features) is not bool:
+            raise ValueError("strength_features must be boolean")
         if type(self.history_length) is not int or self.history_length <= 0:
             raise ValueError("history_length must be a positive integer")
         if (
@@ -58,6 +62,7 @@ class ObservationEncoder:
             *(f"street_{street}_{field}" for street in range(4)
               for field in ("own_invested", "other_invested", "own_aggression", "other_aggression")),
             *(("flush_draw", "straight_draw_outs") if self.config.draw_features else ()),
+            *(STRENGTH_NAMES if self.config.strength_features else ()),
         )
 
     @property
@@ -66,6 +71,8 @@ class ObservationEncoder:
 
     @property
     def schema_version(self) -> int:
+        if self.config.strength_features:
+            return 3
         return 2 if self.config.draw_features else ENCODER_SCHEMA_VERSION
 
     @property
@@ -73,6 +80,8 @@ class ObservationEncoder:
         config = asdict(self.config)
         if not self.config.draw_features:
             config.pop("draw_features")
+        if not self.config.strength_features:
+            config.pop("strength_features")
         return {
             "schema_version": self.schema_version, "config": config,
             "feature_names": list(self.feature_names), "input_dim": self.input_dim,
@@ -118,7 +127,10 @@ class ObservationEncoder:
                 if record.kind in ("bet", "raise"):
                     summary[record.street, 2 + relative] += 0.1
             if self.config.draw_features:
-                vector[-2:] = draw_features(observation.hole_cards, observation.board_cards, observation.street)
+                vector[history_end + 16:history_end + 18] = draw_features(
+                    observation.hole_cards, observation.board_cards, observation.street)
+            if self.config.strength_features:
+                vector[-len(STRENGTH_NAMES):] = strength_features(observation.hole_cards, observation.board_cards)
         if not np.isfinite(features).all():
             raise ValueError("encoded features must be finite")
         return EncodedBatch(features, masks)

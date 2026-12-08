@@ -77,3 +77,23 @@ class HeuristicAgent:
         if observation.call_amount == 0 or (strength >= 1 and observation.pot_odds <= 0.25):
             return int(Action.CHECK_CALL)
         return int(Action.FOLD if mask[Action.FOLD] else Action.CHECK_CALL)
+
+
+class LooseAgent:
+    """Loose, mostly passive training opponent with occasional value raises."""
+    def __init__(self, seed=0):
+        self.seed = seed
+        self._rng = Random(seed)
+
+    @property
+    def metadata(self):
+        return {"type": "loose", "seed": self.seed, "rules_version": 1}
+
+    def act(self, observation):
+        validate_decision(observation)
+        strength = HeuristicAgent.strength(observation)
+        if strength == 2 and self._rng.random() < .25:
+            return HeuristicAgent().act(observation)
+        if observation.call_amount and strength == 0 and observation.pot_odds > .4 and self._rng.random() < .5:
+            return int(Action.FOLD)
+        return int(Action.CHECK_CALL)

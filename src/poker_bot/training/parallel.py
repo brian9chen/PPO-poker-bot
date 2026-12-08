@@ -50,7 +50,7 @@ class _Worker:
     def __init__(self, config, index, policy, state):
         self.config = config
         self.agent = _policy_from_payload(policy, seed=(config.seed ^ 0xC011EC7) + index)
-        self.sampler = OpponentSampler()
+        self.sampler = OpponentSampler(config.opponent_mix)
         self.envs = []
         seeds = np.random.SeedSequence(config.seed).spawn(config.num_envs)
         count = config.num_envs // config.num_workers
@@ -72,7 +72,8 @@ class _Worker:
         self.agent.model.load_state_dict(policy["state_dict"])
         self.sampler.sync(entries)
         result = collect_rollout(self.agent, self.envs, target,
-                                 gamma=self.config.gamma, gae_lambda=self.config.gae_lambda)
+                                 gamma=self.config.gamma, gae_lambda=self.config.gae_lambda,
+                                 reward_scale=self.config.reward_scale)
         state = {"sampling": self.agent._rng.get_state(),
                  "environments": [env.boundary_state() for env in self.envs]}
         stats = {**result.timings, "opponent_inference_seconds": self.sampler.seconds,

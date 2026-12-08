@@ -5,7 +5,8 @@ from time import perf_counter
 
 import numpy as np
 
-from poker_bot.agents import HeuristicAgent
+from poker_bot.agents import HeuristicAgent, RandomAgent, PolicyAgent
+from poker_bot.agents.baselines import LooseAgent
 from poker_bot.agents.checkpoints import _policy_from_payload, _policy_payload
 
 
@@ -34,7 +35,10 @@ class OpponentPool:
 
 
 class OpponentSampler:
-    def __init__(self):
+    def __init__(self, profile="legacy"):
+        if profile not in ("legacy", "recovery"):
+            raise ValueError("unknown opponent mixture")
+        self.profile = profile
         self.entries = []
         self.cache = {}
         self.seconds = 0.0
@@ -50,12 +54,20 @@ class OpponentSampler:
     def __call__(self, seed):
         rng = np.random.default_rng(seed)
         draw = rng.random()
-        if draw < .2:
+        if self.profile == "recovery" and draw < .8:
+            if draw < .3:
+                agent, identifier = HeuristicAgent(), "heuristic"
+            elif draw < .55:
+                agent, identifier = RandomAgent(seed), "random"
+            else:
+                agent, identifier = LooseAgent(seed), "loose"
+        elif self.profile == "legacy" and draw < .2:
             agent = HeuristicAgent()
             identifier = "heuristic"
         else:
             entries = self.entries[:-1]
-            entry = (self.entries[-1] if draw < .6 or not entries else entries[int(rng.integers(len(entries)))])
+            threshold = .95 if self.profile == "recovery" else .6
+            entry = (self.entries[-1] if draw < threshold or not entries else entries[int(rng.integers(len(entries)))])
             identifier = entry["id"]
             if identifier not in self.cache:
                 self.cache[identifier] = _policy_from_payload(entry["policy"])
@@ -73,7 +85,7 @@ class _TimedOpponent:
 
     def act(self, observation):
         started = perf_counter()
-        if hasattr(self.agent, "_rng"):
+        if isinstance(self.agent, PolicyAgent):
             self.agent._rng = self.rng
         result = self.agent.act(observation)
         self.sampler.seconds += perf_counter() - started

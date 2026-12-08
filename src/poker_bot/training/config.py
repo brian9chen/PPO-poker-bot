@@ -33,10 +33,22 @@ class PPOConfig:
     validation_hands: int = 2000
     checkpoint_interval: int = 50
     draw_features: bool = False
+    strength_features: bool = False
+    separate_value_network: bool = False
+    reward_scale: float = 1.0
+    opponent_mix: str = "legacy"
+    validation_seed: int = 10_000_000
 
     def __post_init__(self):
         if type(self.draw_features) is not bool:
             raise ValueError("draw_features must be boolean")
+        for name in ("strength_features", "separate_value_network"):
+            if type(getattr(self, name)) is not bool:
+                raise ValueError(f"{name} must be boolean")
+        if self.opponent_mix not in ("legacy", "recovery"):
+            raise ValueError("opponent_mix must be legacy or recovery")
+        if type(self.validation_seed) is not int or self.validation_seed < 0:
+            raise ValueError("validation_seed must be a nonnegative integer")
         if type(self.seed) is not int or not 0 <= self.seed < 2**63:
             raise ValueError("seed must be an integer in [0, 2**63)")
         for name in ("threads", "updates", "num_envs", "rollout_steps", "epochs", "minibatch_size", "stack_bb",
@@ -45,7 +57,7 @@ class PPOConfig:
             if type(getattr(self, name)) is not int or getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be a positive integer")
         for name in ("gamma", "gae_lambda", "learning_rate", "adam_epsilon", "clip_range",
-                     "value_coefficient", "entropy_coefficient", "max_grad_norm"):
+                     "value_coefficient", "entropy_coefficient", "max_grad_norm", "reward_scale"):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, (float, int)) or not math.isfinite(value):
                 raise ValueError(f"{name} must be finite")

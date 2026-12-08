@@ -63,7 +63,8 @@ def _bootstrap(agent, observation):
     return float(value.item())
 
 
-def collect_rollout(agent: PolicyAgent, envs, target_steps: int, *, gamma=1.0, gae_lambda=0.95) -> CollectedRollout:
+def collect_rollout(agent: PolicyAgent, envs, target_steps: int, *, gamma=1.0, gae_lambda=0.95,
+                    reward_scale=1.0) -> CollectedRollout:
     """Collect complete learner trajectories, draining active hands after the target."""
     if not envs or type(target_steps) is not int or target_steps <= 0:
         raise ValueError("collection needs environments and a positive step target")
@@ -99,7 +100,7 @@ def collect_rollout(agent: PolicyAgent, envs, target_steps: int, *, gamma=1.0, g
                 "features": encoded.features[row].copy(), "masks": encoded.masks[row].copy(),
                 "actions": int(inference.actions[row]),
                 "old_log_probabilities": float(inference.log_probabilities[row]),
-                "old_values": float(inference.values[row]), "rewards": float(reward),
+                "old_values": float(inference.values[row]), "rewards": float(reward) * reward_scale,
                 "terminated": bool(terminated), "truncated": bool(truncated),
             })
             steps += 1

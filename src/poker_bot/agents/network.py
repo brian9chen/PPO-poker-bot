@@ -12,8 +12,11 @@ class ModelConfig:
     input_dim: int = 388
     hidden_sizes: tuple[int, ...] = (128, 128)
     action_dim: int = 9
+    separate_value_network: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.separate_value_network) is not bool:
+            raise ValueError("separate_value_network must be boolean")
         if type(self.input_dim) is not int or self.input_dim <= 0:
             raise ValueError("input_dim must be a positive integer")
         if (
@@ -57,6 +60,16 @@ class ActorCritic(nn.Module):
             layers.extend((layer, nn.Tanh()))
             width = next_width
         self.trunk = nn.Sequential(*layers)
+        if self.config.separate_value_network:
+            value_layers = []
+            value_width = self.config.input_dim
+            for next_width in self.config.hidden_sizes:
+                layer = nn.Linear(value_width, next_width)
+                nn.init.orthogonal_(layer.weight, gain=math.sqrt(2))
+                nn.init.zeros_(layer.bias)
+                value_layers.extend((layer, nn.Tanh()))
+                value_width = next_width
+            self.value_trunk = nn.Sequential(*value_layers)
         self.policy_head = nn.Linear(width, self.config.action_dim)
         self.value_head = nn.Linear(width, 1)
         nn.init.orthogonal_(self.policy_head.weight, gain=0.01)
@@ -75,7 +88,15 @@ class ActorCritic(nn.Module):
         if features.ndim != 2 or features.shape[0] == 0 or features.shape[1] != self.config.input_dim:
             raise ValueError(f"features must have shape [nonempty batch, {self.config.input_dim}]")
         shared = self.trunk(features)
-        return self.policy_head(shared), self.value_head(shared).squeeze(-1)
+        value_features = self.value_trunk(features) if self.config.separate_value_network else shared
+        return self.policy_head(shared), self.value_head(value_features).squeeze(-1)
+
+    def actor_parameters(self):
+        return tuple(self.trunk.parameters()) + tuple(self.policy_head.parameters())
+
+    def critic_parameters(self):
+        trunk = self.value_trunk if self.config.separate_value_network else self.trunk
+        return tuple(trunk.parameters()) + tuple(self.value_head.parameters())
 
     def evaluate_actions(
         self, features: torch.Tensor, masks: torch.Tensor, actions: torch.Tensor
