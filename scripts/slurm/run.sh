@@ -12,6 +12,8 @@ PY="$ROOT/envs/train/bin/python"
 MODE=$1
 shift
 case "$MODE" in
+  recovery) srun --cpu-bind=cores "$PY" scripts/recovery_job.py \
+    --output-dir "$ROOT/runs/recovery-${SLURM_JOB_ID}" "$@" ;;
   evaluate)
     EVAL_ARGS=()
     if [[ -n ${SLURM_ARRAY_TASK_ID:-} ]]; then

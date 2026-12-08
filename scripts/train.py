@@ -146,6 +146,9 @@ def main():
                     "completed_updates": trainer.completed_updates, "learner_decisions": trainer.learner_decisions,
                     "elapsed_seconds": perf_counter() - started, "parameter_change_l2_this_invocation": delta,
                     "draw_input_weights_l2": trainer.agent.model.trunk[0].weight[:, -2:].detach().norm().item()
+                    if trainer.config.draw_features and not trainer.config.strength_features else
+                    trainer.agent.model.trunk[0].weight[:, [trainer.agent.encoder.feature_names.index(name)
+                        for name in ("flush_draw", "straight_draw_outs")]].detach().norm().item()
                     if trainer.config.draw_features else None})
     except (OSError, ValueError, RuntimeError, TypeError) as error:
         parser.error(str(error))

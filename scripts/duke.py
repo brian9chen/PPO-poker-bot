@@ -54,7 +54,7 @@ def main():
     evaluation.add_argument("--pilot", action="store_true")
     evaluation.add_argument("--minutes", type=int, default=10)
     evaluation.add_argument("--test-only", action="store_true")
-    for name in ("setup", "smoke", "benchmark", "pilot", "train", "resume", "warmstart"):
+    for name in ("setup", "smoke", "benchmark", "pilot", "train", "resume", "warmstart", "recovery"):
         item = sub.add_parser(name)
         item.add_argument("--workers", type=int, default=16)
         item.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
@@ -63,6 +63,9 @@ def main():
         item.add_argument("--updates", type=int)
         item.add_argument("--checkpoint")
         item.add_argument("--test-only", action="store_true")
+        if name == "recovery":
+            item.add_argument("--bootstrap", action="store_true")
+            item.add_argument("--seed", type=int, default=42)
     fetch = sub.add_parser("fetch")
     fetch.add_argument("run", help="path relative to remote runs/")
     fetch.add_argument("--output", type=Path)
@@ -131,7 +134,11 @@ def main():
         command.append("scripts/slurm/setup.sh")
     else:
         command += ["scripts/slurm/run.sh", args.command]
-        if args.command in ("pilot", "train", "resume", "warmstart"):
+        if args.command in ("pilot", "train", "resume", "warmstart", "recovery"):
+            if args.command == "recovery":
+                command += ["--seed", str(args.seed)]
+                if args.bootstrap:
+                    command.append("--bootstrap")
             if args.command == "warmstart":
                 checkpoint = args.checkpoint or "models/trained_policy.pt"
                 if Path(checkpoint).is_absolute() or ".." in Path(checkpoint).parts or checkpoint not in state["files"]:
