@@ -15,7 +15,9 @@ from poker_bot.training.artifacts import atomic_json
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output-dir", type=Path, required=True)
-    p.add_argument("--bootstrap", action="store_true")
+    initialization = p.add_mutually_exclusive_group()
+    initialization.add_argument("--bootstrap", action="store_true")
+    initialization.add_argument("--init-policy", type=Path)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--updates", type=int, default=100)
     p.add_argument("--num-workers", type=int, default=16)
@@ -30,7 +32,7 @@ def main():
     def run(arguments):
         commands.append([sys.executable, *map(str, arguments)])
         subprocess.run(commands[-1], check=True)
-    init = []
+    init = ["--init-policy", args.init_policy] if args.init_policy else []
     if args.bootstrap:
         bootstrap = args.output_dir / "bootstrap"
         run(["scripts/bootstrap_policy.py", "--output-dir", bootstrap, "--workers", args.num_workers,
@@ -49,7 +51,8 @@ def main():
              "--device", args.device, "--validate"])
     run(["scripts/policy_health.py", training / "policy_latest.pt", "--output", training / "health.json"])
     atomic_json(args.output_dir / "recovery.json", {"bootstrap": args.bootstrap, "seed": args.seed,
-        "updates": args.updates, "commands": commands, "original_policy_in_pool": False})
+        "updates": args.updates, "commands": commands,
+        "init_policy": str(args.init_policy) if args.init_policy else None})
 
 
 if __name__ == "__main__":

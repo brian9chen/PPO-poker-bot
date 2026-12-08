@@ -140,6 +140,8 @@ def main():
         if args.command in ("pilot", "train", "resume", "warmstart", "recovery"):
             if args.command == "recovery":
                 command += ["--seed", str(args.seed), "--config", args.config]
+                if args.checkpoint:
+                    command += ["--init-policy", args.checkpoint]
                 if args.bootstrap:
                     command.append("--bootstrap")
                 if args.grouped_prior:
