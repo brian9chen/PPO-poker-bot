@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
 """Run a fresh recovery pilot, with an optional supervised start and resume smoke."""
 import argparse
 import json

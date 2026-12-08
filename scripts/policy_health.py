@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
 """Public-information counterfactual probes; diagnostics, not solver labels."""
 import argparse
 from dataclasses import replace

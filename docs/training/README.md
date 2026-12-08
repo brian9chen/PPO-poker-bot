@@ -2,9 +2,12 @@
 
 The ready-to-load model is [`models/trained_policy.pt`](../../models/trained_policy.pt), with [metadata](../../models/trained_policy.json). It is seed 1, update 250, after 8,239,474 learner decisions. It is an earlier validation-selected checkpoint, not the final update.
 
+The [recovery experiment](RECOVERY.md) investigates weak card sensitivity and
+critic interference using fresh policies; its pilots do not replace this model.
+
 ## Completed training
 
-Three independent 200 BB self-play runs completed 916 updates each: **91,125,822 learner decisions total**. All updates had finite losses/gradients; Slurm reported successful completion. CPU workers collected experience and CUDA performed PPO updates. No extra training experiment was launched.
+Three independent 200 BB self-play runs completed 916 updates each: **91,125,822 learner decisions total**. All updates had finite losses/gradients; Slurm reported successful completion. CPU workers collected experience and CUDA performed PPO updates.
 
 | Seed | Learner decisions | Training minutes | Peak job memory (GiB) |
 |---|---:|---:|---:|

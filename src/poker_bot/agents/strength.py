@@ -1,3 +1,4 @@
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
 """Bounded, deterministic features derived exclusively from visible cards."""
 from functools import lru_cache
 

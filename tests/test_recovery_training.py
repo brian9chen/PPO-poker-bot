@@ -1,3 +1,4 @@
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
 from dataclasses import replace
 
 import numpy as np

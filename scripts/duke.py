@@ -60,6 +60,7 @@ def main():
         item.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
         item.add_argument("--gpu-type", default="a5000")
         item.add_argument("--hours", type=int, default=2 if name != "train" else 8)
+        item.add_argument("--memory-gb", type=int, default=32)
         item.add_argument("--updates", type=int)
         item.add_argument("--checkpoint")
         item.add_argument("--test-only", action="store_true")
@@ -116,12 +117,12 @@ def main():
             command.append("--pilot")
         print(remote(args.host, command))
         return
-    if args.workers < 1 or args.hours < 1:
-        parser.error("workers and hours must be positive")
+    if args.workers < 1 or args.hours < 1 or args.memory_gb < 1:
+        parser.error("workers, memory, and hours must be positive")
     gpu = args.device == "cuda" or args.command in ("setup", "smoke", "benchmark", "pilot")
     command = ["sbatch", "--test-only" if args.test_only else "--parsable", "--chdir", release,
                "--job-name", f"poker-{args.command}", "--partition", "compsci-gpu" if gpu else "compsci",
-               "--nodes=1", "--ntasks=1", f"--cpus-per-task={max(4, args.workers + 1)}", "--mem=32G",
+               "--nodes=1", "--ntasks=1", f"--cpus-per-task={max(4, args.workers + 1)}", f"--mem={args.memory_gb}G",
                f"--time={args.hours}:00:00", "--signal=USR1@180", f"--output={root}/logs/{args.command}-%A_%a.log",
                f"--export=ALL,POKER_ROOT={root}"]
     if gpu:

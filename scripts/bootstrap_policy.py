@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
 """Learn a visible-card heuristic before PPO; no existing policy weights are used."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor

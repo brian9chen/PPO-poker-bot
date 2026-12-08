@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with OpenAI Codex; see ATTRIBUTION.md.
 """Compare on-policy actor/critic gradient contributions before clipping."""
 import argparse
 from dataclasses import asdict
