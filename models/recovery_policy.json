@@ -1,0 +1,40 @@
+{
+  "policy_file": "recovery_policy.pt",
+  "sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5",
+  "parent_training_job": 14142501,
+  "parent_update": 50,
+  "calibration_job": 14142832,
+  "calibration_seed": 43,
+  "selected_calibration_update": 10,
+  "parent_learner_decisions": 1652726,
+  "calibration_learner_decisions": 330230,
+  "total_ppo_decisions_contributing_to_weights": 1982956,
+  "supervised_observations": 100000,
+  "supervised_epochs": 12,
+  "teacher": "project HeuristicAgent, rules_version 1",
+  "initialization": "fresh weights, heuristic supervision, self-play PPO, then short heuristic calibration",
+  "original_weights_used_for_initialization": false,
+  "original_in_opponent_pool": false,
+  "model_config": {
+    "input_dim": 410,
+    "hidden_sizes": [
+      128,
+      128
+    ],
+    "action_dim": 9,
+    "separate_value_network": true
+  },
+  "parameter_count": 139530,
+  "policy_format": 1,
+  "observation_schema": 1,
+  "action_schema": 1,
+  "encoder_schema": 3,
+  "input_dim": 410,
+  "stack_bb": 200,
+  "reward_scale": 0.01,
+  "value_prediction_units": "100 BB",
+  "selection": "First checkpoint confirmed to improve both baseline means with positive paired 95% intervals, while retaining card/board sensitivity and meaningful calling",
+  "final_testing": "Frozen candidate; 50000 hands/opponent/policy, 25000 paired deals, 200000 hands total",
+  "final_results": "docs/training/data/recovery_results.json",
+  "deployment": "Use compatible code, POKER_MODEL_PATH=models/recovery_policy.pt, and the matching POKER_MODEL_SHA256."
+}

@@ -1,0 +1,334 @@
+{
+  "original": {
+    "checkpoint": {
+      "path": "models/trained_policy.pt",
+      "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+      "format_version": 1
+    },
+    "purpose": "Counterfactual validation diagnostics; not optimal-action labels",
+    "board": "Qh7c2d",
+    "rows": [
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "set",
+        "pot_odds": 0.16666666666666666,
+        "fold": 0.47508373856544495,
+        "call": 0.00028048441163264215,
+        "raise": 0.5246356725692749,
+        "entropy": 0.7711414694786072
+      },
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "top_pair",
+        "pot_odds": 0.16666666666666666,
+        "fold": 0.45054957270622253,
+        "call": 0.00026416548644192517,
+        "raise": 0.5491861701011658,
+        "entropy": 0.7671775221824646
+      },
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "underpair",
+        "pot_odds": 0.16666666666666666,
+        "fold": 0.47926783561706543,
+        "call": 0.00028248969465494156,
+        "raise": 0.5204496383666992,
+        "entropy": 0.7713602781295776
+      },
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "air",
+        "pot_odds": 0.16666666666666666,
+        "fold": 0.41639432311058044,
+        "call": 0.00026904995320364833,
+        "raise": 0.5833365321159363,
+        "entropy": 0.7618653178215027
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "set",
+        "pot_odds": 0.25,
+        "fold": 0.9809808731079102,
+        "call": 0.0004082538653165102,
+        "raise": 0.01861080899834633,
+        "entropy": 0.09723116457462311
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "top_pair",
+        "pot_odds": 0.25,
+        "fold": 0.9816821813583374,
+        "call": 0.0004020777705591172,
+        "raise": 0.017915688455104828,
+        "entropy": 0.09438273310661316
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "underpair",
+        "pot_odds": 0.25,
+        "fold": 0.979988694190979,
+        "call": 0.00042210088577121496,
+        "raise": 0.019589245319366455,
+        "entropy": 0.10123603045940399
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "air",
+        "pot_odds": 0.25,
+        "fold": 0.9771397709846497,
+        "call": 0.00045487761963158846,
+        "raise": 0.022405341267585754,
+        "entropy": 0.11243095248937607
+      },
+      {
+        "bet_size": "POT",
+        "hand": "set",
+        "pot_odds": 0.3333333333333333,
+        "fold": 0.9832958579063416,
+        "call": 0.00037900643656030297,
+        "raise": 0.01632528193295002,
+        "entropy": 0.08768923580646515
+      },
+      {
+        "bet_size": "POT",
+        "hand": "top_pair",
+        "pot_odds": 0.3333333333333333,
+        "fold": 0.9840174317359924,
+        "call": 0.00037349388003349304,
+        "raise": 0.0156090147793293,
+        "entropy": 0.084662064909935
+      },
+      {
+        "bet_size": "POT",
+        "hand": "underpair",
+        "pot_odds": 0.3333333333333333,
+        "fold": 0.9821029901504517,
+        "call": 0.00039628526428714395,
+        "raise": 0.01750084199011326,
+        "entropy": 0.09265543520450592
+      },
+      {
+        "bet_size": "POT",
+        "hand": "air",
+        "pot_odds": 0.3333333333333333,
+        "fold": 0.978845477104187,
+        "call": 0.0004358974692877382,
+        "raise": 0.020718537271022797,
+        "entropy": 0.1057775616645813
+      }
+    ],
+    "mean_air_minus_set_fold_probability": -0.022326966126759846,
+    "mean_set_fold_probability": 0.8131201565265656,
+    "mean_top_pair_continue_probability": 0.1945836047331492,
+    "same_hole_different_boards": [
+      {
+        "case": "set",
+        "hole": "QdQs",
+        "board": "Qh7c2d",
+        "fold": 0.9832958579063416,
+        "call": 0.00037900591269135475,
+        "raise": 0.016325272619724274
+      },
+      {
+        "case": "underpair",
+        "hole": "QdQs",
+        "board": "AhKc2d",
+        "fold": 0.9854426383972168,
+        "call": 0.00034853757824748755,
+        "raise": 0.01420872937887907
+      },
+      {
+        "case": "overpair",
+        "hole": "QdQs",
+        "board": "Jh7c2d",
+        "fold": 0.9827373623847961,
+        "call": 0.0003855792456306517,
+        "raise": 0.01687716320157051
+      }
+    ],
+    "preflop_facing_shove": [
+      {
+        "hand": "aces",
+        "fold": 0.1562865823507309,
+        "call": 0.8437134027481079
+      },
+      {
+        "hand": "ace_king",
+        "fold": 0.6753949522972107,
+        "call": 0.3246050477027893
+      },
+      {
+        "hand": "seven_deuce",
+        "fold": 0.9993796348571777,
+        "call": 0.0006203034427016973
+      }
+    ],
+    "board_probability_l1_set_underpair": 0.0042937928810715675
+  },
+  "recovery": {
+    "checkpoint": {
+      "path": "models/recovery_policy.pt",
+      "sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5",
+      "format_version": 1
+    },
+    "purpose": "Counterfactual validation diagnostics; not optimal-action labels",
+    "board": "Qh7c2d",
+    "rows": [
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "set",
+        "pot_odds": 0.16666666666666666,
+        "fold": 1.265770038116898e-06,
+        "call": 0.02193581499159336,
+        "raise": 0.9780629277229309,
+        "entropy": 0.4171631634235382
+      },
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "top_pair",
+        "pot_odds": 0.16666666666666666,
+        "fold": 0.001728301984257996,
+        "call": 0.7204769253730774,
+        "raise": 0.2777947783470154,
+        "entropy": 0.9651181697845459
+      },
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "underpair",
+        "pot_odds": 0.16666666666666666,
+        "fold": 0.013634671457111835,
+        "call": 0.7390170693397522,
+        "raise": 0.24734826385974884,
+        "entropy": 0.971730649471283
+      },
+      {
+        "bet_size": "QUARTER_POT",
+        "hand": "air",
+        "pot_odds": 0.16666666666666666,
+        "fold": 0.9395633935928345,
+        "call": 0.03292405977845192,
+        "raise": 0.02751254104077816,
+        "entropy": 0.2948475778102875
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "set",
+        "pot_odds": 0.25,
+        "fold": 1.997880644921679e-06,
+        "call": 0.019843827933073044,
+        "raise": 0.9801540970802307,
+        "entropy": 0.33270564675331116
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "top_pair",
+        "pot_odds": 0.25,
+        "fold": 0.012894525192677975,
+        "call": 0.7885468602180481,
+        "raise": 0.19855865836143494,
+        "entropy": 0.8405332565307617
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "underpair",
+        "pot_odds": 0.25,
+        "fold": 0.12496711313724518,
+        "call": 0.6806562542915344,
+        "raise": 0.194376602768898,
+        "entropy": 1.1001096963882446
+      },
+      {
+        "bet_size": "HALF_POT",
+        "hand": "air",
+        "pot_odds": 0.25,
+        "fold": 0.9858864545822144,
+        "call": 0.007156249135732651,
+        "raise": 0.006957246456295252,
+        "entropy": 0.08987599611282349
+      },
+      {
+        "bet_size": "POT",
+        "hand": "set",
+        "pot_odds": 0.3333333333333333,
+        "fold": 1.8332484614802524e-06,
+        "call": 0.018225044012069702,
+        "raise": 0.9817731380462646,
+        "entropy": 0.31093764305114746
+      },
+      {
+        "bet_size": "POT",
+        "hand": "top_pair",
+        "pot_odds": 0.3333333333333333,
+        "fold": 0.017383933067321777,
+        "call": 0.7954853177070618,
+        "raise": 0.18713077902793884,
+        "entropy": 0.8276717662811279
+      },
+      {
+        "bet_size": "POT",
+        "hand": "underpair",
+        "pot_odds": 0.3333333333333333,
+        "fold": 0.16953863203525543,
+        "call": 0.6507143974304199,
+        "raise": 0.17974695563316345,
+        "entropy": 1.125758409500122
+      },
+      {
+        "bet_size": "POT",
+        "hand": "air",
+        "pot_odds": 0.3333333333333333,
+        "fold": 0.9889410138130188,
+        "call": 0.005572435446083546,
+        "raise": 0.005486452020704746,
+        "entropy": 0.07320670038461685
+      }
+    ],
+    "mean_air_minus_set_fold_probability": 0.9714619216963077,
+    "mean_set_fold_probability": 1.6989663815062765e-06,
+    "mean_top_pair_continue_probability": 0.9893310799185807,
+    "same_hole_different_boards": [
+      {
+        "case": "set",
+        "hole": "QdQs",
+        "board": "Qh7c2d",
+        "fold": 1.8332481204197393e-06,
+        "call": 0.018225066363811493,
+        "raise": 0.9817729592323303
+      },
+      {
+        "case": "underpair",
+        "hole": "QdQs",
+        "board": "AhKc2d",
+        "fold": 0.07926880568265915,
+        "call": 0.6739080548286438,
+        "raise": 0.24682316184043884
+      },
+      {
+        "case": "overpair",
+        "hole": "QdQs",
+        "board": "Jh7c2d",
+        "fold": 0.07447527348995209,
+        "call": 0.7013486623764038,
+        "raise": 0.22417616844177246
+      }
+    ],
+    "preflop_facing_shove": [
+      {
+        "hand": "aces",
+        "fold": 0.0001472284784540534,
+        "call": 0.9998527765274048
+      },
+      {
+        "hand": "ace_king",
+        "fold": 0.0018742370884865522,
+        "call": 0.9981257319450378
+      },
+      {
+        "hand": "seven_deuce",
+        "fold": 0.9994593262672424,
+        "call": 0.0005406533018685877
+      }
+    ],
+    "board_probability_l1_set_underpair": 1.6862248182296753
+  }
+}

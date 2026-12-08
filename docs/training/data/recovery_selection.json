@@ -1,0 +1,10 @@
+{
+  "selected_checkpoint": "runs/duke/recovery-14142832/training/policy_000010.pt",
+  "sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5",
+  "selection_data": "32000000 and 32100000 validation deal blocks",
+  "criterion": "First checkpoint confirmed to improve both baseline means with positive paired 95% intervals, while retaining card/board sensitivity and meaningful calling",
+  "selected_calibration_update": 10,
+  "future_checkpoints_not_used_for_this_selection": true,
+  "final_hands_per_opponent": 50000,
+  "precision_reason": "Heuristic improvement has a wide validation interval; final sample fixed before final outcome inspection."
+}

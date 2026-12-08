@@ -1,0 +1,34 @@
+{
+  "name": "recovery_final_frozen_v1",
+  "purpose": "Fixed 50000-hand independent final test; calibration update 10 frozen before inspecting final outcomes. Larger sample chosen for precision given validation variance.",
+  "hands": 50000,
+  "stack_bb": 200,
+  "policies": [
+    {
+      "name": "original",
+      "checkpoint": "models/trained_policy.pt",
+      "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d"
+    },
+    {
+      "name": "recovery",
+      "checkpoint": "models/recovery_policy.pt",
+      "sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5"
+    }
+  ],
+  "opponents": [
+    {
+      "name": "heuristic",
+      "deal_seed": 40000000,
+      "agent_a_seed": 40000001,
+      "agent_b_seed": 40000002
+    },
+    {
+      "name": "random",
+      "deal_seed": 40100000,
+      "agent_a_seed": 40100001,
+      "agent_b_seed": 40100002
+    }
+  ],
+  "executed_protocol_sha256": "7c4547d937ad25122b8704b01cee9cffa1d08aa4e80e2428850142539c86de9a",
+  "note": "Checkpoint location relocated for public reproduction; weights, game configuration, seeds, and sample sizes unchanged."
+}

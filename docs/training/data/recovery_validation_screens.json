@@ -1,0 +1,306 @@
+[
+  {
+    "phase": "flat_entropy",
+    "job_id": 14142033,
+    "update": 0,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -61.0
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 191.525
+      }
+    }
+  },
+  {
+    "phase": "flat_entropy",
+    "job_id": 14142033,
+    "update": 2,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -47.75
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 252.225
+      }
+    }
+  },
+  {
+    "phase": "flat_entropy",
+    "job_id": 14142033,
+    "update": 25,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -152.625
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 2124.8
+      }
+    }
+  },
+  {
+    "phase": "flat_entropy",
+    "job_id": 14142033,
+    "update": 50,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -138.65
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 2630.3
+      }
+    }
+  },
+  {
+    "phase": "flat_entropy",
+    "job_id": 14142033,
+    "update": 75,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -70.425
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 2438.4
+      }
+    }
+  },
+  {
+    "phase": "flat_entropy",
+    "job_id": 14142033,
+    "update": 100,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -46.0
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 2708.4
+      }
+    }
+  },
+  {
+    "phase": "action_type_entropy",
+    "job_id": 14142501,
+    "update": 0,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -77.175
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 197.825
+      }
+    }
+  },
+  {
+    "phase": "action_type_entropy",
+    "job_id": 14142501,
+    "update": 2,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": 0.4
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 416.8
+      }
+    }
+  },
+  {
+    "phase": "action_type_entropy",
+    "job_id": 14142501,
+    "update": 25,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -7.175
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 1393.875
+      }
+    }
+  },
+  {
+    "phase": "action_type_entropy",
+    "job_id": 14142501,
+    "update": 50,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": 49.975
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 2561.85
+      }
+    }
+  },
+  {
+    "phase": "action_type_entropy",
+    "job_id": 14142501,
+    "update": 75,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": 32.975
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 2016.175
+      }
+    }
+  },
+  {
+    "phase": "action_type_entropy",
+    "job_id": 14142501,
+    "update": 100,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 2000,
+        "bb_per_100": -85.475
+      },
+      "random": {
+        "hands": 2000,
+        "bb_per_100": 2317.65
+      }
+    }
+  },
+  {
+    "phase": "heuristic_calibration",
+    "job_id": 14142832,
+    "update": 0,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 5000,
+        "bb_per_100": -22.89
+      },
+      "random": {
+        "hands": 5000,
+        "bb_per_100": 2265.15
+      }
+    }
+  },
+  {
+    "phase": "heuristic_calibration",
+    "job_id": 14142832,
+    "update": 2,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 5000,
+        "bb_per_100": -20.67
+      },
+      "random": {
+        "hands": 5000,
+        "bb_per_100": 2080.08
+      }
+    }
+  },
+  {
+    "phase": "heuristic_calibration",
+    "job_id": 14142832,
+    "update": 5,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 5000,
+        "bb_per_100": 108.71
+      },
+      "random": {
+        "hands": 5000,
+        "bb_per_100": 1672.12
+      }
+    }
+  },
+  {
+    "phase": "heuristic_calibration",
+    "job_id": 14142832,
+    "update": 10,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 5000,
+        "bb_per_100": 158.13
+      },
+      "random": {
+        "hands": 5000,
+        "bb_per_100": 1011.27
+      }
+    }
+  },
+  {
+    "phase": "heuristic_calibration",
+    "job_id": 14142832,
+    "update": 15,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 5000,
+        "bb_per_100": 214.91
+      },
+      "random": {
+        "hands": 5000,
+        "bb_per_100": 739.9
+      }
+    }
+  },
+  {
+    "phase": "heuristic_calibration",
+    "job_id": 14142832,
+    "update": 20,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 5000,
+        "bb_per_100": 330.1
+      },
+      "random": {
+        "hands": 5000,
+        "bb_per_100": 572.08
+      }
+    }
+  },
+  {
+    "phase": "heuristic_calibration",
+    "job_id": 14142832,
+    "update": 25,
+    "seed": 30000000,
+    "opponents": {
+      "heuristic": {
+        "hands": 5000,
+        "bb_per_100": 385.47
+      },
+      "random": {
+        "hands": 5000,
+        "bb_per_100": 493.68
+      }
+    }
+  }
+]

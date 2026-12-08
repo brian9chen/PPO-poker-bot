@@ -1,0 +1,557 @@
+{
+  "purpose": "Independent final testing of a validation-frozen recovery candidate",
+  "protocol": {
+    "name": "recovery_final_frozen_v1",
+    "purpose": "Fixed 50000-hand independent final test; calibration update 10 frozen before inspecting final outcomes. Larger sample chosen for precision given validation variance.",
+    "hands": 50000,
+    "stack_bb": 200,
+    "policies": [
+      {
+        "name": "original",
+        "checkpoint": "models/trained_policy.pt",
+        "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d"
+      },
+      {
+        "name": "recovery",
+        "checkpoint": "models/recovery_policy.pt",
+        "sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5"
+      }
+    ],
+    "opponents": [
+      {
+        "name": "heuristic",
+        "deal_seed": 40000000,
+        "agent_a_seed": 40000001,
+        "agent_b_seed": 40000002
+      },
+      {
+        "name": "random",
+        "deal_seed": 40100000,
+        "agent_a_seed": 40100001,
+        "agent_b_seed": 40100002
+      }
+    ],
+    "executed_protocol_sha256": "7c4547d937ad25122b8704b01cee9cffa1d08aa4e80e2428850142539c86de9a",
+    "note": "Checkpoint location relocated for public reproduction; weights, game configuration, seeds, and sample sizes unchanged."
+  },
+  "model": {
+    "policy_file": "recovery_policy.pt",
+    "sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5",
+    "parent_training_job": 14142501,
+    "parent_update": 50,
+    "calibration_job": 14142832,
+    "calibration_seed": 43,
+    "selected_calibration_update": 10,
+    "parent_learner_decisions": 1652726,
+    "calibration_learner_decisions": 330230,
+    "total_ppo_decisions_contributing_to_weights": 1982956,
+    "supervised_observations": 100000,
+    "supervised_epochs": 12,
+    "teacher": "project HeuristicAgent, rules_version 1",
+    "initialization": "fresh weights, heuristic supervision, self-play PPO, then short heuristic calibration",
+    "original_weights_used_for_initialization": false,
+    "original_in_opponent_pool": false,
+    "model_config": {
+      "input_dim": 410,
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "action_dim": 9,
+      "separate_value_network": true
+    },
+    "parameter_count": 139530,
+    "policy_format": 1,
+    "observation_schema": 1,
+    "action_schema": 1,
+    "encoder_schema": 3,
+    "input_dim": 410,
+    "stack_bb": 200,
+    "reward_scale": 0.01,
+    "value_prediction_units": "100 BB",
+    "selection": "First checkpoint confirmed to improve both baseline means with positive paired 95% intervals, while retaining card/board sensitivity and meaningful calling",
+    "final_testing": "Frozen candidate; 50000 hands/opponent/policy, 25000 paired deals, 200000 hands total",
+    "final_results": "docs/training/data/recovery_results.json",
+    "deployment": "Use compatible code, POKER_MODEL_PATH=models/recovery_policy.pt, and the matching POKER_MODEL_SHA256."
+  },
+  "results": {
+    "original": {
+      "heuristic": {
+        "hands": 50000,
+        "total_bb": -766.5,
+        "bb_per_100": -1.533,
+        "variance_bb2": 169.5039900709014,
+        "paired_deals": 25000,
+        "ci95_bb_per_100": [
+          -12.809916016665095,
+          9.743916016665096
+        ],
+        "showdowns": 1554,
+        "showdown_wins": 645,
+        "showdown_losses": 886,
+        "showdown_ties": 23,
+        "showdown_win_rate": 0.42245817245817247,
+        "fold_wins": 37865,
+        "fold_losses": 10581,
+        "action_counts_by_street": {
+          "0": {
+            "raise": 25877,
+            "fold": 8459,
+            "call": 228
+          },
+          "1": {
+            "bet": 5720,
+            "check": 120,
+            "fold": 645,
+            "raise": 12,
+            "call": 4
+          },
+          "2": {
+            "fold": 726,
+            "bet": 2175,
+            "check": 7,
+            "raise": 11
+          },
+          "3": {
+            "bet": 1391,
+            "fold": 751,
+            "raise": 12,
+            "check": 2
+          }
+        },
+        "runtime": {
+          "platform": "macOS-15.5-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_model": "arm",
+          "logical_cpus": 11,
+          "hostname": "Brians-MacBook-Pro-716.local",
+          "python": "3.12.12",
+          "torch_threads": 1,
+          "slurm_job_id": null,
+          "load_seconds": 0.02382162504363805,
+          "match_seconds": 37.60332299990114,
+          "hands_per_second": 1329.669720948105,
+          "decisions_per_second": 3118.2350559898196,
+          "source_sha256": null,
+          "source_revision": null,
+          "warmup_hands": 0
+        }
+      },
+      "random": {
+        "hands": 50000,
+        "total_bb": 72257.0,
+        "bb_per_100": 144.514,
+        "variance_bb2": 3331.368377747955,
+        "paired_deals": 25000,
+        "ci95_bb_per_100": [
+          94.65684495347824,
+          194.37115504652178
+        ],
+        "showdowns": 3628,
+        "showdown_wins": 2015,
+        "showdown_losses": 1496,
+        "showdown_ties": 117,
+        "showdown_win_rate": 0.5715270121278941,
+        "fold_wins": 10073,
+        "fold_losses": 36299,
+        "action_counts_by_street": {
+          "0": {
+            "raise": 42600,
+            "call": 4150,
+            "fold": 30522,
+            "check": 42
+          },
+          "1": {
+            "fold": 5406,
+            "raise": 1097,
+            "bet": 1806,
+            "call": 266,
+            "check": 108
+          },
+          "2": {
+            "bet": 212,
+            "fold": 346,
+            "raise": 60,
+            "check": 23,
+            "call": 17
+          },
+          "3": {
+            "fold": 25,
+            "bet": 18,
+            "check": 6
+          }
+        },
+        "runtime": {
+          "platform": "macOS-15.5-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_model": "arm",
+          "logical_cpus": 11,
+          "hostname": "Brians-MacBook-Pro-716.local",
+          "python": "3.12.12",
+          "torch_threads": 1,
+          "slurm_job_id": null,
+          "load_seconds": 0.023830458987504244,
+          "match_seconds": 48.44118245807476,
+          "hands_per_second": 1032.1795931235654,
+          "decisions_per_second": 3377.518708210793,
+          "source_sha256": null,
+          "source_revision": null,
+          "warmup_hands": 0
+        }
+      }
+    },
+    "recovery": {
+      "heuristic": {
+        "hands": 50000,
+        "total_bb": 62379.5,
+        "bb_per_100": 124.759,
+        "variance_bb2": 937.8107704073082,
+        "paired_deals": 25000,
+        "ci95_bb_per_100": [
+          100.32852582824125,
+          149.18947417175875
+        ],
+        "showdowns": 2842,
+        "showdown_wins": 1332,
+        "showdown_losses": 1329,
+        "showdown_ties": 181,
+        "showdown_win_rate": 0.5005277973258269,
+        "fold_wins": 39337,
+        "fold_losses": 7821,
+        "action_counts_by_street": {
+          "0": {
+            "raise": 10457,
+            "call": 19646,
+            "fold": 4427
+          },
+          "1": {
+            "check": 10408,
+            "bet": 7873,
+            "fold": 1205,
+            "raise": 372,
+            "call": 310
+          },
+          "2": {
+            "raise": 564,
+            "check": 5639,
+            "call": 370,
+            "bet": 3997,
+            "fold": 1216
+          },
+          "3": {
+            "bet": 3467,
+            "raise": 822,
+            "check": 1359,
+            "call": 85,
+            "fold": 973
+          }
+        },
+        "runtime": {
+          "platform": "macOS-15.5-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_model": "arm",
+          "logical_cpus": 11,
+          "hostname": "Brians-MacBook-Pro-716.local",
+          "python": "3.12.12",
+          "torch_threads": 1,
+          "slurm_job_id": null,
+          "load_seconds": 0.025346625014208257,
+          "match_seconds": 55.50461325002834,
+          "hands_per_second": 900.8260227806284,
+          "decisions_per_second": 3123.6863000736516,
+          "source_sha256": null,
+          "source_revision": null,
+          "warmup_hands": 0
+        }
+      },
+      "random": {
+        "hands": 50000,
+        "total_bb": 541122.0,
+        "bb_per_100": 1082.244,
+        "variance_bb2": 4766.3792500314,
+        "paired_deals": 25000,
+        "ci95_bb_per_100": [
+          1026.0090983553653,
+          1138.478901644635
+        ],
+        "showdowns": 5716,
+        "showdown_wins": 4078,
+        "showdown_losses": 1480,
+        "showdown_ties": 158,
+        "showdown_win_rate": 0.7272568229531141,
+        "fold_wins": 9322,
+        "fold_losses": 34962,
+        "action_counts_by_street": {
+          "0": {
+            "call": 37262,
+            "raise": 17115,
+            "fold": 14971,
+            "check": 1984
+          },
+          "1": {
+            "check": 7488,
+            "fold": 15187,
+            "bet": 6908,
+            "raise": 3893,
+            "call": 6459
+          },
+          "2": {
+            "raise": 2301,
+            "fold": 4124,
+            "bet": 2263,
+            "call": 2079,
+            "check": 2299
+          },
+          "3": {
+            "check": 339,
+            "call": 361,
+            "bet": 998,
+            "raise": 946,
+            "fold": 680
+          }
+        },
+        "runtime": {
+          "platform": "macOS-15.5-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_model": "arm",
+          "logical_cpus": 11,
+          "hostname": "Brians-MacBook-Pro-716.local",
+          "python": "3.12.12",
+          "torch_threads": 1,
+          "slurm_job_id": null,
+          "load_seconds": 0.025161375058814883,
+          "match_seconds": 70.77778133400716,
+          "hands_per_second": 706.4363852272395,
+          "decisions_per_second": 3275.4064288338004,
+          "source_sha256": null,
+          "source_revision": null,
+          "warmup_hands": 0
+        }
+      }
+    }
+  },
+  "paired_improvement": {
+    "heuristic": {
+      "improvement_bb_per_100": 126.292,
+      "paired_ci95": [
+        99.72962473276515,
+        152.85437526723484
+      ]
+    },
+    "random": {
+      "improvement_bb_per_100": 937.73,
+      "paired_ci95": [
+        865.6722270595654,
+        1009.7877729404346
+      ]
+    }
+  },
+  "training_runs": [
+    {
+      "job_id": 14142033,
+      "phase": "flat_entropy",
+      "config": {
+        "seed": 42,
+        "device": "cuda",
+        "threads": 1,
+        "updates": 100,
+        "num_envs": 128,
+        "rollout_steps": 32768,
+        "epochs": 4,
+        "minibatch_size": 1024,
+        "gamma": 1.0,
+        "gae_lambda": 1.0,
+        "learning_rate": 0.0003,
+        "adam_epsilon": 1e-05,
+        "clip_range": 0.2,
+        "value_coefficient": 0.5,
+        "entropy_coefficient": 0.03,
+        "max_grad_norm": 0.5,
+        "opponent": "self_play",
+        "stack_bb": 200,
+        "num_workers": 8,
+        "pool_interval": 25,
+        "pool_size": 8,
+        "target_kl": 0.02,
+        "validation_interval": 25,
+        "validation_hands": 2000,
+        "checkpoint_interval": 25,
+        "draw_features": true,
+        "strength_features": true,
+        "separate_value_network": true,
+        "reward_scale": 0.01,
+        "opponent_mix": "recovery",
+        "validation_seed": 30000000
+      },
+      "status": {
+        "state": "complete",
+        "completed_updates": 100,
+        "learner_decisions": 3306683,
+        "elapsed_seconds": 1115.7114610788412,
+        "parameter_change_l2_this_invocation": 16.505590348170415,
+        "draw_input_weights_l2": 2.1591076850891113
+      },
+      "runtime": {
+        "python": "3.12.12",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2",
+        "optimization_device": "cuda",
+        "rollout_device": "cpu",
+        "hostname": "compsci-cluster-fitz-06",
+        "slurm_job_id": "14142033",
+        "slurm_cpus": "9",
+        "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/946eefc89b246c0a",
+        "gpu": "NVIDIA RTX A6000",
+        "source_sha256": "946eefc89b246c0a8439e1f9e11e1b99d2a88fd04f78c19cb2804e865b08e2d5",
+        "source_revision": "f9dd5079342b6eb71fcb0f8103dd74d1ed683310",
+        "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+        "cpu_affinity_count": 10
+      },
+      "cpu_resume_verified": true,
+      "peak_job_memory_mib": 4829.52734375,
+      "peak_gpu_allocator_mib": 68.17431640625
+    },
+    {
+      "job_id": 14142501,
+      "phase": "action_type_entropy",
+      "config": {
+        "seed": 42,
+        "device": "cuda",
+        "threads": 1,
+        "updates": 100,
+        "num_envs": 128,
+        "rollout_steps": 32768,
+        "epochs": 4,
+        "minibatch_size": 1024,
+        "gamma": 1.0,
+        "gae_lambda": 1.0,
+        "learning_rate": 0.0003,
+        "adam_epsilon": 1e-05,
+        "clip_range": 0.2,
+        "value_coefficient": 0.5,
+        "entropy_coefficient": 0.03,
+        "max_grad_norm": 0.5,
+        "opponent": "self_play",
+        "stack_bb": 200,
+        "num_workers": 8,
+        "pool_interval": 25,
+        "pool_size": 8,
+        "target_kl": 0.02,
+        "validation_interval": 25,
+        "validation_hands": 2000,
+        "checkpoint_interval": 25,
+        "draw_features": true,
+        "strength_features": true,
+        "separate_value_network": true,
+        "reward_scale": 0.01,
+        "opponent_mix": "recovery",
+        "validation_seed": 30000000,
+        "entropy_by_type": true
+      },
+      "status": {
+        "state": "complete",
+        "completed_updates": 100,
+        "learner_decisions": 3306450,
+        "elapsed_seconds": 1059.7622186939698,
+        "parameter_change_l2_this_invocation": 16.105953430974427,
+        "draw_input_weights_l2": 2.2546448707580566
+      },
+      "runtime": {
+        "python": "3.12.12",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2",
+        "optimization_device": "cuda",
+        "rollout_device": "cpu",
+        "hostname": "compsci-cluster-fitz-24",
+        "slurm_job_id": "14142501",
+        "slurm_cpus": "9",
+        "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/d8fd4ab84671cad7",
+        "gpu": "NVIDIA RTX A5000",
+        "source_sha256": "d8fd4ab84671cad7268ae12fa50e84a3708c96880a05a14aa29accf31d443453",
+        "source_revision": "cf078b79abda35063701ec2005652b3856ea1be2",
+        "cpu_model": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+        "cpu_affinity_count": 10
+      },
+      "cpu_resume_verified": true,
+      "peak_job_memory_mib": 5347.16796875,
+      "peak_gpu_allocator_mib": 68.21337890625
+    },
+    {
+      "job_id": 14142832,
+      "phase": "heuristic_calibration",
+      "config": {
+        "seed": 43,
+        "device": "cuda",
+        "threads": 1,
+        "updates": 25,
+        "num_envs": 128,
+        "rollout_steps": 32768,
+        "epochs": 4,
+        "minibatch_size": 1024,
+        "gamma": 1.0,
+        "gae_lambda": 1.0,
+        "learning_rate": 0.0001,
+        "adam_epsilon": 1e-05,
+        "clip_range": 0.2,
+        "value_coefficient": 0.5,
+        "entropy_coefficient": 0.03,
+        "max_grad_norm": 0.5,
+        "opponent": "heuristic",
+        "stack_bb": 200,
+        "num_workers": 8,
+        "pool_interval": 25,
+        "pool_size": 8,
+        "target_kl": 0.02,
+        "validation_interval": 5,
+        "validation_hands": 5000,
+        "checkpoint_interval": 5,
+        "draw_features": true,
+        "strength_features": true,
+        "separate_value_network": true,
+        "reward_scale": 0.01,
+        "opponent_mix": "recovery",
+        "validation_seed": 30000000,
+        "entropy_by_type": true
+      },
+      "status": {
+        "state": "complete",
+        "completed_updates": 25,
+        "learner_decisions": 825701,
+        "elapsed_seconds": 248.19758288143203,
+        "parameter_change_l2_this_invocation": 3.8068151262296803,
+        "draw_input_weights_l2": 1.8961212635040283
+      },
+      "runtime": {
+        "python": "3.12.12",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2",
+        "optimization_device": "cuda",
+        "rollout_device": "cpu",
+        "hostname": "compsci-cluster-fitz-47",
+        "slurm_job_id": "14142832",
+        "slurm_cpus": "9",
+        "source": "/usr/project/xtmp/bc305/ppo-poker-bot/releases/60e03c5b36be4515",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "source_sha256": "60e03c5b36be45154eb222d8a6adfa16e43c7d204ca1e1a8017c699702c899a5",
+        "source_revision": "3926fd3360fc7a3b8f176377087bc8cbb66cc473",
+        "cpu_model": "AMD EPYC 9554 64-Core Processor",
+        "cpu_affinity_count": 10
+      },
+      "cpu_resume_verified": true,
+      "peak_job_memory_mib": 5630.0546875,
+      "peak_gpu_allocator_mib": 92.087890625
+    }
+  ],
+  "all_critic_to_actor_gradient_measurements_zero": true,
+  "original_checkpoint_unchanged": true,
+  "selected_policy_cpu_load_verified": true,
+  "final_hand_returns": "recovery_final_returns.csv.gz",
+  "limitations": [
+    "Toy baseline comparisons do not establish GTO or general poker strength.",
+    "Several recovery changes were combined; gains cannot be attributed to one component.",
+    "Behavioral probes illustrate conditional decisions rather than estimate their overall frequency."
+  ]
+}

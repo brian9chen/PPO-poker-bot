@@ -46,11 +46,19 @@ def policy_health(agent):
     board_rows = [{"case": name, "hole": "QdQs", "board": board,
                    "fold": float(p[0]), "call": float(p[1]), "raise": float(p[2:].sum())}
                   for (name, board), p in zip(board_cases, board_batch.probabilities)]
+    env = PokerEnv(GameConfig(starting_stacks=(400, 400)))
+    env.reset(seed=42)
+    shove = env.step(Action.ALL_IN).observation
+    preflop = (("aces", "AhAd"), ("ace_king", "AsKd"), ("seven_deuce", "7c2d"))
+    preflop_batch = agent.infer_batch([replace(shove, hole_cards=cards(hand)) for _, hand in preflop])
+    preflop_rows = [{"hand": name, "fold": float(p[0]), "call": float(p[1])}
+                   for (name, _), p in zip(preflop, preflop_batch.probabilities)]
     return {"checkpoint": agent.checkpoint, "purpose": "Counterfactual validation diagnostics; not optimal-action labels",
             "board": "Qh7c2d", "rows": rows, "mean_air_minus_set_fold_probability": float(np.mean(separation)),
             "mean_set_fold_probability": float(np.mean([rows[i]["fold"] for i in (0, 4, 8)])),
             "mean_top_pair_continue_probability": float(np.mean([1 - rows[i]["fold"] for i in (1, 5, 9)])),
             "same_hole_different_boards": board_rows,
+            "preflop_facing_shove": preflop_rows,
             "board_probability_l1_set_underpair": float(np.abs(board_batch.probabilities[0]
                                                                 - board_batch.probabilities[1]).sum())}
 
