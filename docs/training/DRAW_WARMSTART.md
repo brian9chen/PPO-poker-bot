@@ -28,11 +28,11 @@ periodic policies and the initial policy are retained. The current served and
 GTO-benchmarked model stays frozen.
 
 ```sh
-python scripts/train.py --config configs/ppo_draw_warmstart.json --init-policy models/trained_policy.pt --validate --output-dir runs/draw-warmstart
+python scripts/training/train.py --config configs/ppo_draw_warmstart.json --init-policy models/trained_policy.pt --validate --output-dir runs/draw-warmstart
 # Duke: synchronize this worktree, then validate five updates before continuing it.
-python scripts/duke.py sync
-python scripts/duke.py warmstart --gpu-type a6000 --updates 5 --hours 1
-python scripts/duke.py resume --gpu-type a6000 --hours 4 --updates 916 --checkpoint /remote/run/training_latest.pt
+python scripts/slurm/duke.py sync
+python scripts/slurm/duke.py warmstart --gpu-type a6000 --updates 5 --hours 1
+python scripts/slurm/duke.py resume --gpu-type a6000 --hours 4 --updates 916 --checkpoint /remote/run/training_latest.pt
 ```
 
 `warmstart` submits one job rather than the earlier three-seed array. Inspect

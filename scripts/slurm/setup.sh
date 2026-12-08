@@ -28,7 +28,7 @@ print(json.dumps({'python': platform.python_version(), 'torch': torch.__version_
                   'cuda': torch.version.cuda, 'gpu': torch.cuda.get_device_name(0),
                   'architectures': torch.cuda.get_arch_list()}))
 PY
-"$PY" scripts/train.py --updates 4 --rollout-steps 256 --device cpu --output-dir "$ROOT/runs/initial_cpu"
-"$PY" scripts/train.py --updates 4 --rollout-steps 256 --device cuda --output-dir "$ROOT/runs/initial_gpu"
+"$PY" scripts/training/train.py --updates 4 --rollout-steps 256 --device cpu --output-dir "$ROOT/runs/initial_cpu"
+"$PY" scripts/training/train.py --updates 4 --rollout-steps 256 --device cuda --output-dir "$ROOT/runs/initial_gpu"
 uv pip check --python "$PY"
 du -sh "$ROOT/envs" "$ROOT/cache" "$ROOT/python" "$ROOT/runs"

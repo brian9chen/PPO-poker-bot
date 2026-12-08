@@ -12,8 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_suite_checks_checkpoint_and_completed_artifacts(tmp_path, monkeypatch):
-    monkeypatch.syspath_prepend(str(ROOT / 'scripts'))
-    import evaluate_suite
+    from scripts.evaluation import evaluate_suite
     checkpoint = tmp_path / 'policy.pt'
     save_policy(PolicyAgent.untrained(), checkpoint)
     protocol = {
@@ -44,8 +43,7 @@ def test_suite_checks_checkpoint_and_completed_artifacts(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize('pilot', [False, True])
 def test_slurm_evaluation_requests_one_cpu_and_no_gpu(tmp_path, monkeypatch, pilot):
-    monkeypatch.syspath_prepend(str(ROOT / 'scripts'))
-    import duke
+    from scripts.slurm import duke
     (tmp_path / 'configs').mkdir()
     protocol = tmp_path / 'configs/evaluation.json'
     protocol.write_bytes((ROOT / 'configs/evaluation.json').read_bytes())

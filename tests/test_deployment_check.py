@@ -7,7 +7,7 @@ import pytest
 
 from poker_bot.api.app import create_app
 from poker_bot.api.settings import Settings
-from scripts.check_deployment import CheckFailed, check_deployment
+from scripts.deployment.check_deployment import CheckFailed, check_deployment
 
 CHECKPOINT = Path(__file__).resolve().parents[1] / "models/trained_policy.pt"
 

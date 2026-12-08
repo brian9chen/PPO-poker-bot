@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def train(*args):
-    return subprocess.run([sys.executable, str(ROOT / "scripts/train.py"), *map(str, args)],
+    return subprocess.run([sys.executable, str(ROOT / "scripts/training/train.py"), *map(str, args)],
                           cwd=ROOT, text=True, capture_output=True, timeout=60)
 
 
@@ -84,7 +84,7 @@ def test_self_play_cli_retains_bounded_generations_and_verified_artifacts(tmp_pa
 
 def test_advance_signal_saves_resumable_boundary(tmp_path):
     output = tmp_path / "signal"
-    process = subprocess.Popen([sys.executable, "scripts/train.py", "--opponent", "self_play", "--updates", "10000",
+    process = subprocess.Popen([sys.executable, "scripts/training/train.py", "--opponent", "self_play", "--updates", "10000",
                                 "--num-envs", "2", "--rollout-steps", "32", "--epochs", "1", "--output-dir", str(output)],
                                cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     try:

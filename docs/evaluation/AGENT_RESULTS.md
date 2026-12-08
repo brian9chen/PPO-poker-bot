@@ -27,7 +27,7 @@ versions, position breakdowns, and agent configurations. CLI reports under ignor
 Reproduce a row with:
 
 ```sh
-python scripts/evaluate.py --agent-a neural --agent-b heuristic --hands 1000 --stack-bb 100 --seed 0 --model-seed 0 --output runs/part2/neural_vs_heuristic_100bb.json
+python scripts/evaluation/evaluate.py --agent-a neural --agent-b heuristic --hands 1000 --stack-bb 100 --seed 0 --model-seed 0 --output runs/part2/neural_vs_heuristic_100bb.json
 ```
 
 Use agent names `random`, `heuristic`, or `neural`, and stack 100/200, for the
@@ -62,7 +62,7 @@ outside both measurements. GPU runs synchronize before/after each timed trial.
 and all trials. Reproduce with:
 
 ```sh
-python scripts/benchmark_policy.py --output runs/policy_timing.json
+python scripts/benchmarks/benchmark_policy.py --output runs/policy_timing.json
 ```
 
 Batching improves this workload's per-state cost. End-to-end training throughput

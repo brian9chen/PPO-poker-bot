@@ -7,7 +7,8 @@
 !models/
 !models/recovery_policy.pt
 !scripts/
-!scripts/build_backend.sh
+!scripts/deployment/
+!scripts/deployment/build_backend.sh
 **/__pycache__
 **/*.pyc
 **/*.egg-info

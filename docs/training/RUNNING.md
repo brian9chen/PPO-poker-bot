@@ -5,9 +5,9 @@ Commands run from the repository root. Duke access is only needed for new cluste
 ## Fixed-opponent PPO
 
 ```sh
-python scripts/train.py --config configs/ppo_fixed.json --updates 4 --rollout-steps 256 --output-dir runs/part3_smoke
-python scripts/evaluate.py --agent-a neural --checkpoint-a runs/part3_smoke/policy_latest.pt --agent-b heuristic --hands 100 --seed 10000 --output runs/part3_smoke/match.json
-python scripts/train.py --resume runs/part3_smoke/training_latest.pt --updates 8
+python scripts/training/train.py --config configs/ppo_fixed.json --updates 4 --rollout-steps 256 --output-dir runs/part3_smoke
+python scripts/evaluation/evaluate.py --agent-a neural --checkpoint-a runs/part3_smoke/policy_latest.pt --agent-b heuristic --hands 100 --seed 10000 --output runs/part3_smoke/match.json
+python scripts/training/train.py --resume runs/part3_smoke/training_latest.pt --updates 8
 ```
 
 `--updates` is the total target, including completed updates on resume. Defaults
@@ -36,12 +36,12 @@ then executes the initial CPU/GPU smoke checks on a compute node. Run setup once
 and avoid replacing its shared environment during active jobs.
 
 ```sh
-python scripts/duke.py sync
-python scripts/duke.py setup --workers 4 --gpu-type a6000 --hours 1
-python scripts/duke.py smoke --workers 4 --gpu-type a6000 --hours 1
-python scripts/duke.py benchmark --workers 16 --gpu-type a6000 --hours 3
-python scripts/duke.py pilot --workers 16 --gpu-type a6000 --hours 2
-python scripts/duke.py status
+python scripts/slurm/duke.py sync
+python scripts/slurm/duke.py setup --workers 4 --gpu-type a6000 --hours 1
+python scripts/slurm/duke.py smoke --workers 4 --gpu-type a6000 --hours 1
+python scripts/slurm/duke.py benchmark --workers 16 --gpu-type a6000 --hours 3
+python scripts/slurm/duke.py pilot --workers 16 --gpu-type a6000 --hours 2
+python scripts/slurm/duke.py status
 ```
 
 Wait for each correctness gate before proceeding to the next. GPU types are
@@ -54,12 +54,12 @@ The benchmark keeps a 17-CPU allocation; the pilot verifies production resources
 Fetch completed runs using the printed job ID:
 
 ```sh
-python scripts/duke.py fetch integrated-JOBID
-python scripts/duke.py fetch benchmark-JOBID
-python scripts/duke.py fetch pilot-JOBID
-python scripts/estimate_training.py --benchmark runs/duke/benchmark-JOBID/benchmark.json --pilot runs/duke/pilot-JOBID --workers 16 --output runs/duke/estimate.json
+python scripts/slurm/duke.py fetch integrated-JOBID
+python scripts/slurm/duke.py fetch benchmark-JOBID
+python scripts/slurm/duke.py fetch pilot-JOBID
+python scripts/training/estimate_training.py --benchmark runs/duke/benchmark-JOBID/benchmark.json --pilot runs/duke/pilot-JOBID --workers 16 --output runs/duke/estimate.json
 python -m pip install -e '.[analysis]'
-python scripts/plot_training.py runs/duke/pilot-JOBID --output runs/duke/pilot_curves.png
+python scripts/visualization/plot_training.py runs/duke/pilot-JOBID --output runs/duke/pilot_curves.png
 ```
 
 The estimate includes checkpoint/validation overhead and a conservative margin;
@@ -67,17 +67,17 @@ queue time is reported separately. After reviewing it, submit the three-seed
 array explicitly, choosing updates/resources from that report:
 
 ```sh
-python scripts/duke.py train --workers 16 --gpu-type a6000 --updates 916 --hours 4 --test-only
+python scripts/slurm/duke.py train --workers 16 --gpu-type a6000 --updates 916 --hours 4 --test-only
 # Remove --test-only only when ready to launch the main campaign.
-python scripts/duke.py fetch main-ARRAYJOBID
-python scripts/duke.py resume --checkpoint /usr/xtmp/NETID/ppo-poker-bot/runs/RUN/training_latest.pt --workers 16 --gpu-type a6000 --updates 916 --hours 4
+python scripts/slurm/duke.py fetch main-ARRAYJOBID
+python scripts/slurm/duke.py resume --checkpoint /usr/xtmp/NETID/ppo-poker-bot/runs/RUN/training_latest.pt --workers 16 --gpu-type a6000 --updates 916 --hours 4
 ```
 
 After the campaign, confirm each seed's top two retained checkpoints on 10,000
 common validation hands and write `models/selected/`:
 
 ```sh
-python scripts/select_policy.py runs/duke/main-ARRAYJOBID/seed-{0,1,2}
+python scripts/training/select_policy.py runs/duke/main-ARRAYJOBID/seed-{0,1,2}
 ```
 
 This is model selection, separate from independent final testing.

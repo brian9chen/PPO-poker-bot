@@ -19,7 +19,7 @@ import numpy as np
 from poker_bot.env import Action
 from poker_bot.training.artifacts import atomic_json
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 STREETS = ['Preflop', 'Flop', 'Turn', 'River']
 
 

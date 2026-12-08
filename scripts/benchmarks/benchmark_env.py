@@ -6,15 +6,14 @@ import cProfile
 from datetime import datetime, timezone
 from importlib.metadata import version
 import json
-import os
 from pathlib import Path
 import platform
 from random import Random
 import statistics
-import subprocess
 import time
 
 from poker_bot.env import Action, GameConfig, PokerEnv
+from poker_bot.evaluation.runtime import hardware
 
 
 def run_workload(hands: int, stack_bb: int, seed: int, workload: str) -> dict:
@@ -41,20 +40,6 @@ def run_workload(hands: int, stack_bb: int, seed: int, workload: str) -> dict:
         "hands_per_second": hands / elapsed,
         "decisions_per_second": decisions / elapsed,
         "seat_0_return_checksum_bb": return_checksum,
-    }
-
-
-def hardware() -> dict:
-    cpu = platform.processor() or platform.machine()
-    if platform.system() == "Darwin":
-        result = subprocess.run(
-            ["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True, check=False
-        )
-        if result.returncode == 0:
-            cpu = result.stdout.strip()
-    return {
-        "platform": platform.platform(), "machine": platform.machine(),
-        "cpu_model": cpu, "logical_cpus": os.cpu_count(),
     }
 
 

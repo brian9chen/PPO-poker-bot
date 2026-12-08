@@ -18,7 +18,7 @@ fixed while changing the learner's hole cards. On `Qh 7c 2d`, facing a half-pot
 bet, the original policy folded **98.10% with a set of queens** and **97.71% with
 five-high**. Its call probabilities were approximately 0.04% in both cases.
 These are illustrative validation diagnostics, not estimates over all poker
-states or optimal-action labels. See `scripts/policy_health.py`.
+states or optimal-action labels. See `scripts/evaluation/policy_health.py`.
 
 The previous draw-feature continuation preserved the initial policy's decisions,
 then added 30.16 million decisions with the old opponent distribution. Its final
@@ -45,8 +45,8 @@ the optimization dynamics.
 Reproduce with:
 
 ```sh
-python scripts/diagnose_gradients.py --output runs/recovery_gradients.json
-python scripts/policy_health.py models/trained_policy.pt --output runs/original_health.json
+python scripts/training/diagnose_gradients.py --output runs/recovery_gradients.json
+python scripts/evaluation/policy_health.py models/trained_policy.pt --output runs/original_health.json
 ```
 
 ## Changes
@@ -167,10 +167,10 @@ Scratch usage before submission was about 5.8 GiB against a 20 TiB quota.
 Important outputs must be fetched because [Duke scratch is not backed up](https://computing.cs.duke.edu/storage/disk_usage/).
 
 ```sh
-python scripts/duke.py recovery --bootstrap --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
-python scripts/duke.py recovery --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
-python scripts/duke.py recovery --bootstrap --grouped-prior --config configs/ppo_recovery_types.json --workers 8 --memory-gb 16 --gpu-type any --device auto --updates 100 --hours 1
-python scripts/duke.py fetch recovery-JOBID
+python scripts/slurm/duke.py recovery --bootstrap --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
+python scripts/slurm/duke.py recovery --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
+python scripts/slurm/duke.py recovery --bootstrap --grouped-prior --config configs/ppo_recovery_types.json --workers 8 --memory-gb 16 --gpu-type any --device auto --updates 100 --hours 1
+python scripts/slurm/duke.py fetch recovery-JOBID
 ```
 
 ## Calibration and checkpoint selection
@@ -264,8 +264,8 @@ externally benchmarked.
 Reproduce the comparison with the portable checkpoint locations:
 
 ```sh
-python scripts/evaluate_suite.py --protocol docs/training/data/recovery_final_protocol.json --output-dir runs/recovery-evaluation
-python scripts/policy_health.py models/recovery_policy.pt
+python scripts/evaluation/evaluate_suite.py --protocol docs/training/data/recovery_final_protocol.json --output-dir runs/recovery-evaluation
+python scripts/evaluation/policy_health.py models/recovery_policy.pt
 ```
 
 The [executed protocol](data/recovery_final_protocol_executed.json) retains the

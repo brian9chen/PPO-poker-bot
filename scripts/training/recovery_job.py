@@ -35,21 +35,21 @@ def main():
     init = ["--init-policy", args.init_policy] if args.init_policy else []
     if args.bootstrap:
         bootstrap = args.output_dir / "bootstrap"
-        run(["scripts/bootstrap_policy.py", "--output-dir", bootstrap, "--workers", args.num_workers,
+        run(["scripts/training/bootstrap_policy.py", "--output-dir", bootstrap, "--workers", args.num_workers,
              "--seed", args.seed, "--device", args.device, *(["--grouped-prior"] if args.grouped_prior else [])])
         init = ["--init-policy", bootstrap / "policy.pt"]
-        run(["scripts/policy_health.py", bootstrap / "policy.pt", "--output", bootstrap / "health.json"])
+        run(["scripts/evaluation/policy_health.py", bootstrap / "policy.pt", "--output", bootstrap / "health.json"])
     training = args.output_dir / "training"
-    run(["scripts/train.py", "--config", args.config, "--output-dir", training,
+    run(["scripts/training/train.py", "--config", args.config, "--output-dir", training,
          "--seed", args.seed, "--num-workers", args.num_workers, "--device", args.device,
          "--updates", min(2, args.updates), "--validate", *init])
     rows = [json.loads(line) for line in (training / "metrics.jsonl").read_text().splitlines()]
     if any(row["critic_to_actor_trunk_gradient_norm"] != 0 for row in rows):
         raise RuntimeError("critic gradients reached the actor")
     if args.updates > 2:
-        run(["scripts/train.py", "--resume", training / "training_latest.pt", "--updates", args.updates,
+        run(["scripts/training/train.py", "--resume", training / "training_latest.pt", "--updates", args.updates,
              "--device", args.device, "--validate"])
-    run(["scripts/policy_health.py", training / "policy_latest.pt", "--output", training / "health.json"])
+    run(["scripts/evaluation/policy_health.py", training / "policy_latest.pt", "--output", training / "health.json"])
     atomic_json(args.output_dir / "recovery.json", {"bootstrap": args.bootstrap, "seed": args.seed,
         "updates": args.updates, "commands": commands,
         "init_policy": str(args.init_policy) if args.init_policy else None})

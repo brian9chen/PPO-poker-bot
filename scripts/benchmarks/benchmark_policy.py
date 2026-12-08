@@ -13,7 +13,7 @@ import time
 
 import torch
 
-from benchmark_env import hardware
+from poker_bot.evaluation.runtime import hardware
 from poker_bot.agents import PolicyAgent, load_policy
 from poker_bot.env import GameConfig, PokerEnv
 

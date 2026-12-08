@@ -121,7 +121,7 @@ def test_cli_checkpoint_match_from_other_directory(tmp_path):
     checkpoint = tmp_path / 'initial.pt'
     save_policy(PolicyAgent.untrained(model_seed=6), checkpoint)
     output = tmp_path / 'report.json'
-    command = [sys.executable, str(ROOT / 'scripts/evaluate.py'), '--agent-a', 'neural',
+    command = [sys.executable, str(ROOT / 'scripts/evaluation/evaluate.py'), '--agent-a', 'neural',
                '--checkpoint-a', str(checkpoint), '--hands', '10', '--stack-bb', '200', '--output', str(output)]
     process = subprocess.run(command, cwd=tmp_path, text=True, capture_output=True, check=True)
     report = json.loads(process.stdout)
@@ -134,7 +134,7 @@ def test_cli_checkpoint_match_from_other_directory(tmp_path):
 
 
 def test_cli_rejects_odd_hands():
-    process = subprocess.run([sys.executable, str(ROOT / 'scripts/evaluate.py'), '--hands', '3'],
+    process = subprocess.run([sys.executable, str(ROOT / 'scripts/evaluation/evaluate.py'), '--hands', '3'],
                              text=True, capture_output=True)
     assert process.returncode != 0
     assert 'positive/even' in process.stderr

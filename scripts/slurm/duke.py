@@ -9,7 +9,7 @@ import shlex
 import subprocess
 import tempfile
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 STATE = REPO / "runs/duke_release.json"
 
 

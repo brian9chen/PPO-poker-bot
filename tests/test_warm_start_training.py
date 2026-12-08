@@ -32,7 +32,7 @@ def test_parallel_draw_training_and_exact_resume(tmp_path, torch_single_threaded
 
 def test_warm_start_cli_provenance_and_conflicting_initialization(tmp_path):
     output = tmp_path / 'run'
-    command = [sys.executable, 'scripts/train.py', '--init-policy', str(CHECKPOINT), '--draw-features',
+    command = [sys.executable, 'scripts/training/train.py', '--init-policy', str(CHECKPOINT), '--draw-features',
                '--updates', '1', '--rollout-steps', '64', '--num-envs', '2', '--epochs', '1',
                '--output-dir', str(output)]
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=60)
@@ -50,8 +50,7 @@ def test_warm_start_cli_provenance_and_conflicting_initialization(tmp_path):
 def test_slurm_warmstart_is_one_job_with_verified_source(tmp_path, monkeypatch):
     import hashlib
     import shutil
-    monkeypatch.syspath_prepend(str(ROOT / 'scripts'))
-    import duke
+    from scripts.slurm import duke
     for name in ('models/trained_policy.pt', 'configs/ppo_draw_warmstart.json'):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, tmp_path / name)

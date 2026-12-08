@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "node --version",
-  "buildCommand": "node scripts/build_frontend.mjs",
+  "buildCommand": "node scripts/deployment/build_frontend.mjs",
   "outputDirectory": null
 }

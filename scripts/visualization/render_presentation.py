@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 INK, MUTED = "#142C42", "#52677A"
 BLUE, ORANGE = "#167DA5", "#CD6933"
 BACKGROUND, BORDER = "#F2F6FA", "#DBE4EC"

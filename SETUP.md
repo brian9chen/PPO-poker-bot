@@ -33,20 +33,20 @@ Node 20+ is only needed for browser-client tests and the Vercel static build. Py
 ## Held-out evaluation
 
 ```sh
-python scripts/evaluate.py --agent-a neural --checkpoint-a models/recovery_policy.pt --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/trained_match.json
+python scripts/evaluation/evaluate.py --agent-a neural --checkpoint-a models/recovery_policy.pt --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/trained_match.json
 ```
 
 For the current-model comparison (200,000 hands, already recorded in the recovery report):
 
 ```sh
-python scripts/evaluate_suite.py --protocol docs/training/data/recovery_final_protocol.json --output-dir runs/recovery-evaluation
+python scripts/evaluation/evaluate_suite.py --protocol docs/training/data/recovery_final_protocol.json --output-dir runs/recovery-evaluation
 ```
 
 For the historical eight-match, 80,000-hand suite using the unchanged original checkpoints:
 
 ```sh
-python scripts/evaluate_suite.py --output-dir runs/evaluation
-python scripts/report_evaluation.py runs/evaluation --output-dir runs/evaluation-report
+python scripts/evaluation/evaluate_suite.py --output-dir runs/evaluation
+python scripts/evaluation/report_evaluation.py runs/evaluation --output-dir runs/evaluation-report
 ```
 
 The report writes `data/` and `figures/` under its output directory. See [evaluation reproduction](docs/evaluation/RUNNING.md) for frozen settings, paired deals, individual matches, and timing commands. The tracked [results](docs/evaluation/README.md) distinguish validation from final testing. The separate [GTO Wizard runner](docs/evaluation/GTO_WIZARD.md) uses an API key only for external benchmarking.
@@ -65,9 +65,9 @@ Training is optional for testing the project. [Training reproduction](docs/train
 6. Verify the frontend’s `/healthz`, play complete hands, refresh, and run the smoke command below. Deploy the backend before a frontend that depends on new API fields.
 
 ```sh
-python scripts/check_deployment.py --base-url https://poker-bot-plum.vercel.app --output runs/public-check.json
+python scripts/deployment/check_deployment.py --base-url https://poker-bot-plum.vercel.app --output runs/public-check.json
 # Verify the post-hand probability field after the backend deployment finishes:
-python scripts/check_deployment.py --base-url https://poker-bot-plum.vercel.app --require-review --output runs/public-review-check.json
+python scripts/deployment/check_deployment.py --base-url https://poker-bot-plum.vercel.app --require-review --output runs/public-review-check.json
 ```
 
 The probe creates one temporary game, plays three hands, and deletes it. It retains no session IDs or cards. API responses are uncached; static assets use platform caching. The [operations guide](docs/deployment/README.md) covers rate limits, logs, monitoring checks, safe recovery, and deployment evidence. Configuration and response fields are in [the API contract](docs/architecture/API.md).

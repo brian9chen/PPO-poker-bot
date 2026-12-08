@@ -25,12 +25,12 @@ def main():
     evidence = {}
     for device in ("cpu", "cuda"):
         output = args.output_dir / device
-        base = [sys.executable, "scripts/train.py", "--config", "configs/ppo_self_play.json", "--device", device,
+        base = [sys.executable, "scripts/training/train.py", "--config", "configs/ppo_self_play.json", "--device", device,
                 "--num-workers", "4", "--num-envs", "16", "--rollout-steps", "1024", "--epochs", "2",
                 "--minibatch-size", "256", "--pool-interval", "2", "--pool-size", "3", "--validation-hands", "100",
                 "--checkpoint-interval", "2", "--updates", "4", "--validate", "--output-dir", str(output)]
         subprocess.run(base, check=True)
-        subprocess.run([sys.executable, "scripts/train.py", "--resume", str(output / "training_latest.pt"),
+        subprocess.run([sys.executable, "scripts/training/train.py", "--resume", str(output / "training_latest.pt"),
                         "--updates", "8", "--validate"], check=True)
         with load_training(output / "training_latest.pt") as trainer:
             assert trainer.completed_updates == 8

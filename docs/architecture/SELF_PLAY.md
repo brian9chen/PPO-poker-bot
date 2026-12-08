@@ -62,7 +62,7 @@ Scratch is unbacked and temporary: fetch completed results locally. Keep heavy
 I/O out of home directories. See [Duke storage](https://computing.cs.duke.edu/storage/disk_usage/)
 and [Slurm](https://computing.cs.duke.edu/compute/slurm/).
 
-`scripts/duke.py sync` hashes all nonignored source files and writes an immutable
+`scripts/slurm/duke.py sync` hashes all nonignored source files and writes an immutable
 release manifest including the Git revision. Jobs import that release's code;
 later local edits do not alter an existing run. The environment is shared across
 releases and must not be upgraded during active jobs.

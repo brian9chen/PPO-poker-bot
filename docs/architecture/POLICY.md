@@ -143,7 +143,7 @@ agents retain their source identifier. Only acting-player observations reach an
 agent; hand outcomes come from terminal seat-ordered rewards, including when the
 opponent takes the last action or a hand terminates during reset.
 
-`scripts/evaluate.py` builds fresh agents with sampling seeds `seed+1` and
+`scripts/evaluation/evaluate.py` builds fresh agents with sampling seeds `seed+1` and
 `seed+2`. Defaults are heuristic versus random, 1,000 hands, 100 BB, and seed 0.
 Use `--agent-a neural`/`--agent-b neural`; a matching `--checkpoint-a`/`-b` loads
 weights, while omission uses untrained initialization (`--model-seed`, default 0).

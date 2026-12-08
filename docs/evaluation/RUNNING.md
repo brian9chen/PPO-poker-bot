@@ -9,14 +9,14 @@ against heuristic/random opponents at 200 BB, with 10,000 hands per matchup.
 Run locally, or submit CPU-only Slurm jobs using the existing Duke environment:
 
 ```sh
-python scripts/evaluate_suite.py --output-dir runs/evaluation
-python scripts/duke.py sync
-python scripts/duke.py evaluate --pilot
+python scripts/evaluation/evaluate_suite.py --output-dir runs/evaluation
+python scripts/slurm/duke.py sync
+python scripts/slurm/duke.py evaluate --pilot
 # After checking the pilot, submit the eight-match array:
-python scripts/duke.py evaluate
-python scripts/duke.py fetch evaluation-ARRAYJOBID
+python scripts/slurm/duke.py evaluate
+python scripts/slurm/duke.py fetch evaluation-ARRAYJOBID
 python -m pip install -e '.[analysis]'
-python scripts/report_evaluation.py runs/duke/evaluation-ARRAYJOBID --output-dir docs/evaluation
+python scripts/evaluation/report_evaluation.py runs/duke/evaluation-ARRAYJOBID --output-dir docs/evaluation
 ```
 
 Use either the local or Slurm run; the local command runs the whole suite.
@@ -30,8 +30,8 @@ needed to reproduce the submitted evaluation.
 ## Individual matches and checkpoints
 
 ```sh
-python scripts/evaluate.py --agent-a heuristic --agent-b random --hands 1000 --output runs/match.json
-python scripts/evaluate.py --agent-a neural --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/neural_match.json
+python scripts/evaluation/evaluate.py --agent-a heuristic --agent-b random --hands 1000 --output runs/match.json
+python scripts/evaluation/evaluate.py --agent-a neural --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/neural_match.json
 ```
 
 The second command uses an untrained neural policy. Each deal is played twice
@@ -48,7 +48,7 @@ To verify checkpoint-backed play with initial, untrained weights:
 
 ```sh
 python -c "from poker_bot.agents import PolicyAgent, save_policy; save_policy(PolicyAgent.untrained(), 'runs/initial_policy.pt')"
-python scripts/evaluate.py --agent-a neural --checkpoint-a runs/initial_policy.pt --hands 100 --output runs/checkpoint_match.json
+python scripts/evaluation/evaluate.py --agent-a neural --checkpoint-a runs/initial_policy.pt --hands 100 --output runs/checkpoint_match.json
 ```
 
 Load PPO exports through the same checkpoint arguments.
@@ -57,9 +57,9 @@ See [the policy contract](../architecture/POLICY.md) for batch inference and che
 ## Simulation timing and profiling
 
 ```sh
-python scripts/benchmark_env.py --output runs/environment_timing.json
-python scripts/benchmark_env.py --hands 200 --trials 1 --profile runs/environment.prof
-python scripts/benchmark_policy.py --checkpoint models/trained_policy.pt --output runs/selected_policy_timing.json
+python scripts/benchmarks/benchmark_env.py --output runs/environment_timing.json
+python scripts/benchmarks/benchmark_env.py --hands 200 --trials 1 --profile runs/environment.prof
+python scripts/benchmarks/benchmark_policy.py --checkpoint models/trained_policy.pt --output runs/selected_policy_timing.json
 python -c "import pstats; pstats.Stats('runs/environment.prof').strip_dirs().sort_stats('cumulative').print_stats(20)"
 ```
 
@@ -72,7 +72,7 @@ is a separate pass, excluded from reported throughput. Adjust `--stack-bb`,
 ## Policy inference timing
 
 ```sh
-python scripts/benchmark_policy.py --output runs/policy_timing.json
+python scripts/benchmarks/benchmark_policy.py --output runs/policy_timing.json
 ```
 
 This measures forward-only and encoding-plus-inference for batches 1/32/128,

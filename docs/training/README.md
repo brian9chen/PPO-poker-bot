@@ -51,8 +51,8 @@ These support the corresponding rubric discussions; final claims should follow t
 
 ```sh
 python -m pip install -e '.[dev,analysis]'
-python scripts/evaluate.py --agent-a neural --checkpoint-a models/trained_policy.pt --agent-b heuristic --stack-bb 200 --hands 10000 --seed 11000000 --output runs/selected_heuristic.json
-python scripts/evaluate.py --agent-a neural --checkpoint-a models/trained_policy.pt --agent-b random --stack-bb 200 --hands 10000 --seed 11100000 --output runs/selected_random.json
+python scripts/evaluation/evaluate.py --agent-a neural --checkpoint-a models/trained_policy.pt --agent-b heuristic --stack-bb 200 --hands 10000 --seed 11000000 --output runs/selected_heuristic.json
+python scripts/evaluation/evaluate.py --agent-a neural --checkpoint-a models/trained_policy.pt --agent-b random --stack-bb 200 --hands 10000 --seed 11100000 --output runs/selected_random.json
 ```
 
 Use stochastic policy sampling (the default), one Torch thread, and the recorded dependencies. Load for inference with `poker_bot.agents.load_policy("models/trained_policy.pt")`. The checkpoint SHA-256 is:

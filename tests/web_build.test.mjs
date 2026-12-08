@@ -6,7 +6,7 @@ import {createServer} from "node:http";
 import {mkdtemp, mkdir, readFile, readdir, rm, writeFile} from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import {backendOrigin, buildFrontend} from "../scripts/build_frontend.mjs";
+import {backendOrigin, buildFrontend} from "../scripts/deployment/build_frontend.mjs";
 import {GameClient} from "../src/web/client.mjs";
 
 async function output(t) {

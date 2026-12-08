@@ -52,7 +52,7 @@ complexity. Batch inference and PPO update costs require the later training code
 ## Reproduction
 
 ```sh
-python scripts/benchmark_env.py --output runs/environment_timing.json --profile runs/environment.prof
+python scripts/benchmarks/benchmark_env.py --output runs/environment_timing.json --profile runs/environment.prof
 python -c "import pstats; pstats.Stats('runs/environment.prof').strip_dirs().sort_stats('cumulative').print_stats(20)"
 ```
 

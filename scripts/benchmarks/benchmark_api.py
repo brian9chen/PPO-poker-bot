@@ -21,7 +21,7 @@ import sys
 import tempfile
 import time
 
-from benchmark_env import hardware
+from poker_bot.evaluation.runtime import hardware
 
 
 def request(connection, method, path, body=None):
@@ -80,7 +80,7 @@ def benchmark_case(port, concurrency, operations, warmup):
 
 
 def main():
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, default=root / "models/trained_policy.pt")
     parser.add_argument("--requests", type=int, default=500, help="Measured operations per concurrency case")

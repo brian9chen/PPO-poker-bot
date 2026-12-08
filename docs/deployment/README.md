@@ -21,7 +21,7 @@ Validation/lifecycle errors use safe JSON. Unexpected failures invalidate the af
 
 ## Operational checks
 
-Run `python scripts/check_deployment.py --base-url https://poker-bot-plum.vercel.app` for a bounded health/play/recovery check. Add `--require-review` after deploying this branch. The command exits nonzero on failure and deletes its smoke game. It is an on-demand probe; no recurring monitor or alert service is configured by this repository.
+Run `python scripts/deployment/check_deployment.py --base-url https://poker-bot-plum.vercel.app` for a bounded health/play/recovery check. Add `--require-review` after deploying this branch. The command exits nonzero on failure and deletes its smoke game. It is an on-demand probe; no recurring monitor or alert service is configured by this repository.
 
 In Railway logs, verify `model_ready` and the expected hash. Review `request` status and `duration_ms`, `policy_inference`, `request_failed`, and `session_failed`. Investigate repeated 5xx errors, sustained latency increases, and capacity rejections; frequent 429 responses indicate the configured request budget is being reached. Platform CPU/RAM/restart metrics distinguish resource pressure from network delay. Keep URL-bearing access logs disabled because session IDs grant access to games; do not log cards, seeds, raw payloads, or capability URLs.
 

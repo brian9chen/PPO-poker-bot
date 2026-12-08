@@ -8,10 +8,10 @@ Install in the implementation checkout and supply an ignored credentials file:
 
 ```sh
 python -m pip install -e '.[gto,dev,api]'
-python scripts/benchmark_gto_wizard.py --env-file /path/to/.env --output-dir runs/gto-wizard --concurrency 1 --stop-after 20
-python scripts/benchmark_gto_wizard.py --env-file /path/to/.env --output-dir runs/gto-wizard --resume --stop-after 100
+python scripts/benchmarks/benchmark_gto_wizard.py --env-file /path/to/.env --output-dir runs/gto-wizard --concurrency 1 --stop-after 20
+python scripts/benchmarks/benchmark_gto_wizard.py --env-file /path/to/.env --output-dir runs/gto-wizard --resume --stop-after 100
 # After inspecting the pilot, continue toward 10,000 total hands on macOS:
-python scripts/benchmark_gto_wizard.py --env-file /path/to/.env --output-dir runs/gto-wizard --resume --detach
+python scripts/benchmarks/benchmark_gto_wizard.py --env-file /path/to/.env --output-dir runs/gto-wizard --resume --detach
 ```
 
 `GTO_WIZARD_API_KEY` in the process environment takes precedence over the file.

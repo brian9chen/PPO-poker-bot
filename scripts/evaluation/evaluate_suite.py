@@ -12,13 +12,13 @@ from time import perf_counter
 
 import torch
 
-from benchmark_env import hardware
+from poker_bot.evaluation.runtime import hardware
 from poker_bot.agents import HeuristicAgent, RandomAgent, load_policy
 from poker_bot.env import GameConfig
 from poker_bot.evaluation import run_match
 from poker_bot.training.artifacts import atomic_json
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 
 
 def run_case(protocol, protocol_hash, index, output, *, pilot=False):

@@ -13,7 +13,7 @@ ENV PYTHONUNBUFFERED=1 \
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
 COPY models/recovery_policy.pt ./models/recovery_policy.pt
-COPY scripts/build_backend.sh ./scripts/build_backend.sh
-RUN bash scripts/build_backend.sh
+COPY scripts/deployment/build_backend.sh ./scripts/deployment/build_backend.sh
+RUN bash scripts/deployment/build_backend.sh
 
 CMD ["python", "-m", "poker_bot.api", "--host", "0.0.0.0"]

@@ -97,7 +97,7 @@ request duration, and individual inference duration without private cards or IDs
 
 ```sh
 python -m pytest -q
-python scripts/benchmark_api.py --output runs/api_timing.json
+python scripts/benchmarks/benchmark_api.py --output runs/api_timing.json
 ```
 
 The tests cover checkpoint startup, complete real-model hands, settlement after
