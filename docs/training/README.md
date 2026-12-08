@@ -1,9 +1,12 @@
 # Trained model and evaluation handoff
 
-The ready-to-load model is [`models/trained_policy.pt`](../../models/trained_policy.pt), with [metadata](../../models/trained_policy.json). It is seed 1, update 250, after 8,239,474 learner decisions. It is an earlier validation-selected checkpoint, not the final update.
+The current app uses [`models/recovery_policy.pt`](../../models/recovery_policy.pt);
+see [recovery training and independent comparison](RECOVERY.md). The original
+campaign below remains a historical reference.
 
-The [recovery experiment](RECOVERY.md) investigates weak card sensitivity and
-critic interference using fresh policies; its pilots do not replace this model.
+The original [`models/trained_policy.pt`](../../models/trained_policy.pt), with
+[metadata](../../models/trained_policy.json), is seed 1/update 250 after 8,239,474
+learner decisions. Its weights remain unchanged for reproducing the earlier tests.
 
 ## Completed training
 

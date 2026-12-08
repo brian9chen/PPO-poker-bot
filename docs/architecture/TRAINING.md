@@ -5,11 +5,18 @@ Run commands are in [SETUP.md](../../SETUP.md); defaults are in
 heuristic baseline. Random is available for debugging. Checkpoint-pool self-play
 is implemented separately in [SELF_PLAY.md](SELF_PLAY.md).
 
+The [current recovery policy](../training/RECOVERY.md) overrides these legacy
+defaults: 410 inputs, separate actor/critic trunks and clipping budgets,
+learning rewards scaled by 0.01, lambda=1, and entropy over fold/call/raise
+types. Reported game returns remain in BB. A heuristic-supervised start precedes
+self-play PPO and the short final calibration.
+
 ## Learner transitions
 
 `poker_bot.env.gymnasium.PokerGymEnv` wraps `PokerEnv` without changing its rules.
 It exposes `Discrete(9)` and a dictionary with `features` (float32, default shape
-388) and `action_mask` (int8, shape 9). Features reuse encoder schema 1. Legal
+388; recovery shape 410) and `action_mask` (int8, shape 9). The supplied encoder
+selects the feature schema. Legal
 actions must be sampled with the mask; invalid actions raise before changing state.
 The Gymnasium checker test uses mask-aware sampling. Unbounded feature-space
 warnings are expected because the encoder supports varying stack configurations.
@@ -47,8 +54,9 @@ the bare adapter with complete hands.
 Advantages are normalized over the entire rollout. PPO reevaluates each stored
 action with its original mask and minimizes the negative clipped surrogate,
 plus `value_coefficient * 0.5 * mean((value - return)**2)`, minus the entropy term.
-Returns are GAE advantages plus collection-time values. Rewards/value targets stay
-in BB; there is no running reward normalization or learning-rate schedule.
+Returns are GAE advantages plus collection-time values. Legacy defaults keep
+learning targets in BB; `reward_scale=0.01` uses 100-BB units for recovery training.
+This is a fixed scale, not running normalization. There is no learning-rate schedule.
 
 `gamma=1` keeps final chip returns undiscounted by the number of learner decisions.
 Adam uses shuffled minibatches over the collected data. Nonfinite losses/metrics

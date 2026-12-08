@@ -4,6 +4,11 @@ Target: **103/100** = ML **73** + Following Directions **15** + Cohesion **15**.
 
 ## Machine Learning
 
+The current app uses the [recovery policy](../training/RECOVERY.md), with a separate
+200,000-hand old/new final comparison and explicit strength features. Earlier
+campaigns and failure analysis below remain historical evidence; earlier inference
+timings and GTO Wizard results must not be presented as measurements of this model.
+
 Select at most 15 items; each stackable add-on consumes a selection. Each distinct contribution counts once. The recommended 15 below total **94 raw points**, capped at 73. This replaces the original plan’s 5-point architecture claim with 3-point measured inference timing to reduce overlap with custom PPO. Production deployment remains conditional until its operational evidence is verified on the deployed release; without it the other 14 total **84**. Rubric acceptance is determined by course staff.
 
 | # | Claim | Points | Evidence and limits |

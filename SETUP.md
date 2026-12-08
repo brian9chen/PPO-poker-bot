@@ -18,7 +18,7 @@ python -m poker_bot.api
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and select **Start game**. Use legal actions, then **Next hand** after settlement. Refresh restores the session in the same tab. After a hand, expand bot actions in **Hand history** to inspect their sampling probabilities. Bot cards are revealed only at showdown.
 
-The model loads once on CPU from `models/trained_policy.pt`. The API explorer is available locally at `/docs`, and `/healthz` reports the served checkpoint hash. No Node build is needed for local play. A restart ends in-memory sessions; select **Start game** again.
+The model loads once on CPU from `models/recovery_policy.pt`. The API explorer is available locally at `/docs`, and `/healthz` reports the served checkpoint hash. No Node build is needed for local play. A restart ends in-memory sessions; select **Start game** again.
 
 ## Verify the installation
 
@@ -33,10 +33,16 @@ Node 20+ is only needed for browser-client tests and the Vercel static build. Py
 ## Held-out evaluation
 
 ```sh
-python scripts/evaluate.py --agent-a neural --checkpoint-a models/trained_policy.pt --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/trained_match.json
+python scripts/evaluate.py --agent-a neural --checkpoint-a models/recovery_policy.pt --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/trained_match.json
 ```
 
-For the full eight-match, 80,000-hand suite:
+For the current-model comparison (200,000 hands, already recorded in the recovery report):
+
+```sh
+python scripts/evaluate_suite.py --protocol docs/training/data/recovery_final_protocol.json --output-dir runs/recovery-evaluation
+```
+
+For the historical eight-match, 80,000-hand suite using the unchanged original checkpoints:
 
 ```sh
 python scripts/evaluate_suite.py --output-dir runs/evaluation

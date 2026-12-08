@@ -4,6 +4,12 @@ Agents expose `act(observation) -> action_id` and receive only the protected
 `Observation` of the player to act. Terminal/nonacting observations are rejected.
 Built-in agents also expose JSON-compatible `metadata` for match records.
 
+The current served policy uses schema 3: the 388-input base below, two draw inputs,
+and 20 visible-card strength inputs, totaling **410**. Actor and critic each have
+their own two 128-unit Tanh layers (139,530 parameters total). Critic values use
+100-BB units; action probabilities remain the same nine masked IDs. See the
+[recovery report](../training/RECOVERY.md) for feature formulas and training.
+
 ## Baselines
 
 `RandomAgent(seed=0)` samples uniformly among legal IDs using its own RNG.
@@ -64,7 +70,7 @@ remains the default and loads legacy checkpoints unchanged. The
 [draw-feature continuation](../training/DRAW_WARMSTART.md) defines the features
 and zero-column warm start; checkpoint metadata selects the matching schema.
 
-## Neural policy
+## Neural policy and legacy defaults
 
 `ActorCritic(ModelConfig())` has a shared two-layer 128-unit Tanh trunk, nine
 policy logits, and one scalar value in net BB from the acting player's perspective.

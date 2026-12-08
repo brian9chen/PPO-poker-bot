@@ -1,5 +1,9 @@
 # Held-out evaluation and error analysis
 
+This report describes the original policy. The current app's recovery policy has
+a separate [200,000-hand old/new comparison](../training/RECOVERY.md#final-results).
+The original checkpoints, protocol, and results below remain unchanged.
+
 ## Protocol and metrics
 
 The checkpoint was frozen before final testing. [The protocol](../../configs/evaluation.json)

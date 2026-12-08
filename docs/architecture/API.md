@@ -1,6 +1,6 @@
 # Interactive backend
 
-The FastAPI backend plays humans against `models/trained_policy.pt` through the
+The FastAPI backend plays humans against `models/recovery_policy.pt` through the
 same encoder, masked inference, actions, and PokerKit environment used in evaluation.
 The checkpoint is loaded once at startup on CPU. No training or remote service is
 needed. The same process serves the webpage locally; production uses Vercel static
@@ -24,7 +24,7 @@ The launcher uses one worker and disables URL-bearing access logs.
 
 | Environment variable | Default / meaning |
 |---|---|
-| `POKER_MODEL_PATH` | `models/trained_policy.pt`, relative to the working directory |
+| `POKER_MODEL_PATH` | `models/recovery_policy.pt`, relative to the working directory |
 | `POKER_MODEL_SHA256` | Optional lowercase SHA-256; mismatch prevents startup |
 | `POKER_TORCH_THREADS` | `1` |
 | `POKER_SESSION_TTL_SECONDS` | `1800` seconds idle |
@@ -33,7 +33,7 @@ The launcher uses one worker and disables URL-bearing access logs.
 | `POKER_MUTATION_PER_MINUTE` / `POKER_MUTATION_BURST` | `120` / `20`, token bucket per session for actions/new hands |
 
 The current checkpoint SHA-256 is
-`70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d`.
+`817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5`.
 Changing weights on disk does not change a running server. Promote a compatible
 checkpoint deliberately, update any configured expected hash, and restart.
 

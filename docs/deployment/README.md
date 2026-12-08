@@ -9,7 +9,7 @@ The public table is [poker-bot-plum.vercel.app](https://poker-bot-plum.vercel.ap
 - [Earlier split-hosting checks](data/hosting_checks.json): local Docker/proxy verification, not a public-host measurement.
 - [API benchmark](data/api_timing.json): historical localhost latency and memory; [Render-era check](data/render_validation.json): historical constrained Linux emulation.
 
-The hosted model is seed 1/update 250, SHA-256 `70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d`. Do not infer Railway CPU/RAM utilization, configured health-check policy, replica count, or alerting from a successful public request. Those account settings and dashboard metrics require a separate host inspection.
+The current model is the [validated recovery policy](../training/RECOVERY.md), SHA-256 `817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5`. The dated public smoke record identifies the model actually served when checked. Do not infer Railway CPU/RAM utilization, configured health-check policy, replica count, or alerting from a successful public request. Those account settings and dashboard metrics require a separate host inspection.
 
 ## Rate limits and errors
 
