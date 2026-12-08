@@ -16,7 +16,7 @@ python -m pip check
 python -m poker_bot.api
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and select **Start game**. Use legal actions, then **Next hand** after settlement. Refresh restores the session in the same tab. After a hand, expand bot actions in **Hand history** to inspect their sampling probabilities. Bot cards are revealed only at showdown.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and select **Start game**. Use legal actions, then **Next hand** after settlement. Refresh restores the session in the same tab. After a hand, expand bot actions in **Hand history** to inspect their sampling probabilities. Bot cards are revealed after every completed hand, including folds.
 
 The model loads once on CPU from `models/recovery_policy.pt`. The API explorer is available locally at `/docs`, and `/healthz` reports the served checkpoint hash. No Node build is needed for local play. A restart ends in-memory sessions; select **Start game** again.
 

@@ -88,7 +88,7 @@ def human_view(
     # step() returns the next actor's observation, which can contain the bot's cards.
     observation = env.observe(0)
     bot_cards = None
-    if outcome is not None and outcome.reason == "showdown":
+    if observation.terminated:
         bot_cards = env.hand_outcome().hole_cards[1]
     return SessionView(
         session_id=session_id, revision=revision, hand_number=hand_number,

@@ -66,7 +66,8 @@ Sizing and card IDs follow [the environment contract](ENVIRONMENT.md).
 Snapshots contain human cards, public board/history, stacks, bets, pot, legal
 options, hand number, revision, model hash, and session results. `outcome` is null
 during play; afterward it includes the reason and seat-ordered net `rewards_bb`.
-`bot_cards` is null during play and after folds; showdown reveals both bot cards.
+`bot_cards` is null during play; every completed hand reveals both bot cards,
+including when either player folds. Starting the next hand hides them again.
 Seeds, future/burn cards, engine objects, and raw actor observations are excluded.
 Responses use `Cache-Control: no-store`.
 

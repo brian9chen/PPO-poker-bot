@@ -55,15 +55,15 @@ def test_review_records_the_sampled_distribution_once_and_preserves_rng(torch_si
     assert all(item.history_index < len(next_hand.history) for item in store._sessions[view.session_id].bot_decisions)
 
 
-def test_no_bot_decisions_and_fold_privacy(torch_single_threaded, force_bot_action):
+def test_no_bot_decisions_and_fold_review(torch_single_threaded, force_bot_action):
     store = SessionStore(load_policy(CHECKPOINT))
     view = store.create()
     final = store.act(view.session_id, 0, view.revision)
-    assert final.bot_decisions == () and final.bot_cards is None
+    assert final.bot_decisions == () and len(final.bot_cards) == 2
     force_bot_action(0)
     view = store.create()
     final = store.act(view.session_id, 6, view.revision)
-    assert final.bot_cards is None and final.outcome.reason == "fold"
+    assert len(final.bot_cards) == 2 and final.outcome.reason == "fold"
     assert len(final.bot_decisions) == 1 and final.bot_decisions[0].chosen_action_id == 0
     assert set(asdict(final.bot_decisions[0])) == {"history_index", "street", "chosen_action_id", "actions"}
 

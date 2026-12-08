@@ -78,7 +78,7 @@ def test_fold_privacy_and_capability_lifecycle(client):
     assert client.get("/sessions/unknown").status_code == 404
     response = action(client, view, 0)
     final = response.json()
-    assert final["bot_cards"] is None and final["outcome"]["reason"] == "fold"
+    assert len(final["bot_cards"]) == 2 and final["outcome"]["reason"] == "fold"
     assert final["human_total_bb"] == -0.5
     assert response.headers["Cache-Control"] == "no-store"
     assert not {"seed", "rng", "deck", "env", "agent", "observation", "state"} & final.keys()

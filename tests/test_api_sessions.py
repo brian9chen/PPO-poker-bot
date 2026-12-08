@@ -65,12 +65,13 @@ def test_real_checkpoint_completes_repeated_hands_and_accounts_once(served_polic
             assert view.starting_stacks == (400, 400)
 
 
-def test_fold_hides_bot_cards_and_new_hand_keeps_total(served_policy, monkeypatch, force_bot_action):
+def test_fold_reveals_bot_cards_and_new_hand_hides_them(served_policy, monkeypatch, force_bot_action):
     force_bot_action(int(Action.CHECK_CALL))
     store = SessionStore(served_policy)
     initial = store.create()
     final = store.act(initial.session_id, 0, initial.revision)
-    assert final.terminated and final.bot_cards is None
+    assert final.terminated and len(final.bot_cards) == 2
+    assert store.get(final.session_id).bot_cards == final.bot_cards
     assert final.outcome.reason == "fold"
     assert final.human_total_bb == -0.5
     next_hand = store.new_hand(final.session_id, final.revision)
@@ -111,13 +112,13 @@ def test_all_in_runout_and_legal_amounts(served_policy, monkeypatch, force_bot_a
     assert sum(final.stacks) == 800
 
 
-def test_bot_fold_credits_human_without_revealing_cards(served_policy, monkeypatch, force_bot_action):
+def test_bot_fold_credits_human_and_reveals_cards(served_policy, monkeypatch, force_bot_action):
     force_bot_action(int(Action.FOLD))
     store = SessionStore(served_policy)
     initial = store.create()
     final = store.act(initial.session_id, 6, initial.revision)
     assert final.history[-1].player == 1 and final.outcome.reason == "fold"
-    assert final.bot_cards is None and final.human_total_bb == 1.0
+    assert len(final.bot_cards) == 2 and final.human_total_bb == 1.0
 
 
 def test_public_view_does_not_serialize_private_state(served_policy):
