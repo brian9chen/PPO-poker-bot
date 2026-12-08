@@ -45,6 +45,7 @@ class ActionEvaluation:
     log_probabilities: torch.Tensor
     entropy: torch.Tensor
     values: torch.Tensor
+    type_entropy: torch.Tensor | None = None
 
 
 class ActorCritic(nn.Module):
@@ -109,4 +110,7 @@ class ActorCritic(nn.Module):
             raise ValueError("action ID is out of range")
         if not masks.gather(1, actions[:, None]).all():
             raise ValueError("cannot evaluate an illegal action")
-        return ActionEvaluation(distribution.log_prob(actions), distribution.entropy(), values)
+        probabilities = distribution.probs
+        types = torch.stack((probabilities[:, 0], probabilities[:, 1], probabilities[:, 2:].sum(-1)), -1)
+        type_entropy = -(types * types.clamp_min(1e-12).log()).sum(-1)
+        return ActionEvaluation(distribution.log_prob(actions), distribution.entropy(), values, type_entropy)

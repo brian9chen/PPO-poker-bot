@@ -7,6 +7,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import torch
+
 from poker_bot.training.artifacts import atomic_json
 
 
@@ -18,7 +20,11 @@ def main():
     p.add_argument("--updates", type=int, default=100)
     p.add_argument("--num-workers", type=int, default=16)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--config", type=Path, default=Path("configs/ppo_recovery.json"))
+    p.add_argument("--grouped-prior", action="store_true")
     args = p.parse_args()
+    if args.device == "auto":
+        args.device = "cuda" if torch.cuda.is_available() and torch.cuda.get_device_capability(0) >= (7, 5) else "cpu"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     commands = []
     def run(arguments):
@@ -28,11 +34,11 @@ def main():
     if args.bootstrap:
         bootstrap = args.output_dir / "bootstrap"
         run(["scripts/bootstrap_policy.py", "--output-dir", bootstrap, "--workers", args.num_workers,
-             "--seed", args.seed, "--device", args.device])
+             "--seed", args.seed, "--device", args.device, *(["--grouped-prior"] if args.grouped_prior else [])])
         init = ["--init-policy", bootstrap / "policy.pt"]
         run(["scripts/policy_health.py", bootstrap / "policy.pt", "--output", bootstrap / "health.json"])
     training = args.output_dir / "training"
-    run(["scripts/train.py", "--config", "configs/ppo_recovery.json", "--output-dir", training,
+    run(["scripts/train.py", "--config", args.config, "--output-dir", training,
          "--seed", args.seed, "--num-workers", args.num_workers, "--device", args.device,
          "--updates", min(2, args.updates), "--validate", *init])
     rows = [json.loads(line) for line in (training / "metrics.jsonl").read_text().splitlines()]

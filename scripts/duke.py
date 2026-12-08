@@ -57,7 +57,7 @@ def main():
     for name in ("setup", "smoke", "benchmark", "pilot", "train", "resume", "warmstart", "recovery"):
         item = sub.add_parser(name)
         item.add_argument("--workers", type=int, default=16)
-        item.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+        item.add_argument("--device", choices=("cpu", "cuda", "auto") if name == "recovery" else ("cpu", "cuda"), default="cuda")
         item.add_argument("--gpu-type", default="a5000")
         item.add_argument("--hours", type=int, default=2 if name != "train" else 8)
         item.add_argument("--memory-gb", type=int, default=32)
@@ -67,6 +67,8 @@ def main():
         if name == "recovery":
             item.add_argument("--bootstrap", action="store_true")
             item.add_argument("--seed", type=int, default=42)
+            item.add_argument("--config", default="configs/ppo_recovery.json")
+            item.add_argument("--grouped-prior", action="store_true")
     fetch = sub.add_parser("fetch")
     fetch.add_argument("run", help="path relative to remote runs/")
     fetch.add_argument("--output", type=Path)
@@ -119,14 +121,14 @@ def main():
         return
     if args.workers < 1 or args.hours < 1 or args.memory_gb < 1:
         parser.error("workers, memory, and hours must be positive")
-    gpu = args.device == "cuda" or args.command in ("setup", "smoke", "benchmark", "pilot")
+    gpu = args.device in ("cuda", "auto") or args.command in ("setup", "smoke", "benchmark", "pilot")
     command = ["sbatch", "--test-only" if args.test_only else "--parsable", "--chdir", release,
                "--job-name", f"poker-{args.command}", "--partition", "compsci-gpu" if gpu else "compsci",
                "--nodes=1", "--ntasks=1", f"--cpus-per-task={max(4, args.workers + 1)}", f"--mem={args.memory_gb}G",
                f"--time={args.hours}:00:00", "--signal=USR1@180", f"--output={root}/logs/{args.command}-%A_%a.log",
                f"--export=ALL,POKER_ROOT={root}"]
     if gpu:
-        command.append(f"--gres=gpu:{args.gpu_type}:1")
+        command.append("--gres=gpu:1" if args.gpu_type == "any" else f"--gres=gpu:{args.gpu_type}:1")
     if args.command == "train" and not args.test_only:
         command.append("--array=0-2%3")
     elif args.command == "train":
@@ -137,9 +139,11 @@ def main():
         command += ["scripts/slurm/run.sh", args.command]
         if args.command in ("pilot", "train", "resume", "warmstart", "recovery"):
             if args.command == "recovery":
-                command += ["--seed", str(args.seed)]
+                command += ["--seed", str(args.seed), "--config", args.config]
                 if args.bootstrap:
                     command.append("--bootstrap")
+                if args.grouped_prior:
+                    command.append("--grouped-prior")
             if args.command == "warmstart":
                 checkpoint = args.checkpoint or "models/trained_policy.pt"
                 if Path(checkpoint).is_absolute() or ".." in Path(checkpoint).parts or checkpoint not in state["files"]:

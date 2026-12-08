@@ -58,6 +58,7 @@ def main():
     p.add_argument("--epochs", type=int, default=12)
     p.add_argument("--device", default="cuda")
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--grouped-prior", action="store_true")
     args = p.parse_args()
     if args.samples < 1000 or args.workers < 1:
         p.error("need at least 1000 samples and one worker")
@@ -96,7 +97,12 @@ def main():
             x, mask, target = [v[indices] for v in data]
             logits, _ = agent.model(x)
             logp = torch.log_softmax(logits.masked_fill(~mask, -torch.inf), -1).masked_fill(~mask, 0)
-            soft = .9 * torch.nn.functional.one_hot(target, 9) + .1 * mask / mask.sum(-1, keepdim=True)
+            prior = mask / mask.sum(-1, keepdim=True)
+            if args.grouped_prior:
+                groups = mask[:, :2].sum(-1, keepdim=True) + mask[:, 2:].any(-1, keepdim=True)
+                prior = mask / groups
+                prior[:, 2:] /= mask[:, 2:].sum(-1, keepdim=True).clamp_min(1)
+            soft = .9 * torch.nn.functional.one_hot(target, 9) + .1 * prior
             loss = -(soft * logp).sum(-1).mean()
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -115,6 +121,7 @@ def main():
     atomic_json(args.output_dir / "bootstrap.json", {"seed": args.seed, "samples": args.samples,
         "validation_samples": len(validation[2]), "teacher": HeuristicAgent().metadata,
         "label_smoothing": .1, "behavior": "65% check/call, 20% teacher, 15% uniform legal",
+        "smoothing_prior": "uniform action types" if args.grouped_prior else "uniform legal actions",
         "source": "fresh weights; heuristic supervision, not an external solver",
         "encoder": encoder.metadata, "model": asdict(agent.model.config), "history": history,
         "elapsed_seconds": perf_counter() - started})

@@ -18,6 +18,7 @@ class PPOLoss:
     entropy: torch.Tensor
     approximate_kl: torch.Tensor
     clip_fraction: torch.Tensor
+    action_entropy: torch.Tensor
 
 
 def ppo_loss(evaluation: ActionEvaluation, old_log_probabilities, advantages, returns, config: PPOConfig) -> PPOLoss:
@@ -27,12 +28,14 @@ def ppo_loss(evaluation: ActionEvaluation, old_log_probabilities, advantages, re
         ratio * advantages, ratio.clamp(1 - config.clip_range, 1 + config.clip_range) * advantages,
     ).mean()
     value = 0.5 * (evaluation.values - returns).square().mean()
-    entropy = evaluation.entropy.mean()
+    if config.entropy_by_type and evaluation.type_entropy is None:
+        raise ValueError("action-type entropy requires grouped action probabilities")
+    entropy = (evaluation.type_entropy if config.entropy_by_type else evaluation.entropy).mean()
     total = policy + config.value_coefficient * value - config.entropy_coefficient * entropy
     with torch.no_grad():
         approximate_kl = (torch.expm1(log_ratio) - log_ratio).mean()
         clip_fraction = ((ratio - 1).abs() > config.clip_range).float().mean()
-    return PPOLoss(total, policy, value, entropy, approximate_kl, clip_fraction)
+    return PPOLoss(total, policy, value, entropy, approximate_kl, clip_fraction, evaluation.entropy.mean())
 
 
 def gradient_diagnostics(model, loss, config):
@@ -66,7 +69,7 @@ def update_ppo(
     )}
     advantages = tensors["advantages"]
     tensors["advantages"] = (advantages - advantages.mean()) / (advantages.std(unbiased=False) + 1e-8)
-    totals = {name: 0.0 for name in ("policy_loss", "value_loss", "entropy", "approximate_kl", "clip_fraction", "gradient_norm", "total_loss")}
+    totals = {name: 0.0 for name in ("policy_loss", "value_loss", "entropy", "approximate_kl", "clip_fraction", "gradient_norm", "total_loss", "action_entropy")}
     samples = minibatches = 0
     early_stopped = False
     diagnostics = None
@@ -98,7 +101,8 @@ def update_ppo(
             optimizer.step()
             count = len(indices)
             values = torch.stack([value.detach() for value in (
-                loss.policy, loss.value, loss.entropy, loss.approximate_kl, loss.clip_fraction, norm, loss.total)]).cpu().tolist()
+                loss.policy, loss.value, loss.entropy, loss.approximate_kl, loss.clip_fraction, norm, loss.total,
+                loss.action_entropy)]).cpu().tolist()
             for name, value in zip(totals, values):
                 totals[name] += value * count
             samples += count

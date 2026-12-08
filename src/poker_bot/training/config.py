@@ -38,11 +38,12 @@ class PPOConfig:
     reward_scale: float = 1.0
     opponent_mix: str = "legacy"
     validation_seed: int = 10_000_000
+    entropy_by_type: bool = False
 
     def __post_init__(self):
         if type(self.draw_features) is not bool:
             raise ValueError("draw_features must be boolean")
-        for name in ("strength_features", "separate_value_network"):
+        for name in ("strength_features", "separate_value_network", "entropy_by_type"):
             if type(getattr(self, name)) is not bool:
                 raise ValueError(f"{name} must be boolean")
         if self.opponent_mix not in ("legacy", "recovery"):

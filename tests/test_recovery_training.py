@@ -84,7 +84,7 @@ def test_recovery_mixture_and_baseline_random_generators():
 def test_recovery_exact_resume_and_critic_isolation(tmp_path):
     config = PPOConfig(updates=2, opponent="self_play", opponent_mix="recovery", num_envs=4,
         rollout_steps=48, epochs=1, minibatch_size=32, draw_features=True, strength_features=True,
-        separate_value_network=True, reward_scale=.01, pool_interval=1)
+        separate_value_network=True, reward_scale=.01, pool_interval=1, entropy_by_type=True)
     with PPOTrainer(config) as full:
         first = full.step()
         assert first["critic_to_actor_trunk_gradient_norm"] == 0
@@ -95,6 +95,32 @@ def test_recovery_exact_resume_and_critic_isolation(tmp_path):
             for key in ("returns", "policy_loss", "value_loss", "entropy", "actor_gradient_norm", "critic_gradient_norm"):
                 assert row[key] == second[key]
             assert all(torch.equal(v, resumed.agent.model.state_dict()[k]) for k,v in full.agent.model.state_dict().items())
+
+
+def test_type_entropy_does_not_reward_extra_raise_sizes():
+    import math
+    from poker_bot.training import ppo_loss
+    agent = PolicyAgent.untrained()
+    with torch.no_grad():
+        agent.model.policy_head.weight.zero_()
+        agent.model.policy_head.bias.zero_()
+        agent.model.policy_head.bias[:2].fill_(math.log(7))
+    x = torch.zeros(1, 388)
+    full = agent.model.evaluate_actions(x, torch.ones(1,9,dtype=torch.bool), torch.tensor([1]))
+    assert full.type_entropy.item() == pytest.approx(math.log(3))
+    assert full.entropy.item() > full.type_entropy.item()
+    with torch.no_grad():
+        agent.model.policy_head.bias.zero_()
+    mask = torch.tensor([[True,True,True,False,False,False,False,False,False]])
+    reduced = agent.model.evaluate_actions(x, mask, torch.tensor([1]))
+    assert reduced.type_entropy.item() == pytest.approx(math.log(3))
+    mask[:,2] = False
+    binary = agent.model.evaluate_actions(x, mask, torch.tensor([1]))
+    assert binary.type_entropy.item() == pytest.approx(math.log(2))
+    loss = ppo_loss(binary, binary.log_probabilities.detach(), torch.ones(1), torch.zeros(1),
+                    PPOConfig(entropy_by_type=True))
+    loss.total.backward()
+    assert all(torch.isfinite(p.grad).all() for p in agent.model.parameters())
 
 
 @pytest.mark.parametrize("changes", [{"reward_scale": 0}, {"reward_scale": float("nan")},
