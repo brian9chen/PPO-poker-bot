@@ -39,10 +39,20 @@ def policy_health(agent):
                          "fold": float(p[0]), "call": float(p[1]), "raise": float(p[2:].sum()),
                          "entropy": float(batch.entropy[i])})
     separation = [rows[i + 3]["fold"] - rows[i]["fold"] for i in (0, 4, 8)]
+    board_cases = (("set", "Qh7c2d"), ("underpair", "AhKc2d"), ("overpair", "Jh7c2d"))
+    board_observations = [replace(base, hole_cards=cards("QdQs"), board_cards=cards(board))
+                          for _, board in board_cases]
+    board_batch = agent.infer_batch(board_observations)
+    board_rows = [{"case": name, "hole": "QdQs", "board": board,
+                   "fold": float(p[0]), "call": float(p[1]), "raise": float(p[2:].sum())}
+                  for (name, board), p in zip(board_cases, board_batch.probabilities)]
     return {"checkpoint": agent.checkpoint, "purpose": "Counterfactual validation diagnostics; not optimal-action labels",
             "board": "Qh7c2d", "rows": rows, "mean_air_minus_set_fold_probability": float(np.mean(separation)),
             "mean_set_fold_probability": float(np.mean([rows[i]["fold"] for i in (0, 4, 8)])),
-            "mean_top_pair_continue_probability": float(np.mean([1 - rows[i]["fold"] for i in (1, 5, 9)]))}
+            "mean_top_pair_continue_probability": float(np.mean([1 - rows[i]["fold"] for i in (1, 5, 9)])),
+            "same_hole_different_boards": board_rows,
+            "board_probability_l1_set_underpair": float(np.abs(board_batch.probabilities[0]
+                                                                - board_batch.probabilities[1]).sum())}
 
 
 def main():

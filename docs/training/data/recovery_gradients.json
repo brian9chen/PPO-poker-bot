@@ -1,0 +1,53 @@
+{
+  "purpose": "Each model measured on its own on-policy rollout; not a performance comparison",
+  "legacy_checkpoint": {
+    "path": "models/trained_policy.pt",
+    "sha256": "70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d",
+    "format_version": 1
+  },
+  "environment_seeds": "90000000 through 90000007",
+  "legacy": {
+    "samples": 4110,
+    "model": {
+      "input_dim": 388,
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "action_dim": 9,
+      "separate_value_network": false
+    },
+    "reward_scale": 1.0,
+    "gae_lambda": 0.95,
+    "entropy_coefficient": 0.01,
+    "value_loss": 1932.0299072265625,
+    "entropy": 0.17995691299438477,
+    "actor_gradient_norm": 0.12552572786808014,
+    "critic_gradient_norm": 424.93353271484375,
+    "actor_trunk_gradient_norm": 0.0891830176115036,
+    "critic_to_actor_trunk_gradient_norm": 418.3416442871094,
+    "critic_actor_trunk_gradient_ratio": 4690.82177734375
+  },
+  "recovery_initialization": {
+    "samples": 4109,
+    "model": {
+      "input_dim": 410,
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "action_dim": 9,
+      "separate_value_network": true
+    },
+    "reward_scale": 0.01,
+    "gae_lambda": 1.0,
+    "entropy_coefficient": 0.03,
+    "value_loss": 0.6408697366714478,
+    "entropy": 1.8664213418960571,
+    "actor_gradient_norm": 0.1252242922782898,
+    "critic_gradient_norm": 1.8525182008743286,
+    "actor_trunk_gradient_norm": 0.0018645336385816336,
+    "critic_to_actor_trunk_gradient_norm": 0.0,
+    "critic_actor_trunk_gradient_ratio": 0.0
+  }
+}

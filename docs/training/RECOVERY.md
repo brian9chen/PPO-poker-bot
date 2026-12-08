@@ -93,12 +93,15 @@ Submitted December 7, 2026, Eastern time:
 | 14142037 | Fresh network, direct PPO | 100 updates |
 
 Both use seed 42, 128 environments, 32,768 decisions per batch, eight CPU rollout
-workers, one A6000 GPU, nine allocated CPUs, 16 GiB RAM, and a two-hour job limit.
+workers, nine allocated CPUs, and 16 GiB RAM. The supervised job requests an A6000
+and two hours; the direct PPO job was moved to an RTX 5000 and one hour to improve
+backfill availability. The installed Torch build supports both GPU architectures.
 Eight workers were chosen because larger allocations had much longer queue
 estimates. Each pilot targets about 3.3 million learner decisions, with normal
 hand-draining overshoot. The first two updates are a smoke test, followed by a
 resume to update 100. No existing policy supplies weights or opponent snapshots.
 Source release: `946eefc89b246c0a`; configuration: `configs/ppo_recovery.json`.
+The [gradient record](data/recovery_gradients.json) preserves the initial measurements.
 
 The supervised arm first learns the existing heuristic from 100,000 generated
 public-information observations, with independently generated supervised
@@ -107,6 +110,36 @@ legal action, to reach later streets. Twelve supervised epochs use 0.1 legal-act
 label smoothing. This supplies basic card-dependent behavior before PPO; it is
 heuristic imitation, not solver training or an external poker benchmark. Both
 pilots use the same PPO configuration afterward, with fresh Adam state.
+
+## Follow-up: balance exploration by action type
+
+The first pilot restored card sensitivity and useful calling. Its update-25
+screen scored +2,124.80 bb/100 against random, but -152.62 against the heuristic;
+update 75 improved to +2,438.40 and -70.42 respectively. These small validation
+screens do not establish final performance or justify automatic promotion.
+
+Flat categorical entropy treats up to seven raise sizes as separate choices,
+beside one fold and one call. Its maximum can therefore allocate 7/9 probability
+to raising. This is a plausible contributor to excessive aggression, not an
+isolated causal finding. A follow-up uses
+`H_type = -sum(P(type) * log(P(type)))`, where the types are fold, check/call,
+and raise, and `P(raise)` sums all legal raise sizes. Its maximum treats the
+three available types equally. It does not force equal probabilities during play.
+Supervised label smoothing similarly allocates its 0.1 prior mass equally among
+available types, then uniformly across legal raise sizes. Masks remain enforced.
+
+The queued fresh-only comparison **14142037 was cancelled before starting**.
+It was replaced with **14142501**, a supervised-start plus action-type-entropy
+pilot using `configs/ppo_recovery_types.json`, source release `d8fd4ab84671cad7`.
+This pilot requests any GPU to reduce queue delay; it uses CUDA on supported
+devices and CPU optimization if assigned an older GPU unsupported by the
+installed Torch build. Actual optimization hardware is recorded in `runtime.json`.
+Its limit is one hour, with the same eight rollout workers, 16 GiB allocation,
+and 100-update target. The updated full suite passes **341 tests**.
+
+For this variant, the logged `entropy` is over action types; `action_entropy`
+retains the ordinary nine-action entropy for comparison. The action IDs, neural
+output dimension, and inference sampling are unchanged.
 
 ## How we judge the result
 
@@ -132,5 +165,6 @@ Important outputs must be fetched because [Duke scratch is not backed up](https:
 ```sh
 python scripts/duke.py recovery --bootstrap --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
 python scripts/duke.py recovery --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
+python scripts/duke.py recovery --bootstrap --grouped-prior --config configs/ppo_recovery_types.json --workers 8 --memory-gb 16 --gpu-type any --device auto --updates 100 --hours 1
 python scripts/duke.py fetch recovery-JOBID
 ```
