@@ -5,7 +5,7 @@
 !src/
 !src/**
 !models/
-!models/trained_policy.pt
+!models/recovery_policy.pt
 !scripts/
 !scripts/build_backend.sh
 **/__pycache__
