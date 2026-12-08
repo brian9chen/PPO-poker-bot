@@ -123,6 +123,31 @@ def test_type_entropy_does_not_reward_extra_raise_sizes():
     assert all(torch.isfinite(p.grad).all() for p in agent.model.parameters())
 
 
+def test_serving_default_uses_recovery_checkpoint_and_completes_hand():
+    import json
+    from pathlib import Path
+    from fastapi.testclient import TestClient
+    from poker_bot.api.app import create_app
+    from poker_bot.api.settings import Settings
+    settings = Settings()
+    assert settings.model_path == Path("models/recovery_policy.pt")
+    expected = json.loads(Path("models/recovery_policy.json").read_text())["sha256"]
+    app = create_app(settings)
+    with TestClient(app) as client:
+        assert client.get("/healthz").json()["model_sha256"] == expected
+        assert app.state.sessions.policy.encoder.input_dim == 410
+        view = client.post("/sessions").json()
+        for _ in range(100):
+            if view["terminated"]:
+                break
+            response = client.post(f"/sessions/{view['session_id']}/actions",
+                json={"action_id": 1, "expected_revision": view["revision"]})
+            assert response.status_code == 200
+            view = response.json()
+        assert view["terminated"] and sum(view["outcome"]["rewards_bb"]) == 0
+        assert view["bot_decisions"] is not None
+
+
 @pytest.mark.parametrize("changes", [{"reward_scale": 0}, {"reward_scale": float("nan")},
     {"strength_features": 1}, {"separate_value_network": 1}, {"opponent_mix": "invalid"}])
 def test_recovery_invalid_config(changes):

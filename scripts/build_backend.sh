@@ -16,7 +16,7 @@ torch.set_num_threads(1)
 for name in ("index.html", "style.css", "app.js", "client.mjs"):
     if not (Path("src/web") / name).is_file():
         raise RuntimeError(f"Missing web asset: {name}")
-policy = load_policy(os.environ.get("POKER_MODEL_PATH", "models/trained_policy.pt"), device="cpu")
+policy = load_policy(os.environ.get("POKER_MODEL_PATH", "models/recovery_policy.pt"), device="cpu")
 expected = os.environ.get("POKER_MODEL_SHA256")
 if expected and expected != policy.checkpoint["sha256"]:
     raise RuntimeError("Checkpoint SHA-256 does not match POKER_MODEL_SHA256")

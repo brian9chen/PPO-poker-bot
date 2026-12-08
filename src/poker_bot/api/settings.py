@@ -8,7 +8,7 @@ import re
 
 @dataclass(frozen=True, slots=True)
 class Settings:
-    model_path: Path = Path("models/trained_policy.pt")
+    model_path: Path = Path("models/recovery_policy.pt")
     model_sha256: str | None = None
     torch_threads: int = 1
     session_ttl_seconds: float = 1800
@@ -30,7 +30,7 @@ class Settings:
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
-            model_path=Path(os.environ.get("POKER_MODEL_PATH", "models/trained_policy.pt")),
+            model_path=Path(os.environ.get("POKER_MODEL_PATH", "models/recovery_policy.pt")),
             model_sha256=os.environ.get("POKER_MODEL_SHA256"),
             torch_threads=int(os.environ.get("POKER_TORCH_THREADS", "1")),
             session_ttl_seconds=float(os.environ.get("POKER_SESSION_TTL_SECONDS", "1800")),

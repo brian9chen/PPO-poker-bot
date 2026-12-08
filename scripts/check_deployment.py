@@ -125,7 +125,7 @@ def check_deployment(base_url, expected_sha256, *, hands=3, require_review=False
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="https://poker-bot-plum.vercel.app")
-    parser.add_argument("--expected-sha256", default=hashlib.sha256((ROOT / "models/trained_policy.pt").read_bytes()).hexdigest())
+    parser.add_argument("--expected-sha256", default=hashlib.sha256((ROOT / "models/recovery_policy.pt").read_bytes()).hexdigest())
     parser.add_argument("--hands", type=int, default=3)
     parser.add_argument("--require-review", action="store_true")
     parser.add_argument("--output", type=Path)
