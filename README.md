@@ -56,4 +56,3 @@ This is Brian Chen’s individual project. I directed the design, experiments, a
 | `models/` | Current policy, metadata, and historical evaluation checkpoints |
 | `docs/` | Architecture, results, reproduction, deployment, and [figure index](docs/README.md#figures) |
 | `videos/` | Links to both recordings |
-| `data/`, `notebooks/` | Reserved course directories; deals are generated and analysis uses scripts |
