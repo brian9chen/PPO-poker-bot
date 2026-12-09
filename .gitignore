@@ -3,6 +3,9 @@
 /runs/
 /docs/submission/
 
+# Local video recordings
+/videos/*.mp4
+
 # Word lock files
 ~$*.docx
 
