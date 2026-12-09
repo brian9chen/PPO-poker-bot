@@ -1,4 +1,4 @@
-# Neural Heads-Up Poker Agent
+# PokerBot: A Compact Neural Network for Heads-Up Poker
 
 [Play the app](https://poker-bot-plum.vercel.app/) · [Setup](SETUP.md) · [Results and figures](docs/README.md)
 
