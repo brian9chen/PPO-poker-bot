@@ -1,14 +1,14 @@
 # Neural Heads-Up Poker Agent
 
-[Play the public app](https://poker-bot-plum.vercel.app/) · [Setup](SETUP.md) · [Documentation](docs/README.md)
+[Play the app](https://poker-bot-plum.vercel.app/) · [Setup](SETUP.md) · [Results and figures](docs/README.md)
 
 ## What it Does
 
-This project asks whether a compact neural network trained with PPO self-play can learn an effective heads-up No-Limit Texas Hold’em strategy against conventional agents. A custom PokerKit environment generates protected player observations, derived poker features, nine legal action presets, and rewards in big blinds. A custom PyTorch PPO trainer learns against a frozen checkpoint pool; validation selects a portable policy for independent evaluation and human-versus-model play at 200 BB. The browser table uses a Vercel frontend and Railway CPU backend. Completed hands expose the bot’s sampled action distributions through expandable history. No account, training run, or external API key is needed to play locally.
+Can a compact neural network learn useful heads-up No-Limit Texas Hold’em strategy through self-play? This project trains a PyTorch policy with a custom PPO implementation and frozen opponent pool, then tests it against heuristic and random agents. PokerKit handles poker rules; the project supplies protected observations, derived card and betting features, nine legal action presets, and chip-return rewards. A browser app lets people play the selected model at 200 BB and inspect its action probabilities after each hand. Vercel hosts the frontend and Railway serves the model on CPU. Training data comes from simulated play.
 
 ## Quick Start
 
-Try [the hosted table](https://poker-bot-plum.vercel.app/), or run from the repository root with Python 3.11+:
+Try [the hosted table](https://poker-bot-plum.vercel.app/), or run locally with Python 3.11+:
 
 ```sh
 python3 -m venv .venv
@@ -17,42 +17,43 @@ python -m pip install -r requirements.txt
 python -m poker_bot.api
 ```
 
-Open [the local table](http://127.0.0.1:8000/) and select **Start game**. The current checkpoint is `models/recovery_policy.pt`. Sessions reset stacks to 200 BB each hand and retain cumulative results; server restarts end active sessions. See [SETUP.md](SETUP.md) for verification and deployment.
+Open [localhost:8000](http://127.0.0.1:8000/) and select **Start game**. No account, API key, GPU, or training run is needed. The included model is `models/recovery_policy.pt`. Stacks reset each hand; results accumulate for the session. See [SETUP.md](SETUP.md) for tests and reproduction.
 
 ## Video Links
 
-- Demo, 3–5 minutes: **pending recording and direct link**.
-- Technical walkthrough, 5–10 minutes: **pending recording and direct link**.
+- [Demo](https://www.youtube.com/watch?v=aP62L08mXo4)
+- [Technical walkthrough](https://www.youtube.com/watch?v=clCudsg6cSc)
 
-The [submission checklist and recording outline](docs/submission/CHECKLIST.md) track these remaining deliverables.
+Both links and key timestamps are also in [`videos/`](videos/README.md).
 
 ## Evaluation
 
-The recovery policy adds explicit hand-strength features, separate actor/critic networks, and exploration over fold/call/raise types. It starts with project-heuristic supervision, then self-play PPO and a short calibration phase: **1,982,956 PPO decisions contributed to the selected weights**. The old model supplied neither initialization nor opponents.
+The selected recovery model uses 410 features, separate actor/critic networks, scaled learning rewards, and exploration over fold/call/raise types. It learned from 100,000 project-heuristic examples followed by **1,982,956 PPO decisions**. Validation selected the checkpoint before final testing.
 
-The candidate was frozen using validation, then compared with the old model on **50,000 fresh hands per opponent and model** at 200 BB: 200,000 hands total, using seat-swapped deal pairs.
+The original and recovery models each played **50,000 fresh hands per opponent** at 200 BB: 200,000 hands total. Each deal was replayed with seats swapped.
 
-| Opponent | Old bb/100 | Current bb/100 | Paired improvement, 95% interval |
+| Opponent | Original bb/100 | Recovery bb/100 | Paired improvement [95% interval] |
 |---|---:|---:|---:|
 | Heuristic | -1.53 | +124.76 | +126.29 [+99.73, +152.85] |
 | Random | +144.51 | +1,082.24 | +937.73 [+865.67, +1,009.79] |
 
-The [recovery report](docs/training/RECOVERY.md) includes formulas, losses, failure diagnosis, behavioral probes, variance, showdown rates, and reproduction. The model responds to cards and board context and uses calling; these toy opponents do not establish general poker strength or near-GTO play.
+The [recovery report](docs/training/RECOVERY.md) includes training curves, failure diagnosis, behavioral probes, return variance, showdown win rates, and reproduction commands. These simple opponents do not establish general poker strength or near-GTO play. Several changes were combined, so the comparison does not isolate their individual effects.
 
-Historical evidence remains reproducible: the [original three-seed campaign](docs/training/README.md), [80,000-hand evaluation/error analysis](docs/evaluation/README.md), and unsuccessful [draw-feature continuation](docs/training/DRAW_WARMSTART.md). The [GTO Wizard benchmark](docs/evaluation/GTO_WIZARD.md) covers the old model only (2,020 hands before the author stopped it). [Earlier timing](docs/evaluation/data/selected_policy_timing.json) also describes the old model; current hosted checks are in [deployment operations](docs/deployment/README.md).
+Earlier experiments remain available: [original training](docs/training/README.md), [80,000-hand evaluation and error analysis](docs/evaluation/README.md), and [draw-feature continuation](docs/training/DRAW_WARMSTART.md). The [partial GTO Wizard benchmark](docs/evaluation/GTO_WIZARD.md) and [inference timing](docs/evaluation/data/selected_policy_timing.json) describe the original model. [Current public checks](docs/deployment/README.md) verify the recovery model and app.
 
-Poker is a meaningful imperfect-information learning problem: [DeepStack](https://arxiv.org/abs/1701.01724) provides related poker research, while [PPO](https://arxiv.org/abs/1707.06347) supplies the optimization method used here. This project evaluates a simpler direct policy-learning approach and does not reproduce DeepStack.
+Poker research such as [DeepStack](https://arxiv.org/abs/1701.01724) motivates learning under hidden information. This project uses [PPO](https://arxiv.org/abs/1707.06347) to study a simpler direct policy-learning approach.
+
+## Individual Contributions
+
+This is Brian Chen’s individual project. I directed the design, experiments, and evaluation and recorded both videos. [ATTRIBUTION.md](ATTRIBUTION.md) describes substantial Codex assistance and external resources.
 
 ## Repository Structure
 
-| Path | Purpose |
+| Path | Contents |
 |---|---|
-| `src/poker_bot/` | Environment, agents, PPO/self-play, evaluation, API |
-| `src/web/` | Browser table and recoverable session client |
-| `configs/`, `scripts/`, `tests/` | Reproduction settings, entry points, verification |
-| `models/` | Served policy, metadata, evaluation reference checkpoints |
-| `docs/` | Architecture, training, evaluation, deployment, submission evidence |
-| `data/`, `notebooks/`, `videos/` | Course artifact locations; no external training dataset |
-| `runs/`, `context/` | Ignored local outputs and planning; not grader evidence |
-
-This is an individual project. See [ATTRIBUTION.md](ATTRIBUTION.md) for AI assistance and external resources, and the [rubric evidence matrix](docs/submission/SELF_ASSESSMENT.md) for the 103/100 target and remaining submission work.
+| `src/poker_bot/`, `src/web/` | Environment, agents, PPO/self-play, evaluation, API, browser table |
+| `configs/`, `scripts/`, `tests/` | Experiment settings, runnable tools, correctness checks |
+| `models/` | Current policy, metadata, and historical evaluation checkpoints |
+| `docs/` | Architecture, results, reproduction, deployment, and [figure index](docs/README.md#figures) |
+| `videos/` | Links to both recordings |
+| `data/`, `notebooks/` | Reserved course directories; deals are generated and analysis uses scripts |

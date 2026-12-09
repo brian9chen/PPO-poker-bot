@@ -1,4 +1,4 @@
-# Trained model and evaluation handoff
+# Original training campaign
 
 The current app uses [`models/recovery_policy.pt`](../../models/recovery_policy.pt);
 see [recovery training and independent comparison](RECOVERY.md). The original
@@ -18,7 +18,7 @@ Three independent 200 BB self-play runs completed 916 updates each: **91,125,822
 | 1 | 30,729,336 | 88.6 | 6.82 |
 | 2 | 30,229,791 | 92.1 | 6.76 |
 
-[Run settings and provenance](data/main_training_runs.json), [all update metrics](data/main_training_metrics.csv), and [training curves](figures/main_training.png) are retained. Full resumable states and periodic exports are also downloaded under ignored `runs/duke/main-14097167/`. The inference export is portable to CPU.
+[Run settings and provenance](data/main_training_runs.json), [all update metrics](data/main_training_metrics.csv), and [training curves](figures/main_training.png) are retained. The inference export is portable to CPU.
 
 ## Local validation
 
@@ -35,18 +35,6 @@ The original heuristic-only selection (seed 1, update 400) scored +43.34 bb/100 
 
 Later checkpoints regressed and seed 1 became nearly deterministic (final mean entropy about 0.02). Retaining earlier exports mattered. These observations support checkpoint selection and a discussion of self-play instability; they do not establish strategic convergence. More training was not clearly justified, so the campaign stopped with the stronger retained model.
 
-## Evidence to explain
-
-| Work | Evidence and explanation |
-|---|---|
-| Custom PPO | `training/rollouts.py` and `training/ppo.py`: learner-only complete-hand trajectories, GAE, clipped probability ratios, value regression, entropy and gradient clipping. |
-| Self-play | Frozen opponent snapshots, 20% heuristic / 40% newest / 40% older sampling, promotions every 25 updates, bounded pool of eight; actual opponent IDs/counts are in the run manifest. |
-| GPU training | Runtime records identify CUDA and A6000 GPUs; weights changed and gradients/updates executed on GPU. CPU rollout parallelism supplies the main speedup; do not claim CUDA beat CPU optimization. |
-| Training curves | Policy/value losses, entropy, KL, clipping and validation are plotted across three seeds. Losses can rise when the opponent distribution changes; validation assesses playing results. |
-| Baseline comparison | Trained and initial policies evaluated against fixed heuristic/random agents with stated stacks, seeds, sample counts and uncertainty. |
-
-These support the corresponding rubric discussions; final claims should follow the course rubric and its overlap rules. Three random seeds are replication, not three hyperparameter configurations. Formal error analysis, independent testing, and showdown metrics are now recorded in [the Part 5 evaluation](../evaluation/README.md). External benchmarking was skipped after authentication failed.
-
 ## Reproduce the selected-model validation
 
 ```sh
@@ -61,11 +49,9 @@ Use stochastic policy sampling (the default), one Torch thread, and the recorded
 70301d4776380582276c5f6b1328bf8889ba71f9549c98b0bb480dc5fc7dc67d
 ```
 
-## Independent evaluation and serving
+## Independent evaluation
 
-[Held-out evaluation and error analysis](../evaluation/README.md) completes the local
-handoff: fresh seeds, 80,000 comparison hands, paired uncertainty, showdown
-metrics, position/action analysis, and concrete failure cases. The checkpoint
-remains frozen. GTO Wizard authentication failed and the author requested
-skipping integration. Use this same checkpoint/encoder/action mapping for the
-backend and app.
+The [held-out evaluation](../evaluation/README.md) uses fresh seeds, 80,000
+comparison hands, paired uncertainty, showdown metrics, position/action analysis,
+and concrete failure cases. The [later partial GTO Wizard benchmark](../evaluation/GTO_WIZARD.md)
+also evaluates this original checkpoint. The app now serves the recovery model.

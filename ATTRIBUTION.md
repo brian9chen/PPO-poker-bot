@@ -1,74 +1,44 @@
 # Attribution
 
-## AI development assistance
+## AI assistance
 
-OpenAI Codex generated and revised substantial portions of this repository on December 5–7, 2026, following the project author’s design constraints and approved implementation plans. This includes Python/JavaScript/HTML/CSS, tests, infrastructure scripts, and documentation. Generated source files carry file-level attribution comments. Codex also ran authorized training/evaluation jobs and helped analyze their outputs. The author supplied the project direction and approved design and experiment choices; this account does not claim unaided human authorship of generated code.
+I used OpenAI Codex to generate and revise substantial portions of the Python, JavaScript, HTML/CSS, tests, deployment scripts, and documentation. Codex also ran training/evaluation jobs I authorized and helped interpret results. I supplied the project direction and approved design and experiment choices. Generated source files include attribution comments.
 
-| Component | Generated or adapted work | Material fixes and validation |
-|---|---|---|
-| Poker environment | PokerKit wrapper, seeded dealing/seat mapping, action presets, protected observations, rewards, Gymnasium adapter | Corrected contestable-pot odds for uncallable wagers and retained own cards across engine mucking. Fixed-deck settlement/privacy tests and seeded random-hand replay check behavior. |
-| Agents and inference | Project-specific heuristic/random baselines, encoder, compact policy/value network, masked sampling, portable checkpoints | Tests cover illegal-mask probabilities, seeded batch inference, finite gradients, schema validation, nonfinite weights, and atomic save failures. No pretrained poker model was used. |
-| PPO and self-play | Complete-hand learner rollouts, custom GAE/clipped PPO, checkpoint pool, CPU collectors, resumable state, Duke/Slurm scripts | Tests distinguish opponent actions from learner samples, preserve terminal rewards, compare exact CPU resume, and check pool/worker cleanup and artifact hashes. |
-| Training and analysis | Authorized three-seed campaign, retrieval, plotting, checkpoint selection, paired evaluation/report generation | Heuristic-only selection exposed a specialist that lost to random. Selection was revised using validation against both baselines; fresh final tests remained separate. Later regression/entropy collapse is documented rather than called convergence. |
-| API and browser table | CPU model serving, sessions, legal presets, revisions, safe errors, frontend, deployment configuration | Fixed recovery after lost/stale responses to read state without repeating bets; protected showdown-only card reveal and independent session sampling. Local HTTP/browser checks use the actual checkpoint. |
-| Finish-up | Documentation reorganization, rubric mapping, exact sampled-distribution capture, expandable terminal history, token buckets, cooldown handling, sanitized deployment probe | Probability tests compare the same sampled inference and RNG state; rate tests check concurrent budgets, refill, safe errors, unchanged state, and read recovery. Local and hosted evidence are labeled separately. |
-| GTO Wizard benchmark | Research API client, native-chip observation/action adapter, shared preset sizing, durable journal, Mac launcher, per-hand recovery | Independent PokerEnv comparisons and request-probability audit cover the frozen model; the partial external run was stopped at the author’s request. |
-| Draw-feature continuation | Visible-card draw inputs, encoder-schema compatibility, zero-column warm start, single-job Slurm continuation | Prediction-preservation, new-column gradient, and exact-resume tests; verified completed artifacts and validation regression. The original model remains active. |
+| Area | Generated work and substantive revisions |
+|---|---|
+| Environment | PokerKit wrapper, action abstraction, observations, rewards, and Gymnasium adapter. Fixes addressed heads-up seat mapping, contestable-pot odds for uncallable bets, and preservation of a player's own cards after mucking. Tests check settlement, privacy, and replay. |
+| Policy and PPO | Encoders, masked inference, network, learner-only rollouts, GAE, clipped PPO, frozen opponent pool, parallel collection, and resumable checkpoints. Tests check legal probabilities, terminal rewards, gradients, schema compatibility, and exact CPU resume. |
+| Experiments | Cluster scripts, checkpoint selection, paired evaluation, plots, and reports. Heuristic-only selection produced a specialist that lost to random play; selection was revised using both opponents on validation data. Final test deals remained separate. |
+| Recovery model | Gradient diagnosis, separate actor/critic networks, reward scaling, visible-card strength, heuristic-supervised initialization, and action-type entropy. Checks verify privacy and critic isolation. The [report](docs/training/RECOVERY.md) records combined changes and their limits. |
+| App and deployment | API, browser UI, session recovery, rate limits, and hosting configuration. Fixes prevent repeated bets after lost responses and expose the actual sampled distribution only after a hand. Integration tests use the included model. |
+| External benchmark and continuation | GTO Wizard adapter/journal and draw-feature warm start. Tests check engine agreement, request probabilities, recovery, prediction preservation, and new-feature gradients. Both experiments retain their actual outcomes. |
 
-These fixes and checks were implemented with Codex assistance; the table does not invent debugging performed independently by the author. The final technical walkthrough and personal reflection must demonstrate the author’s understanding.
+These fixes and checks also used Codex assistance. The table describes the development process, not debugging performed independently of AI.
 
-The recovery experiment also used Codex for on-policy gradient measurements,
-separate actor/critic trunks, scaled reward targets, visible-card strength
-features, mixed training opponents, heuristic-supervised initialization, and
-resume/privacy/isolation tests. Its labels come from this project's heuristic,
-not an external solver; settings and outcomes are recorded in
-[the recovery report](docs/training/RECOVERY.md).
+## Data, models, and assets
 
-## Data, model, and assets
+PokerKit generated training hands and validation/test deals. No external poker training dataset or pretrained model was used. The current model started from fresh weights, learned project-heuristic labels, then trained with self-play PPO and calibration. GTO Wizard was used only to evaluate the original model; none of its responses trained or selected the recovery policy.
 
-Training hands and validation/test deals were generated by the project through PokerKit. No external poker training dataset or pretrained weights were used. The served recovery policy starts from fresh weights with project-heuristic supervision, then self-play PPO and calibration; [its report](docs/training/RECOVERY.md) records provenance and independent testing. The [original campaign](docs/training/README.md) and [earlier evaluation](docs/evaluation/README.md) remain historical evidence. GTO Wizard data was never used for training; its later external benchmark applies only to the old checkpoint.
+The table uses local HTML/CSS/Unicode for cards and icons. Presentation figures were generated with Matplotlib from project results and architecture. Course instructions and rubric came from Duke ECE386/CS372.
 
-Cards, icons, and styling use local HTML/CSS/Unicode; no external image assets are included. Course requirements and rubric were supplied by the author from Duke Intro to Applied Machine Learning. No uncredited borrowed implementation is intentionally included. The PPO and GAE mechanisms below informed project-specific implementations rather than copied library training code.
+## Libraries and services
 
-## External libraries, services, and research
+Runtime versions are pinned in `pyproject.toml`. Implementations use these libraries rather than copied PPO training code:
 
-- [PokerKit 0.7.8](https://github.com/uoftcprg/pokerkit/tree/v0.7.8), MIT license: game rules, dealing, hand evaluation, and settlement. Its API/source were inspected to verify heads-up seat mapping and explicit dealing controls; the environment and tests are project-specific code.
-- [pytest](https://docs.pytest.org/), MIT license: correctness tests (development dependency).
-- [FastAPI](https://fastapi.tiangolo.com/), MIT license: typed HTTP routes,
-  OpenAPI, validation, and startup lifespan. Its lifespan/testing documentation
-  informed startup model loading and integration tests.
-- [Uvicorn](https://www.uvicorn.org/), BSD license: single-process ASGI serving.
-- [HTTPX 0.28.1](https://www.python-httpx.org/), BSD license: authenticated GTO Wizard research API transport.
-- [GTO Wizard research API](https://researcher.gtowizard.com/docs) and [official client](https://github.com/gtowizard-ai/researcher-api-client): protocol and retry behavior for external benchmarking.
-- [HTTPX 2](https://pypi.org/project/httpx2/), BSD license: Starlette's HTTP test client.
-- [Render documentation](https://render.com/docs/infrastructure-as-code): Blueprint,
-  Python runtime, health checks, and free-tier configuration. The Linux build uses
-  [PyTorch's CPU wheel index](https://download.pytorch.org/whl/cpu/torch/).
-- [Vercel Build Output API](https://vercel.com/docs/build-output-api/configuration):
-  static deployment output, proxy routing, and response headers.
-- [Railway Dockerfiles](https://docs.railway.com/builds/dockerfiles): deployment
-  image detection and runtime setup for CPU-only model serving.
-- [Node.js test runner](https://nodejs.org/api/test.html): dependency-free client
-  behavior tests; Node is not a production dependency.
-- [NumPy 2.3.5](https://numpy.org/), BSD license: batched feature arrays.
-- [PyTorch 2.15.0](https://pytorch.org/), BSD-style license with bundled third-party
-  notices: policy/value network, masked categorical probabilities, and automatic
-  differentiation. Orthogonal actor/value initialization is a conventional PPO
-  setup; the project-specific network/inference implementation uses PyTorch APIs.
-- [Gymnasium 1.4.0](https://gymnasium.farama.org/api/env/), MIT license: standard
-  environment interface, spaces, seeding, and environment checker. Its
-  [time-limit guidance](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/)
-  informed termination versus truncation bootstrapping.
-- Schulman et al., [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)
-  (2017): clipped policy objective and minibatch optimization. The project uses its
-  own PyTorch implementation rather than a PPO library.
-- Schulman et al., [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)
-  (2015): GAE advantage estimator.
-- [OpenAI Spinning Up PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html):
-  reference for KL-based stopping within a PPO update; implementation is project-specific.
-- [Duke CS cluster documentation](https://computing.cs.duke.edu/): Slurm submission,
-  CPU/GPU resources, modules, and scratch/local storage policies.
-- [Matplotlib](https://matplotlib.org/), PSF-based license: optional exported training plots.
+- [PokerKit](https://github.com/uoftcprg/pokerkit/tree/v0.7.8), MIT: poker rules, dealing, hand evaluation, and settlement. Its source/API informed seat mapping and explicit dealing.
+- [PyTorch](https://pytorch.org/), BSD-style: neural networks, masked distributions, initialization, and automatic differentiation.
+- [NumPy](https://numpy.org/), BSD: feature arrays and numerical analysis.
+- [Gymnasium](https://gymnasium.farama.org/api/env/), MIT: environment interface, spaces, and checker. Its [time-limit guidance](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/) informed termination/truncation bootstrapping.
+- [FastAPI](https://fastapi.tiangolo.com/), MIT, and [Uvicorn](https://www.uvicorn.org/), BSD: HTTP validation, routes, model startup, and serving.
+- [HTTPX](https://www.python-httpx.org/) and [HTTPX 2](https://pypi.org/project/httpx2/), BSD: external API transport and HTTP integration tests.
+- [pytest](https://docs.pytest.org/), MIT, and the [Node test runner](https://nodejs.org/api/test.html): Python and frontend checks.
+- [Matplotlib](https://matplotlib.org/), PSF-based: training, evaluation, and presentation figures. Python standard-library tools handle CLI, concurrency, logging, serialization, and file operations.
+- [GTO Wizard research API](https://researcher.gtowizard.com/docs) and [official client](https://github.com/gtowizard-ai/researcher-api-client): benchmark protocol and retry/reconciliation reference.
+- [Duke CS computing](https://computing.cs.duke.edu/): Slurm, CPU/GPU resources, and scratch storage. [Railway](https://docs.railway.com/builds/dockerfiles), [Vercel](https://vercel.com/docs/build-output-api/configuration), and [PyTorch CPU wheels](https://download.pytorch.org/whl/cpu/torch/) informed deployment.
 
-- Moravčík et al., [DeepStack](https://arxiv.org/abs/1701.01724) (2017): background motivating imperfect-information poker research. No DeepStack code, model, or results were reproduced.
-- Python standard library: HTTP smoke probe, CLI, concurrency, logging, serialization, and file utilities.
+## Research references
+
+- Schulman et al., [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) (2017): clipped policy objective and minibatch optimization.
+- Schulman et al., [Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438) (2015): advantage estimator.
+- [OpenAI Spinning Up PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html): reference for KL-based stopping within an update.
+- Moravčík et al., [DeepStack](https://arxiv.org/abs/1701.01724) (2017): motivation for imperfect-information poker research. No DeepStack code or weights were used.

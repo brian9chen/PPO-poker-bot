@@ -1,11 +1,11 @@
 # Recovery training: card sensitivity and critic interference
 
-**Completed:** the selected [policy](../../models/recovery_policy.pt) and
-[metadata](../../models/recovery_policy.json) are now the backend default.
+The selected [policy](../../models/recovery_policy.pt) and
+[metadata](../../models/recovery_policy.json) are the backend default.
 It improved against both baselines in a fresh, frozen-candidate final test;
 see [final results](#final-results).
 
-## Why another run
+## Failure diagnosis
 
 Interactive play exposed a policy that almost always folded to aggression and
 rarely called. The API already uses stochastic sampling, so this was not an
@@ -65,9 +65,8 @@ python scripts/evaluation/policy_health.py models/trained_policy.pt --output run
   odds, log SPR, and betting summaries. The optional draw encoder added two draw
   flags, but there were no explicit made-hand strength inputs. We append 20
   strength features to that 390-input encoder, producing **410 inputs**.
-- **Fresh initialization.** Neither pilot loads the collapsed model. It is also
-  excluded from all training opponents. The original export stays unchanged
-  until a replacement earns promotion.
+- **Fresh initialization.** The old model supplied neither weights nor training
+  opponents; it remains unchanged as an evaluation reference.
 - **Broader opponents and exploration.** The new mixture is 30% heuristic,
   25% uniform random legal actions, 25% loose/passive, 15% newest frozen policy,
   and 5% older frozen policies from this new run. With only one new snapshot,
@@ -88,90 +87,38 @@ Legacy 388/390-input checkpoints remain loadable. The new encoder is schema 3;
 the game observations and nine-action interface are unchanged. A serving backend
 needs the updated loader when adopting a schema-3 checkpoint.
 
-## Submitted pilots
+## Training and exploration
 
-Submitted December 7, 2026, Eastern time:
+The supervised start used 100,000 generated public-information observations and
+independent supervised validation deals. Sample collection mixed 65% check/call,
+20% heuristic, and 15% random legal actions to reach later streets. Twelve epochs
+with 0.1 legal-action label smoothing taught the project's heuristic, followed by
+PPO with fresh Adam state. No external solver labels were used.
 
-| Slurm job | Start | PPO target |
-|---|---|---:|
-| 14142033 | Fresh network, then heuristic-supervised bootstrap | 100 updates |
-| 14142037 | Fresh network, direct PPO | 100 updates |
+Flat action entropy can favor raising because seven of nine action IDs are raise
+sizes. A follow-up instead maximized entropy over fold, check/call, and raise:
+`H_type = -sum(P(type) * log(P(type)))`, with raise probability summed across
+legal sizes. The smoothing prior similarly divides its mass among available
+action types before distributing raise mass across sizes. Neither forces equal
+probabilities during play. Logged `action_entropy` retains ordinary categorical
+entropy for comparison; action IDs and inference sampling stay unchanged.
 
-Both use seed 42, 128 environments, 32,768 decisions per batch, eight CPU rollout
-workers, nine allocated CPUs, and 16 GiB RAM. The supervised job requests an A6000
-and two hours; the direct PPO job was moved to an RTX 5000 and one hour to improve
-backfill availability. The installed Torch build supports both GPU architectures.
-Eight workers were chosen because larger allocations had much longer queue
-estimates. Each pilot targets about 3.3 million learner decisions, with normal
-hand-draining overshoot. The first two updates are a smoke test, followed by a
-resume to update 100. No existing policy supplies weights or opponent snapshots.
-Source release: `946eefc89b246c0a`; configuration: `configs/ppo_recovery.json`.
-The [gradient record](data/recovery_gradients.json) preserves the initial measurements.
-
-The supervised arm first learns the existing heuristic from 100,000 generated
-public-information observations, with independently generated supervised
-validation deals. Dataset behavior is 65% check/call, 20% heuristic, 15% random
-legal action, to reach later streets. Twelve supervised epochs use 0.1 legal-action
-label smoothing. This supplies basic card-dependent behavior before PPO; it is
-heuristic imitation, not solver training or an external poker benchmark. Both
-pilots use the same PPO configuration afterward, with fresh Adam state.
-
-## Follow-up: balance exploration by action type
-
-The first pilot restored card sensitivity and useful calling. Its update-25
-screen scored +2,124.80 bb/100 against random, but -152.62 against the heuristic;
-update 75 improved to +2,438.40 and -70.42 respectively. These small validation
-screens do not establish final performance or justify automatic promotion.
-
-Flat categorical entropy treats up to seven raise sizes as separate choices,
-beside one fold and one call. Its maximum can therefore allocate 7/9 probability
-to raising. This is a plausible contributor to excessive aggression, not an
-isolated causal finding. A follow-up uses
-`H_type = -sum(P(type) * log(P(type)))`, where the types are fold, check/call,
-and raise, and `P(raise)` sums all legal raise sizes. Its maximum treats the
-three available types equally. It does not force equal probabilities during play.
-Supervised label smoothing similarly allocates its 0.1 prior mass equally among
-available types, then uniformly across legal raise sizes. Masks remain enforced.
-
-The queued fresh-only comparison **14142037 was cancelled before starting**.
-It was replaced with **14142501**, a supervised-start plus action-type-entropy
-pilot using `configs/ppo_recovery_types.json`, source release `d8fd4ab84671cad7`.
-This pilot requests any GPU to reduce queue delay; it uses CUDA on supported
-devices and CPU optimization if assigned an older GPU unsupported by the
-installed Torch build. Actual optimization hardware is recorded in `runtime.json`.
-Its limit is one hour, with the same eight rollout workers, 16 GiB allocation,
-and 100-update target. The updated full suite passes **341 tests**.
-
-For this variant, the logged `entropy` is over action types; `action_entropy`
-retains the ordinary nine-action entropy for comparison. The action IDs, neural
-output dimension, and inference sampling are unchanged.
-
-## How we judge the result
-
-Validation runs initially and every 25 updates, against heuristic and random
-opponents on new deal ranges beginning at 30,000,000 and 30,100,000. Evaluate
-card sensitivity, response to bet size, and action frequencies alongside paired
-BB returns and uncertainty. Entropy or increased calling alone does not establish
-improvement. Retain the supervised starting policy and periodic PPO checkpoints
-so a worse final update cannot erase a stronger earlier candidate.
-
-Select using validation and reserve fresh paired deals for final testing.
-Several recovery changes were combined, so gains cannot be attributed to one
-component. The initial full local suite passed **340 tests**; the final serving
-integration suite passes **342 Python tests** and **21 browser-client/build tests**.
-
-Run outputs are under `/usr/xtmp/bc305/ppo-poker-bot/runs/recovery-JOBID/`.
-Rollouts and bootstrap samples stay in memory; checkpoints retain two resume
-generations, a bounded opponent pool, and small periodic policy exports.
-Scratch usage before submission was about 5.8 GiB against a 20 TiB quota.
-Important outputs must be fetched because [Duke scratch is not backed up](https://computing.cs.duke.edu/storage/disk_usage/).
+Both self-play variants used seed 42, 128 environments, eight CPU rollout workers,
+32,768 decisions per batch, 16 GiB RAM, and CUDA updates. Configurations are
+[`ppo_recovery.json`](../../configs/ppo_recovery.json) and
+[`ppo_recovery_types.json`](../../configs/ppo_recovery_types.json).
+Validation against heuristic/random opponents used deal blocks beginning at
+30,000,000 / 30,100,000, separate from final testing. Periodic exports preserved
+earlier candidates when later updates regressed.
 
 ```sh
-python scripts/slurm/duke.py recovery --bootstrap --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
-python scripts/slurm/duke.py recovery --workers 8 --memory-gb 16 --gpu-type a6000 --updates 100 --hours 2
+python scripts/slurm/duke.py sync
 python scripts/slurm/duke.py recovery --bootstrap --grouped-prior --config configs/ppo_recovery_types.json --workers 8 --memory-gb 16 --gpu-type any --device auto --updates 100 --hours 1
 python scripts/slurm/duke.py fetch recovery-JOBID
 ```
+
+The gradient record is in [recovery_gradients.json](data/recovery_gradients.json).
+Several changes were combined; these runs do not isolate their individual effects.
 
 ## Calibration and checkpoint selection
 
@@ -205,8 +152,8 @@ checkpoint is not the selected artifact.
 
 All three exited `COMPLETED`, code `0:0`, using CUDA optimization and CPU
 collection. All final artifacts passed hash verification and CPU resume loading.
-No training job remains running. RAM stayed below the 16 GiB allocations; all
-225 logged updates show zero critic gradient into the actor trunk. The bounded
+RAM stayed below the 16 GiB allocations; all 225 logged updates show zero critic
+gradient into the actor trunk. The bounded
 retention scheme remained suitable for longer runs.
 
 ![Recovery losses, exploration, throughput, and validation](figures/recovery_training.png)

@@ -1,6 +1,10 @@
 # Local planning and generated training outputs
 /context/
 /runs/
+/docs/submission/
+
+# Word lock files
+~$*.docx
 
 # Credentials and machine-specific configuration
 .env

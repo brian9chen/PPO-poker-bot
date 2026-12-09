@@ -1,12 +1,8 @@
 # Setup
 
-## Grader access
+## Install and play
 
-Play [the public app](https://poker-bot-plum.vercel.app/) without an account. The repository includes the trained model and all local evaluation dependencies; no Duke account, GTO Wizard key, or paid service is needed to run it locally. Public hosting uses Vercel and Railway, but graders do not need their own hosting accounts.
-
-## Install and play locally
-
-From the repository root, with Python 3.11 or newer (verified with Python 3.12.12):
+The [public app](https://poker-bot-plum.vercel.app/) needs no account. To run locally, clone the repository and use Python 3.11+ from its root (verified with Python 3.12.12):
 
 ```sh
 python3 -m venv .venv
@@ -16,11 +12,11 @@ python -m pip check
 python -m poker_bot.api
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and select **Start game**. Use legal actions, then **Next hand** after settlement. Refresh restores the session in the same tab. After a hand, expand bot actions in **Hand history** to inspect their sampling probabilities. Bot cards are revealed after every completed hand, including folds.
+Open [localhost:8000](http://127.0.0.1:8000/) and select **Start game**. Choose an available action, then **Next hand** after settlement. Refresh restores the current game in the same tab. Expand bot actions in **Hand history** after a hand to see their sampling probabilities.
 
-The model loads once on CPU from `models/recovery_policy.pt`. The API explorer is available locally at `/docs`, and `/healthz` reports the served checkpoint hash. No Node build is needed for local play. A restart ends in-memory sessions; select **Start game** again.
+The included `models/recovery_policy.pt` loads once on CPU. No API key, GPU, cluster account, or Node build is needed. `/healthz` identifies the checkpoint; `/docs` exposes the API contract. Sessions are held in memory, so restarting the server ends active games.
 
-## Verify the installation
+## Run checks
 
 ```sh
 python -m pip install -e '.[dev,analysis]'
@@ -28,46 +24,39 @@ python -m pytest -q
 node --test tests/web_client.test.mjs tests/web_build.test.mjs
 ```
 
-Node 20+ is only needed for browser-client tests and the Vercel static build. Python runtime dependencies are pinned in `pyproject.toml`; `requirements.txt` installs the package with API dependencies. Training/evaluation alone can use `python -m pip install -e .`.
+Node 20+ is only needed for frontend tests and the Vercel build. `requirements.txt` installs the package and API dependencies; `pyproject.toml` pins runtime versions. Training/evaluation without the API can use `python -m pip install -e .`.
 
-## Held-out evaluation
+## Reproduce evaluation
+
+A short match against the heuristic:
 
 ```sh
 python scripts/evaluation/evaluate.py --agent-a neural --checkpoint-a models/recovery_policy.pt --agent-b heuristic --stack-bb 200 --hands 1000 --output runs/trained_match.json
 ```
 
-For the current-model comparison (200,000 hands, already recorded in the recovery report):
+The full recorded recovery comparison (200,000 hands):
 
 ```sh
 python scripts/evaluation/evaluate_suite.py --protocol docs/training/data/recovery_final_protocol.json --output-dir runs/recovery-evaluation
 ```
 
-For the historical eight-match, 80,000-hand suite using the unchanged original checkpoints:
+The [recovery report](docs/training/RECOVERY.md#final-results) contains results and protocol details. [Evaluation reproduction](docs/evaluation/RUNNING.md) covers the original 80,000-hand suite, error-analysis figures, and inference timing. Only the optional [GTO Wizard benchmark](docs/evaluation/GTO_WIZARD.md) requires an external API key; it is separate from local evaluation and training.
+
+## Reproduce training
+
+[Training commands](docs/training/RUNNING.md) cover local CPU PPO, checkpoint resume, self-play, and Duke/Slurm. Cluster commands require an authenticated `duke` SSH alias. Training is optional: the submitted model and evaluation evidence are included.
+
+## Deploy with Railway and Vercel
+
+1. Deploy the root `Dockerfile` on Railway. The launcher reads `PORT`.
+2. Use `/healthz` for readiness, one replica/worker, one Torch thread, and no app sleeping. Start with 1 CPU/1 GiB and review actual usage. The image caps sessions at ten with 30-minute idle expiry.
+3. Generate an HTTPS backend domain and verify the checkpoint hash at `/healthz`.
+4. Import the repository into Vercel with framework **Other** and repository root. Keep the `vercel.json` build settings.
+5. Set `RAILWAY_BACKEND_URL` to the backend HTTPS origin, without a path, then redeploy.
+6. Run the smoke check below. Deploy backend changes before a frontend that needs them.
 
 ```sh
-python scripts/evaluation/evaluate_suite.py --output-dir runs/evaluation
-python scripts/evaluation/report_evaluation.py runs/evaluation --output-dir runs/evaluation-report
+python scripts/deployment/check_deployment.py --base-url https://poker-bot-plum.vercel.app --require-review --output runs/public-check.json
 ```
 
-The report writes `data/` and `figures/` under its output directory. See [evaluation reproduction](docs/evaluation/RUNNING.md) for frozen settings, paired deals, individual matches, and timing commands. The tracked [results](docs/evaluation/README.md) distinguish validation from final testing. The separate [GTO Wizard runner](docs/evaluation/GTO_WIZARD.md) uses an API key only for external benchmarking.
-
-## Training and cluster access
-
-Training is optional for testing the project. [Training reproduction](docs/training/RUNNING.md) covers fixed-opponent PPO, self-play, Duke/Slurm setup, checkpoint retrieval, and resume. Duke commands require an authenticated `duke` SSH alias; CPU training runs locally. The included CPU-portable inference export requires neither cluster access nor a GPU. The [draw-feature continuation](docs/training/DRAW_WARMSTART.md) documents warm start, schema compatibility, and the completed experiment.
-
-## Railway backend and Vercel frontend
-
-1. Deploy the repository’s `Dockerfile` on Railway, with the repository root as service root. The included launcher reads `PORT`; no start-command override is needed.
-2. Configure `/healthz` as the health check. Use one replica, one worker, one Torch thread, no app sleeping, and initially 1 CPU/1 GiB limits. Verify actual usage in the host dashboard.
-3. Generate a Railway HTTPS domain and confirm `/healthz` reports the expected model hash. The Docker image caps active sessions at ten with a 30-minute idle timeout.
-4. Import the same branch into Vercel using framework **Other** and repository root. Keep `vercel.json` build settings; do not install Python on Vercel.
-5. Set `RAILWAY_BACKEND_URL` to the Railway HTTPS origin, without a path, for the relevant Vercel environments. Redeploy after changing it.
-6. Verify the frontend’s `/healthz`, play complete hands, refresh, and run the smoke command below. Deploy the backend before a frontend that depends on new API fields.
-
-```sh
-python scripts/deployment/check_deployment.py --base-url https://poker-bot-plum.vercel.app --output runs/public-check.json
-# Verify the post-hand probability field after the backend deployment finishes:
-python scripts/deployment/check_deployment.py --base-url https://poker-bot-plum.vercel.app --require-review --output runs/public-review-check.json
-```
-
-The probe creates one temporary game, plays three hands, and deletes it. It retains no session IDs or cards. API responses are uncached; static assets use platform caching. The [operations guide](docs/deployment/README.md) covers rate limits, logs, monitoring checks, safe recovery, and deployment evidence. Configuration and response fields are in [the API contract](docs/architecture/API.md).
+This creates, plays, and deletes one temporary game. See [deployment operations](docs/deployment/README.md) for logging, rate limits, recovery, and release checks.

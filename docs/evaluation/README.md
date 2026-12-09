@@ -52,7 +52,7 @@ The specialist earns more against the heuristic but loses against random. The
 final checkpoint regresses against the heuristic. These results support retaining
 earlier checkpoints and checking more than one opponent; they do not establish
 convergence or general poker strength. The [training curves](../training/figures/main_training.png)
-and [handoff](../training/README.md) show the later entropy collapse and validation
+and [training report](../training/README.md) show the later entropy collapse and validation
 regression. Three training seeds are replication, not hyperparameter tuning.
 
 ## Failure analysis
@@ -99,7 +99,9 @@ The encoder provides card identities, pot odds, stack-to-pot ratio, and history,
 but no explicit made-hand strength or draw feature. Weak card/history interactions
 and specialization to the changing self-play pool are plausible causes; no
 ablation establishes causation. Testing stronger card features or a broader
-opponent mix would be future work. No additional training was performed.
+opponent mix motivated the later [draw continuation](../training/DRAW_WARMSTART.md) and
+[recovery experiment](../training/RECOVERY.md). Those experiments use separate
+validation and final-test deals.
 
 ## Runtime and reproduction
 
@@ -121,11 +123,9 @@ random-legal observations. It excludes simulation and network/server overhead.
 position/action breakdowns, checkpoint hashes, and paired improvements.
 [Compressed hand returns](data/evaluation_returns.csv.gz) reproduce the statistics;
 full local traces are under ignored `runs/duke/evaluation-14117976/`. Retained
-reference checkpoints and [setup commands](../../SETUP.md#held-out-evaluation) allow
+reference checkpoints and [setup commands](../../SETUP.md#reproduce-evaluation) allow
 the whole suite to be rerun. The report command verifies the input artifacts.
 
-GTO Wizard authentication returned **401 Invalid API Key**. At the author's
-request the integration and external benchmark were skipped entirely. No external
-hands, leaderboard result, or near-GTO claim is included. Evidence here supports
-simulation-based evaluation, error analysis, and three appropriate evaluation
-metrics; rubric credit remains subject to the course's claim and overlap rules.
+An initial GTO Wizard attempt failed authentication. A later, separately recorded
+[external run](GTO_WIZARD.md) completed 2,020 hands before it was stopped. Its
+partial results are separate from this simulator protocol.

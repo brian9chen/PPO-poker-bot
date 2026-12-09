@@ -26,7 +26,7 @@ code, dependencies, hardware behavior, and thread count. See [TRAINING.md](../ar
 ## Parallel self-play on Duke
 
 The completed campaign and included `models/trained_policy.pt` are described in
-[the overnight handoff](README.md). Duke access is needed to run
+[the original training report](README.md). Duke access is needed to run
 new training, not to load or evaluate that CPU-portable export.
 
 The `duke` SSH alias must already authenticate without a password prompt. Sync
@@ -82,7 +82,7 @@ python scripts/training/select_policy.py runs/duke/main-ARRAYJOBID/seed-{0,1,2}
 
 This is model selection, separate from independent final testing.
 The helper ranks by heuristic score alone. The completed campaign's cross-opponent
-check led to the balanced selection documented in the handoff; use
+check led to the balanced selection documented in the training report; use
 `models/trained_policy.pt` as the frozen policy for the recorded evaluation.
 
 Use `--device cpu` for CPU-only production if its measured runtime plus queue

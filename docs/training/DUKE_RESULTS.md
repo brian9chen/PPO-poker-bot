@@ -1,11 +1,11 @@
-# Duke training readiness
+# CPU and CUDA training measurements
 
 Initial readiness checks recorded December 6, 2026. The main campaign has since
 completed; see the [trained-model results](README.md).
 
 ## Correctness and pilot
 
-219 local tests pass. Duke CPU/CUDA smoke checks verify pool promotion/eviction,
+At that stage, 219 local tests passed. Duke CPU/CUDA smoke checks verify pool promotion/eviction,
 resume, exact CPU replay, and loading GPU exports for CPU inference. The
 [smoke record](data/duke_smoke.json) and [pilot record](data/duke_pilot.json) retain evidence.
 
@@ -36,17 +36,15 @@ a 17-CPU Slurm allocation. Slurm CPU units include SMT threads.
 
 [Raw measurements](data/duke_benchmark.json): three warm-up updates followed by ten
 timed updates per repeat, twice per parallel configuration. The serial baseline
-completed one capped repeat with eight timed updates; the user cancelled its
-remaining confirmation. Its partial second repeat is excluded from this table.
+completed one capped repeat with eight timed updates. Its partial second repeat
+is excluded from this table.
 
 The hybrid configuration improves throughput about 7.4× over the serial baseline.
 CPU optimization is approximately 10% faster than CUDA for this small network;
 the GPU provides actual training computation, not a measured speedup here.
-At the launch checks, CPU-only scheduling was several days out while A6000 jobs
-could start promptly. Choose the hybrid queue for the planned campaign and refresh
-availability before launch.
+At launch, A6000 jobs could start sooner than CPU-only jobs, so the campaign used the hybrid configuration.
 
-## Capacity and launch budget
+## Resource usage
 
 The pilot's observed whole-job cgroup memory peak was 6.54 GiB against 32 GiB
 requested. Slurm's summed-process MaxRSS was 10.53 GiB; shared mappings can inflate
@@ -60,14 +58,8 @@ periodic policy exports put a conservative output allowance below 100 MiB per
 main run. Store these in Duke scratch and fetch completed results locally;
 [scratch is temporary and unbacked](https://computing.cs.duke.edu/storage/disk_usage/).
 
-Proposed main campaign: seeds 0/1/2, 200 BB, 16 workers, 17 requested CPUs,
-one A6000, 32 GiB, and 916 updates per seed (about 30 million learner decisions).
-The [measured estimate](data/duke_training_estimate.json) includes validation/checkpoint
-overhead and a 20% margin: 1.69 hours typical or 2.10 hours conservative per seed.
-That is approximately 2.1 hours with three concurrent jobs or 4.2 hours in two
-waves, excluding queue delay. Later policy behavior can change simulation cost.
-Request four hours of walltime per job and save/resume at update boundaries.
-
-Use [training reproduction](RUNNING.md) for sync, test-only submission, three-seed launch,
-retrieval, plotting, and validation-based checkpoint selection. The main
-campaign is now complete; [Part 5 held-out evaluation](../evaluation/README.md) is also complete.
+The completed three-seed campaign used 200 BB, 16 rollout workers, 17 requested
+CPUs, one A6000, 32 GiB, and 916 updates per seed. The
+[pre-run estimate](data/duke_training_estimate.json) includes validation/checkpoint
+overhead and a 20% margin. Actual results are in the [training report](README.md);
+[reproduction commands](RUNNING.md) cover submission, retrieval, and resume.

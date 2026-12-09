@@ -7,7 +7,7 @@ import torch
 
 from poker_bot.env import Observation
 
-from .encoding import ENCODER_SCHEMA_VERSION, EncodedBatch, EncoderConfig, ObservationEncoder
+from .encoding import EncodedBatch, EncoderConfig, ObservationEncoder
 from .network import ActorCritic, ModelConfig, masked_distribution
 
 

@@ -5,7 +5,7 @@ same encoder, masked inference, actions, and PokerKit environment used in evalua
 The checkpoint is loaded once at startup on CPU. No training or remote service is
 needed. The same process serves the webpage locally; production uses Vercel static
 hosting with API rewrites to Railway. Setup and verification steps are in
-[SETUP.md](../../SETUP.md#railway-backend-and-vercel-frontend).
+[SETUP.md](../../SETUP.md#deploy-with-railway-and-vercel).
 
 ## Run
 
@@ -93,7 +93,7 @@ Session IDs are unguessable access tokens: there are no accounts. Do not share
 them or record raw request URLs. Application logs use route templates, status,
 request duration, and individual inference duration without private cards or IDs.
 
-## Verification and hosting handoff
+## Verification and hosting
 
 ```sh
 python -m pytest -q

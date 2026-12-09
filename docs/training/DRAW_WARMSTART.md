@@ -24,8 +24,9 @@ The configuration uses seed 3, 916 updates, 32,768 decisions/update, 200 BB,
 16 CPU rollout workers, CUDA optimization, and learning rate 0.0001. The smaller
 learning rate reduces the size of continuation updates after the earlier
 self-play instability. Baseline validation runs initially and every 50 updates;
-periodic policies and the initial policy are retained. The current served and
-GTO-benchmarked model stays frozen.
+periodic policies and the initial policy are retained. The original checkpoint
+stayed frozen for comparison; the app now serves the
+[recovery policy](RECOVERY.md).
 
 ```sh
 python scripts/training/train.py --config configs/ppo_draw_warmstart.json --init-policy models/trained_policy.pt --validate --output-dir runs/draw-warmstart
@@ -39,7 +40,6 @@ python scripts/slurm/duke.py resume --gpu-type a6000 --hours 4 --updates 916 --c
 `initialization.json`, `runtime.json`, `status.json`, validation records, and
 artifact hashes. `draw_input_weights_l2` confirms the new columns changed after
 training. Fetch completed artifacts using the existing Duke fetch command.
-Keep this experiment in its own worktree so GTO recovery uses its frozen source.
 
 ## Completed run
 
@@ -51,5 +51,6 @@ CPU. The new draw-input weight norm reached 0.8892.
 On the fixed 2,000-hand validation sets, initial → final returns were
 +24.13 → +14.05 bb/100 against heuristic and +408.35 → −472.95 against random.
 These are validation results, not held-out tests. The final policy regressed and
-was not promoted; the original served/GTO policy remains unchanged. Full
+was not promoted. The original checkpoint remains unchanged; the app uses the
+later recovery model. Full
 verification and artifact hashes are in [the run record](data/draw_training_results.json).
