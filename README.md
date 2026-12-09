@@ -1,5 +1,7 @@
 # PokerBot: A Compact Neural Network for Heads-Up Poker
 
+A compact neural network learns heads-up poker through PPO self-play, with recorded evaluations and a web app for playing against it.
+
 [Play the app](https://poker-bot-plum.vercel.app/) · [Setup](SETUP.md) · [Results and figures](docs/README.md)
 
 ## What it Does
