@@ -1,7 +1,7 @@
 # GTO Wizard benchmark
 
-The research API runner evaluates the frozen selected policy at 200 BB using
-stochastic CPU inference, one Torch thread, and five concurrent hands. It does
+The research API runner evaluates a frozen policy at 200 BB using
+stochastic CPU inference and one Torch thread. It defaults to five concurrent hands. It does
 not train or select a checkpoint. Keep the API key exclusive to this runner.
 
 Install in the implementation checkout and supply an ignored credentials file:
@@ -21,6 +21,11 @@ heartbeat, PID, retry count, and ETA. `runner.log` records failures and progress
 `launcher.pid` identifies the detached launch process. The same command without `--detach` runs
 in the foreground. Send SIGTERM to the Python PID in `progress.json` to stop
 starting hands and drain active hands. Resume with the same settings and directory.
+`--deadline 2026-12-18T17:00:00Z` stops API activity at the cutoff and exports partial
+results, retaining unfinished hands and unresolved requests without replaying them.
+For a different model, use `--checkpoint` and a fresh output directory after the
+previous run has drained. The startup account baseline is subtracted from totals;
+the local hand journal and metrics remain separate even when the key is reused.
 
 The SQLite journal records requests before sending, decisions and sampling state,
 responses, and unique hand completions. Resume verifies the model, policy source, key,
@@ -60,10 +65,37 @@ against the frozen model, including both positions and all four streets.
 Production uses concurrency 20 within the official client limit after the
 five-concurrent pilot showed API-limited throughput.
 
-## Recorded run
+## Original model
 
 The author stopped the target run at **2,020 of 10,000 hands**, with no unfinished
 hands or missing terminal records. Frequent upstream HTTP 503 responses limited
 throughput. [Partial results](data/gto_wizard_results.json) retain returns,
 uncertainty, model identity, and record coverage. This is a partial external
 benchmark of the original policy; the draw-feature model was not used.
+
+## Recovery model
+
+The author stopped a separate recovery run at **1,639 of 10,000 hands** on
+December 18, 2026 UTC. All hands have terminal records, and none remain unfinished.
+The run used `models/recovery_policy.pt`, SHA-256
+`817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5`, seed 23,000,000,
+and concurrency 20. Frequent upstream HTTP 503 responses limited throughput.
+The model stayed frozen throughout the run.
+
+| Model | Hands | Raw bb/100 [95% interval] | AIVAT bb/100 [95% interval] |
+|---|---:|---:|---:|
+| Original | 2,020 | -54.20 [-101.49, -6.92] | -90.81 [-116.84, -64.79] |
+| Recovery | 1,639 | -211.92 [-346.21, -77.63] | -164.93 [-200.22, -129.64] |
+
+The AIVAT difference (recovery minus original) is **-74.12 bb/100**, with an
+approximate independent-run 95% interval of **[-117.97, -30.27]**. External deals
+are independent rather than paired, and both runs stopped short of their target.
+This partial comparison favors the original policy against GTO Wizard, despite
+recovery's improvement against the local heuristic and random baselines.
+
+[Recovery results and provenance](data/gto_wizard_recovery_results.json) retain
+the run's metrics, coverage, checkpoint identity, and account baseline.
+[Per-hand returns](data/gto_wizard_recovery_returns.csv.gz) reproduce its means
+and independent-hand intervals using `100 * (mean +/- 1.96 * sample_sd / sqrt(n))`.
+Both models used the same API key; the previous 2,020 hands are excluded from the
+recovery journal and metrics. The original results remain unchanged.

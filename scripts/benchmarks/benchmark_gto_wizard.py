@@ -3,6 +3,7 @@
 """Play a resumable fixed-model benchmark against GTO Wizard."""
 import argparse
 import asyncio
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,16 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
+
+
+def deadline_timestamp(value):
+    try:
+        parsed = datetime.fromisoformat(value)
+        if parsed.tzinfo is None:
+            raise ValueError('timezone required')
+        return parsed.timestamp()
+    except ValueError as error:
+        raise argparse.ArgumentTypeError('deadline must be an ISO 8601 time with a timezone') from error
 
 
 def main():
@@ -23,6 +34,7 @@ def main():
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--stop-after', type=int, help='pause after this many total run hands for pilot inspection')
+    parser.add_argument('--deadline', type=deadline_timestamp, help='stop API activity at this ISO 8601 time (timezone required)')
     parser.add_argument('--detach', action='store_true', help='launch under caffeinate with a detached session')
     args = parser.parse_args()
     if not 1 <= args.hands <= 10000 or not 1 <= args.concurrency <= 20 or args.seed < 0:
@@ -51,7 +63,7 @@ def main():
         client = Client(key, args.concurrency)
         try:
             runner = Runner(client, store, args.checkpoint, target=args.hands, concurrency=args.concurrency,
-                            seed=args.seed, stop_after=args.stop_after, resume=args.resume)
+                            seed=args.seed, stop_after=args.stop_after, resume=args.resume, deadline=args.deadline)
             await runner.run()
         finally:
             await client.close()

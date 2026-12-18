@@ -205,8 +205,10 @@ distribution. Facing a preflop shove, it calls aces 99.99% and folds seven-deuce
 or solver correctness. Full [behavior probes](data/recovery_behavior.json),
 [results/provenance](data/recovery_results.json), and
 [200,000 retained hand returns](data/recovery_final_returns.csv.gz) are available.
-The older GTO Wizard results apply only to the old model; this recovery was not
-externally benchmarked.
+A later [partial GTO Wizard comparison](../evaluation/GTO_WIZARD.md#recovery-model)
+recorded 1,639 recovery hands. Recovery's AIVAT return was -164.93 bb/100 versus
+-90.81 for the original model; the local-baseline improvement did not transfer
+to this external opponent in the recorded samples.
 
 Reproduce the comparison with the portable checkpoint locations:
 

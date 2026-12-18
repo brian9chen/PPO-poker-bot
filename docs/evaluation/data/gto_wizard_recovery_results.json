@@ -1,0 +1,186 @@
+{
+  "status": "stopped",
+  "target": 10000,
+  "completed": 1639,
+  "active": 0,
+  "detailed_terminal_records": 1639,
+  "missing_terminal_records": 0,
+  "retries": 9845,
+  "updated_at_utc": "2026-12-18T08:54:11.198196+00:00",
+  "deadline_utc": "2026-12-18T17:00:00+00:00",
+  "model_sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5",
+  "source_sha256": "7f6825b174ab7ed4e5653821f67d3c0544a74a5fdb9b7b21db53b960a414040a",
+  "game": "HUNL 200BB",
+  "concurrency": 20,
+  "device": "cpu",
+  "torch_threads": 1,
+  "metrics_for_observed_hands": {
+    "raw": {
+      "bb_per_100": -211.91824283099453,
+      "standard_error_bb_per_100": 68.51548064970055,
+      "ci95_bb_per_100": [
+        -346.20858490440764,
+        -77.62790075758144
+      ]
+    },
+    "aivat": {
+      "bb_per_100": -164.93175503355707,
+      "standard_error_bb_per_100": 18.006185445121854,
+      "ci95_bb_per_100": [
+        -200.2238785059959,
+        -129.63963156111822
+      ]
+    }
+  },
+  "returns_by_position": {
+    "button": {
+      "hands": 768,
+      "bb_per_100": -69.99609375
+    },
+    "big_blind": {
+      "hands": 871,
+      "bb_per_100": -337.05740528128587
+    }
+  },
+  "returns_by_ending": {
+    "fold": {
+      "hands": 1485,
+      "bb_per_100": 119.72996632996633,
+      "wins": 847,
+      "ties": 0
+    },
+    "showdown": {
+      "hands": 154,
+      "bb_per_100": -3409.9545454545455,
+      "wins": 33,
+      "ties": 5
+    }
+  },
+  "decisions_by_position": {
+    "button": 2262,
+    "big_blind": 2076
+  },
+  "actions_by_street_and_preset": {
+    "0:2": 52,
+    "0:1": 1022,
+    "0:6": 67,
+    "0:0": 289,
+    "0:5": 285,
+    "1:5": 233,
+    "1:6": 71,
+    "2:1": 374,
+    "1:1": 676,
+    "2:2": 49,
+    "3:1": 130,
+    "3:5": 42,
+    "3:0": 97,
+    "3:8": 141,
+    "3:2": 27,
+    "2:0": 145,
+    "1:8": 7,
+    "2:4": 9,
+    "2:7": 38,
+    "1:7": 67,
+    "0:7": 56,
+    "2:6": 80,
+    "2:5": 85,
+    "3:6": 38,
+    "1:2": 51,
+    "1:0": 107,
+    "2:8": 49,
+    "1:4": 13,
+    "3:4": 5,
+    "1:3": 5,
+    "3:3": 5,
+    "3:7": 8,
+    "0:4": 8,
+    "2:3": 6,
+    "0:8": 1
+  },
+  "server_run_aggregate": {
+    "hands": 1639,
+    "raw_bb_per_100": -211.9182428309945,
+    "aivat_bb_per_100": -164.93175503355707
+  },
+  "baseline_api_results": {
+    "action_correction_bb_per_100": 11.80499398019802,
+    "aivat_score": -183442.8892,
+    "aivat_score_bb_per_100": -90.81331148514852,
+    "aivat_std_bb_per_100": 13.273554576555894,
+    "all_hands_chips_bb_per_100": -62.6174467029703,
+    "bb_per_100": -54.20346534653466,
+    "bot_name": "RiverRat",
+    "chance_correction_bb_per_100": 16.390870648514852,
+    "chips_won_loss": -109491.0,
+    "gto_wizard_version": 3,
+    "organization": "Duke",
+    "total_hands": 2020
+  },
+  "latest_api_results": {
+    "action_correction_bb_per_100": -7.330288021317299,
+    "aivat_score": -453766.0357,
+    "aivat_score_bb_per_100": -124.01367469253896,
+    "aivat_std_bb_per_100": 10.912527426392769,
+    "all_hands_chips_bb_per_100": -111.24403879475265,
+    "bb_per_100": -124.84968570647717,
+    "bot_name": "RiverRat",
+    "chance_correction_bb_per_100": 20.09992367040175,
+    "chips_won_loss": -456825.0,
+    "gto_wizard_version": 3,
+    "organization": "Duke",
+    "total_hands": 3659
+  },
+  "stop_reason": "Author requested stopping the runner",
+  "limitation": "Partial external benchmark; target sample size not reached; frequent upstream HTTP 503 responses",
+  "gto_wizard_version": 3,
+  "protocol": {
+    "target": 10000,
+    "seed": 23000000,
+    "game": "HUNL 200BB",
+    "adapter_schema": 1,
+    "checkpoint_sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5",
+    "source_sha256": "7f6825b174ab7ed4e5653821f67d3c0544a74a5fdb9b7b21db53b960a414040a",
+    "checkpoint": {
+      "path": "models/recovery_policy.pt",
+      "sha256": "817f0a12058742970e98579143626db870dff306dd24d490940e500dc315f8b5",
+      "format_version": 1
+    },
+    "created_at_utc": "2026-12-17T23:24:58.508818+00:00",
+    "python": "3.12.12",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "deadline_utc": "2026-12-18T17:00:00+00:00",
+    "library_versions": {
+      "torch": "2.15.0",
+      "numpy": "2.3.5",
+      "pokerkit": "0.7.8",
+      "httpx": "0.28.1"
+    }
+  },
+  "comparison_to_original": {
+    "original_results": "gto_wizard_results.json",
+    "original_hands": 2020,
+    "interval_method": "Independent-run difference: mean difference +/- 1.96 * sqrt(SE_recovery^2 + SE_original^2); external deals are not paired.",
+    "raw": {
+      "recovery_minus_original_bb_per_100": -157.7147774844599,
+      "standard_error_bb_per_100": 72.6386312585635,
+      "ci95_bb_per_100": [
+        -300.08649475124435,
+        -15.34306021767543
+      ]
+    },
+    "aivat": {
+      "recovery_minus_original_bb_per_100": -74.11844354840855,
+      "standard_error_bb_per_100": 22.37179541281082,
+      "ci95_bb_per_100": [
+        -117.96716255751775,
+        -30.269724539299347
+      ]
+    }
+  },
+  "hand_returns": {
+    "file": "gto_wizard_recovery_returns.csv.gz",
+    "sha256": "6689624dabbc42072be2d0ef364b32fd53f2edbdb18232165769277f03fe84d8",
+    "hands": 1639,
+    "interval_method": "Independent hands: 100 * (mean +/- 1.96 * sample_sd / sqrt(n))."
+  }
+}

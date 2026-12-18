@@ -91,8 +91,9 @@ def retry_delay(value, attempt):
 
 class Runner:
     def __init__(self, client, store, checkpoint, *, target=10000, concurrency=5, seed=22000000,
-                 stop_after=None, resume=False, sleep=asyncio.sleep, clock=time.time):
+                 stop_after=None, resume=False, sleep=asyncio.sleep, clock=time.time, deadline=None):
         self.client, self.store, self.sleep, self.clock = client, store, sleep, clock
+        self.deadline = deadline
         self.retry_deadlines = store.get('retry_deadlines', {})
         self.retry_attempts = store.get('retry_attempts', {})
         self.target, self.concurrency, self.seed = target, concurrency, seed
@@ -167,7 +168,8 @@ class Runner:
         manifest = {key: value for key, value in self.settings.items() if key != 'key_sha256'}
         manifest.update(checkpoint=self.agent.checkpoint, created_at_utc=datetime.fromtimestamp(
             self.store.get('created_at'), timezone.utc).isoformat(), python=platform.python_version(),
-            platform=platform.platform(), library_versions={name: version(name) for name in ('torch', 'numpy', 'pokerkit', 'httpx')})
+            platform=platform.platform(), deadline_utc=self.deadline_utc,
+            library_versions={name: version(name) for name in ('torch', 'numpy', 'pokerkit', 'httpx')})
         atomic_json(self.store.directory / 'manifest.json', manifest)
         self.status = 'running'
         self.write_progress()
@@ -313,6 +315,7 @@ class Runner:
                 aggregate.update(aivat_standard_error_bb_per_100=se,
                                  aivat_ci95_bb_per_100=[center - 1.96 * se, center + 1.96 * se])
         return {'status': self.status, 'error': self.error, 'pid': os.getpid(), 'updated_at_utc': datetime.now(timezone.utc).isoformat(),
+                'deadline_utc': self.deadline_utc,
                 'target': self.target, 'completed': completed, 'active': active, 'detailed_terminal_records': observed,
                 'missing_terminal_records': completed - observed, 'retries': self.retries,
                 'last_success_at_utc': datetime.fromtimestamp(self.store.get('last_success_at', self.started), timezone.utc).isoformat(),
@@ -343,7 +346,49 @@ class Runner:
         self.stopping = True
         self.status = 'draining'
 
+    @property
+    def deadline_utc(self):
+        return datetime.fromtimestamp(self.deadline, timezone.utc).isoformat() if self.deadline is not None else None
+
     async def run(self):
+        if self.deadline is None:
+            return await self._run()
+        deadline_scope = asyncio.timeout(max(0, self.deadline - self.clock()))
+        try:
+            async with deadline_scope:
+                return await self._run()
+        except TimeoutError:
+            if not deadline_scope.expired():
+                raise
+            self.status, self.error = 'deadline_reached', None
+            self.write_results()
+            self.write_progress()
+            self.log(self.status, completed=self.store.counts()[0], target=self.target)
+            return self.summary()
+
+    def write_results(self):
+        self.store.export_hands()
+        summary = self.summary()
+        atomic_json(self.store.directory / 'summary.json', summary)
+        metrics = summary['metrics_for_observed_hands']
+        completed = summary['completed']
+        lines = ['# GTO Wizard benchmark', '', f'Status: **{self.status}**. Completed **{completed:,}/{self.target:,}** hands.', '',
+                 f'Model SHA-256: `{self.settings["checkpoint_sha256"]}`.',
+                 f'Detailed terminal records: {summary["detailed_terminal_records"]:,}; missing terminal responses: {summary["missing_terminal_records"]:,}.', '',
+                 '| Metric | bb/100 | Approximate 95% interval |', '|---|---:|---|']
+        for label, metric in metrics.items():
+            interval = metric['ci95_bb_per_100']
+            interval_text = f'[{interval[0]:.2f}, {interval[1]:.2f}]' if interval else 'Unavailable'
+            lines.append(f'| {label} | {metric["bb_per_100"]:.2f} | {interval_text} |')
+        if self.status == 'deadline_reached':
+            lines += ['', f'API deadline reached at {self.deadline_utc}; {summary["active"]} unfinished hands remain journaled.',
+                      'Requests pending at the deadline are not replayed. API aggregate scoring may lag the local records.']
+        lines += ['', 'Intervals use independent observed hands. Missing terminal records are excluded from these intervals;',
+                  'the API aggregate and its coverage are retained separately in `summary.json`.', '',
+                  'This is an external evaluation of a frozen policy. No training or checkpoint reselection was performed.', '']
+        (self.store.directory / 'report.md').write_text('\n'.join(lines))
+
+    async def _run(self):
         heartbeat = None
         loop = asyncio.get_running_loop()
         for sig in (signal.SIGTERM, signal.SIGINT):
@@ -382,22 +427,7 @@ class Runner:
             if completed > self.target:
                 raise ValueError('reconciled count exceeded target')
             self.status = 'complete' if completed == self.target else 'pilot_complete' if completed >= self.limit else 'stopped'
-            self.store.export_hands()
-            summary = self.summary()
-            atomic_json(self.store.directory / 'summary.json', summary)
-            metrics = summary['metrics_for_observed_hands']
-            lines = ['# GTO Wizard benchmark', '', f'Status: **{self.status}**. Completed **{completed:,}/{self.target:,}** hands.', '',
-                     f'Model SHA-256: `{self.settings["checkpoint_sha256"]}`.',
-                     f'Detailed terminal records: {summary["detailed_terminal_records"]:,}; missing terminal responses: {summary["missing_terminal_records"]:,}.', '',
-                     '| Metric | bb/100 | Approximate 95% interval |', '|---|---:|---|']
-            for label, metric in metrics.items():
-                interval = metric['ci95_bb_per_100']
-                interval_text = f'[{interval[0]:.2f}, {interval[1]:.2f}]' if interval else 'Unavailable'
-                lines.append(f'| {label} | {metric["bb_per_100"]:.2f} | {interval_text} |')
-            lines += ['', 'Intervals use independent observed hands. Missing terminal records are excluded from these intervals;',
-                      'the API aggregate and its coverage are retained separately in `summary.json`.', '',
-                      'This is an external evaluation of a frozen policy. No training or checkpoint reselection was performed.', '']
-            (self.store.directory / 'report.md').write_text('\n'.join(lines))
+            self.write_results()
             self.log(self.status, completed=completed, target=self.target)
             return self.summary()
         except Exception as error:

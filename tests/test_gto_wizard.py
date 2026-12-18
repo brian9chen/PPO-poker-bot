@@ -1,9 +1,14 @@
 # Generated with OpenAI Codex; see ATTRIBUTION.md.
 import asyncio
+import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import random
 import statistics
+import subprocess
+import tarfile
+import time
 
 import httpx
 import numpy as np
@@ -213,7 +218,7 @@ async def no_sleep(seconds):
     return
 
 
-def execute(directory, server, target=11, concurrency=5, resume=False, stop_after=None):
+def execute(directory, server, target=11, concurrency=5, resume=False, stop_after=None, checkpoint=CHECKPOINT):
     async def run():
         store = Store(directory)
         client = Client('private-test-key', concurrency, transport=httpx.MockTransport(server))
@@ -221,7 +226,7 @@ def execute(directory, server, target=11, concurrency=5, resume=False, stop_afte
             now = [0.0]
             async def advance(seconds):
                 now[0] += seconds
-            runner = Runner(client, store, CHECKPOINT, target=target, concurrency=concurrency,
+            runner = Runner(client, store, checkpoint, target=target, concurrency=concurrency,
                             resume=resume, stop_after=stop_after, sleep=advance, clock=lambda: now[0])
             # Real heartbeat uses a delay; a zero-delay test stub would spin forever.
             async def quiet():
@@ -256,6 +261,54 @@ def test_pilot_resume_and_seeded_decision_continuity(tmp_path):
         execute(tmp_path, server, target=13)
     with pytest.raises(ValueError, match='settings changed'):
         execute(tmp_path, server, target=14, resume=True)
+
+
+def test_recovery_results_exclude_previous_model_on_same_key(tmp_path):
+    server = Server()
+    previous = execute(tmp_path / 'previous', server, target=3)
+    old_summary = (tmp_path / 'previous' / 'summary.json').read_bytes()
+    recovery = execute(tmp_path / 'recovery', server, target=7,
+                       checkpoint=CHECKPOINT.with_name('recovery_policy.pt'))
+    assert recovery['completed'] == recovery['server_run_aggregate']['hands'] == 7
+    assert recovery['baseline_api_results']['total_hands'] == 3
+    assert recovery['latest_api_results']['total_hands'] == 10
+    assert recovery['model_sha256'] != previous['model_sha256']
+    assert recovery['detailed_terminal_records'] == 7
+    assert (tmp_path / 'previous' / 'summary.json').read_bytes() == old_summary
+    assert 'aivat_standard_error_bb_per_100' not in recovery['server_run_aggregate']
+
+
+def test_deadline_cancels_blocked_action_and_exports_partial_results(tmp_path):
+    server = Server()
+    async def run():
+        store = Store(tmp_path)
+        client = Client('private-test-key', transport=httpx.MockTransport(server))
+        request = client.request
+        action_started = asyncio.Event()
+        async def blocked_action(method, path, payload=None):
+            if path.endswith('/act'):
+                action_started.set()
+                await asyncio.Event().wait()
+            return await request(method, path, payload)
+        client.request = blocked_action
+        try:
+            runner = Runner(client, store, CHECKPOINT, target=3, concurrency=1,
+                            deadline=time.time() + 0.5)
+            result = await runner.run()
+            assert action_started.is_set()
+            assert result['status'] == 'deadline_reached'
+            assert result['active'] == 1
+            assert result['completed'] == 0
+            assert len(store.pending()) == 1
+            assert server.acts == []
+            assert json.loads((tmp_path / 'summary.json').read_text())['status'] == 'deadline_reached'
+            assert json.loads((tmp_path / 'progress.json').read_text())['status'] == 'deadline_reached'
+            assert (tmp_path / 'hands.jsonl').exists()
+            assert 'Requests pending at the deadline are not replayed' in (tmp_path / 'report.md').read_text()
+        finally:
+            await client.close()
+            store.close()
+    asyncio.run(run())
 
 
 def test_authentication_failure_is_redacted_and_does_not_retry(tmp_path):
@@ -383,8 +436,16 @@ def test_busy_hand_does_not_pause_other_hands(tmp_path):
 
 
 def test_operational_update_rejects_changed_policy_source(monkeypatch):
-    from poker_bot.evaluation.gto_runner import compatible_runtime_update, source_hash
-    previous = source_hash()
+    from poker_bot.evaluation.gto_runner import compatible_runtime_update
+    archive = subprocess.check_output(['git', 'archive', 'HEAD', 'src/poker_bot/agents',
+                                       'src/poker_bot/env', 'src/poker_bot/evaluation'], cwd=CHECKPOINT.parents[1])
+    digest = hashlib.sha256()
+    with tarfile.open(fileobj=BytesIO(archive)) as tree:
+        for member in sorted(tree.getmembers(), key=lambda item: item.name):
+            if member.isfile() and member.name.endswith('.py'):
+                digest.update(member.name.removeprefix('src/poker_bot/').encode())
+                digest.update(tree.extractfile(member).read())
+    previous = digest.hexdigest()
     assert compatible_runtime_update(previous)
     original = Path.read_bytes
     def changed(path):

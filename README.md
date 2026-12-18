@@ -41,7 +41,7 @@ The original and recovery models each played **50,000 fresh hands per opponent**
 
 The [recovery report](docs/training/RECOVERY.md) includes training curves, failure diagnosis, behavioral probes, return variance, showdown win rates, and reproduction commands. These simple opponents do not establish general poker strength or near-GTO play. Several changes were combined, so the comparison does not isolate their individual effects.
 
-Earlier experiments remain available: [original training](docs/training/README.md), [80,000-hand evaluation and error analysis](docs/evaluation/README.md), and [draw-feature continuation](docs/training/DRAW_WARMSTART.md). The [partial GTO Wizard benchmark](docs/evaluation/GTO_WIZARD.md) and [inference timing](docs/evaluation/data/selected_policy_timing.json) describe the original model. [Current public checks](docs/deployment/README.md) verify the recovery model and app.
+Earlier experiments remain available: [original training](docs/training/README.md), [80,000-hand evaluation and error analysis](docs/evaluation/README.md), and [draw-feature continuation](docs/training/DRAW_WARMSTART.md). The [partial GTO Wizard benchmarks](docs/evaluation/GTO_WIZARD.md) compare both models against the external opponent; recovery performed worse despite improving against the local baselines. [Inference timing](docs/evaluation/data/selected_policy_timing.json) describes the original model. [Current public checks](docs/deployment/README.md) verify the recovery model and app.
 
 Poker research such as [DeepStack](https://arxiv.org/abs/1701.01724) motivates learning under hidden information. This project uses [PPO](https://arxiv.org/abs/1707.06347) to study a simpler direct policy-learning approach.
 

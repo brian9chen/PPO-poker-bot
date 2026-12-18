@@ -17,7 +17,7 @@ These fixes and checks also used Codex assistance. The table describes the devel
 
 ## Data, models, and assets
 
-PokerKit generated training hands and validation/test deals. No external poker training dataset or pretrained model was used. The current model started from fresh weights, learned project-heuristic labels, then trained with self-play PPO and calibration. GTO Wizard was used only to evaluate the original model; none of its responses trained or selected the recovery policy.
+PokerKit generated training hands and validation/test deals. No external poker training dataset or pretrained model was used. The current model started from fresh weights, learned project-heuristic labels, then trained with self-play PPO and calibration. GTO Wizard evaluated both frozen models; none of its responses trained or selected the recovery policy.
 
 The table uses local HTML/CSS/Unicode for cards and icons. Presentation figures were generated with Matplotlib from project results and architecture. Course instructions and rubric came from Duke ECE386/CS372.
 
